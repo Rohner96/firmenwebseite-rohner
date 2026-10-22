@@ -1,6 +1,6 @@
 # Rohner AG – Cinematic Website
 
-**Status:** Entwurf V1.2.1 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
+**Status:** Entwurf V1.3 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
 
 ## Vorschau starten
 
@@ -8,6 +8,32 @@
 2. Im Terminal `git pull origin main` ausführen.
 3. `index.html` über **Live Server** öffnen.
 4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
+
+## V1.3 – Horizontale Filmreise (22.10.2026)
+
+Die vier Szenen fahren jetzt **als eine durchgehende horizontale Bildstrecke von rechts nach links**. Während eine Szene links aus dem Fenster verschwindet, kommt die folgende gleichzeitig von rechts herein. Die Steuerung erfolgt weiterhin durch normales vertikales Scrollen.
+
+- **Kein Bildwechsel per Überblendung:** Die Szenen liegen exakt nebeneinander und bewegen sich als zusammenhängendes Band.
+- **Längerer Scrollweg:** Ruhigere, besser steuerbare Fahrt am grossen PC-Monitor.
+- **Leichter Kameraversatz** innerhalb der Bilder, ohne künstliches 3D.
+- **Kapitelmarken 01–04:** Springen jetzt genau auf die jeweilige Bildposition; gelbe Striche zeigen den Fortschritt.
+- **Bewegung in beide Richtungen:** Auch beim Zurückscrollen laufen die Bilder passend nach rechts.
+- **Mobilgeräte:** Die Filmreise bleibt horizontal, mit angepassten Überschriftgrössen und kürzerem Scrollweg.
+- **Barrierefreiheit:** Bei aktivierter Einstellung „Reduzierte Bewegung“ erscheinen die Szenen statisch untereinander statt seitlich animiert.
+- **Formular:** Kontakt- und CAPTCHA-Vorschau bleiben unverändert; Versand erfordert weiterhin Formspree + Turnstile.
+
+### Test im Browser
+
+1. In VS Code `git pull origin main`, dann Browser mit `Ctrl + Shift + R` neu laden.
+2. Nach dem Hero langsam nach unten scrollen: Eine Szene muss links hinausgleiten, während die nächste rechts erscheint.
+3. Rückwärts scrollen: Die Filmstrecke fährt in die Gegenrichtung.
+4. Auf **01–04** klicken: Jede Auswahl muss das passende Bild zentrieren.
+5. „Filmsequenz überspringen“ anklicken: Normaler Unternehmensbereich folgt.
+6. Auch am Smartphone testen und prüfen, ob grosse Schrift und Bildausschnitte gut wirken.
+
+**Bildmaterial:** Nach wie vor provisorische Unsplash-Fotos. Das Design ist für spätere echte Rohner-Aufnahmen vorbereitet.
+
+Backup vor dem Umbau: `backup/vor-horizontaler-scrollreise-2026-10-22`.
 
 ## Korrektur V1.2.1 – Scrollanimation
 
