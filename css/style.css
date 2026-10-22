@@ -1347,3 +1347,138 @@ body.vehicle-detail-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .vehicle-diamond{transition:none!important}
 }
+
+
+/* =============================================================
+   V1.5 – Fuhrpark-Unteransicht anstelle des modalen Detailfensters
+   ============================================================= */
+.fleet-overview[hidden], .vehicle-detail-panel[hidden]{
+  display:none!important;
+}
+.fleet-catalog .vehicle-detail-panel{
+  display:block;
+  position:relative;
+  margin-top:34px;
+  margin-inline:0;
+  padding:0;
+  border:1px solid rgba(255,255,255,.16);
+  width:100%;
+  max-width:none;
+  max-height:none;
+  min-height:0;
+  overflow:visible;
+  background:#f4f1e9;
+  box-shadow:0 20px 65px rgba(0,0,0,.14);
+  color:#142b23;
+  scroll-margin-top:100px;
+}
+.vehicle-detail-panel:focus{outline:none}
+.vehicle-detail-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:16px 22px;
+  background:#e2e7df;
+  border-bottom:1px solid #c9d2c6;
+}
+.fleet-catalog .vehicle-detail-panel .vehicle-dialog-close{
+  position:static;
+  display:inline-flex;
+  width:auto;
+  min-width:0;
+  height:auto;
+  padding:10px 14px;
+  margin:0;
+  border:1px solid #afc0af;
+  background:#f6f7f2;
+  color:#173a28;
+  gap:11px;
+  align-items:center;
+  justify-content:center;
+  font:800 12px/1.3 Manrope,Arial,sans-serif;
+  letter-spacing:0;
+  cursor:pointer;
+  box-shadow:none;
+}
+.fleet-catalog .vehicle-detail-panel .vehicle-dialog-close span{
+  font-size:20px;
+  font-weight:500;
+}
+.fleet-catalog .vehicle-detail-panel .vehicle-dialog-close:hover{
+  border-color:#ccab43;
+  background:#ffd53c;
+}
+.vehicle-detail-breadcrumb{
+  color:#6b826f;
+  font-size:9px;
+  letter-spacing:.15em;
+  font-weight:800;
+  text-align:right;
+}
+.fleet-catalog .vehicle-detail-panel .vehicle-dialog-grid{
+  display:grid;
+  grid-template-columns:52% 48%;
+  min-height:540px;
+}
+.fleet-catalog .vehicle-detail-panel .vehicle-dialog-image-area{
+  min-height:520px;
+}
+.fleet-catalog .vehicle-detail-panel .vehicle-dialog-info{
+  padding:clamp(26px,3.2vw,54px);
+}
+.fleet-catalog .vehicle-detail-panel .vehicle-dialog-type{
+  margin-top:36px;
+}
+.fleet-catalog .vehicle-detail-panel .vehicle-dialog-pager{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:auto;
+  padding-top:28px;
+}
+.fleet-catalog .vehicle-detail-panel .vehicle-dialog-pager button{
+  min-width:0;
+  white-space:normal;
+  line-height:1.4;
+}
+@media(max-width:900px){
+  .fleet-catalog .vehicle-detail-panel .vehicle-dialog-grid{
+    grid-template-columns:1fr;
+  }
+  .fleet-catalog .vehicle-detail-panel .vehicle-dialog-image-area{
+    min-height:360px;
+    height:360px;
+  }
+  .fleet-catalog .vehicle-detail-panel .vehicle-dialog-type{
+    margin-top:24px;
+  }
+}
+@media(max-width:650px){
+  .fleet-catalog .vehicle-detail-panel{
+    margin-top:22px;
+  }
+  .vehicle-detail-heading{
+    padding:12px;
+    gap:12px;
+  }
+  .vehicle-detail-breadcrumb{
+    font-size:8px;
+    letter-spacing:.04em;
+  }
+  .fleet-catalog .vehicle-detail-panel .vehicle-dialog-close{
+    font-size:10px;
+    padding:10px 11px;
+  }
+  .fleet-catalog .vehicle-detail-panel .vehicle-dialog-image-area{
+    min-height:250px;
+    height:250px;
+  }
+  .fleet-catalog .vehicle-detail-panel .vehicle-dialog-info{
+    padding:22px;
+  }
+  .fleet-catalog .vehicle-detail-panel .vehicle-dialog-pager{
+    gap:8px;
+    padding-top:24px;
+  }
+}
