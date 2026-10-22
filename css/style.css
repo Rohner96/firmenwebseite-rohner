@@ -304,3 +304,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
   .has-js .reveal{opacity:1!important;transform:none!important}
 }
+/* If a remote preview image fails, the photo slot remains visible and labelled. */
+.photo-frame.image-unavailable{background:linear-gradient(125deg,#294e3f 0%,#0c241b 62%,#6f6a44 100%)}
+.photo-frame.image-unavailable:before{content:"FOTOPLATZHALTER";position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);color:#e3d2a3;font:800 clamp(16px,2vw,30px)/1 Manrope,sans-serif;letter-spacing:.16em;z-index:1;text-align:center}
+.photo-frame.image-unavailable img{opacity:0}
+.hero-media.image-unavailable{background:radial-gradient(ellipse at 70% 80%,#516443,#0b251c 58%)}
+.hero-media.image-unavailable .hero-image{opacity:0}
