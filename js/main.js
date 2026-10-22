@@ -1,199 +1,243 @@
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { createRohnerVolvo } from './volvo-prototype.js';
+/* ROHNER AG – Cinematic × The Journey (Version 1.0).
+   No 3D. All motion and interactive elements respect reduced-motion settings. */
+(() => {
+  "use strict";
 
-// Rohner AG – scroll-driven story. Phase 1 vehicle is modeled in code.
-const container = document.querySelector('#scene');
-const progressLine = document.querySelector('#progress-fill');
-if (!container || !progressLine) throw new Error('3D scene container missing.');
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const header = $("#site-header");
+  const menuButton = $("#menu-button");
+  const mobileMenu = $("#mobile-menu");
+  const scrollFill = $("#journey-progress-fill");
+  const sections = $$("main section[id]");
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color('#a5bec5');
-scene.fog = new THREE.FogExp2('#a5bec5', 0.013);
-const camera = new THREE.PerspectiveCamera(43, innerWidth / innerHeight, 0.1, 200);
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
-renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.42;
-container.replaceChildren(renderer.domElement);
+  $("#year").textContent = new Date().getFullYear();
 
-const ambient = new THREE.HemisphereLight(0xe1f0ff, 0x405d41, 2.3);
-scene.add(ambient);
-const sun = new THREE.DirectionalLight('#fff0d3', 3.2);
-sun.position.set(-9, 16, -4);
-sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -23;
-sun.shadow.camera.right = 23;
-sun.shadow.camera.top = 23;
-sun.shadow.camera.bottom = -23;
-sun.shadow.normalBias = 0.03;
-sun.shadow.bias = -0.00008;
-scene.add(sun, sun.target);
-
-function material(color, metalness = 0, roughness = 0.9) {
-  return new THREE.MeshStandardMaterial({ color, metalness, roughness });
-}
-const soil = material('#53724b'), asphalt = material('#434c4d'),
-  laneMark = material('#d6d5c1'), paleGrass = material('#789166'),
-  trunk = material('#5f5545'), needles = material('#355944'),
-  gravel = material('#a4a198');
-
-function box(parent, size, xyz, surface, castShadow = false) {
-  const object = new THREE.Mesh(new THREE.BoxGeometry(...size), surface);
-  object.position.set(...xyz);
-  object.castShadow = castShadow;
-  object.receiveShadow = true;
-  parent.add(object);
-  return object;
-}
-box(scene, [260, .18, 260], [0, -.18, 0], soil);
-box(scene, [11.2, .065, 180], [0, -.065, 0], asphalt);
-for (let z = -86; z <= 86; z += 7) {
-  box(scene, [.13, .012, 3], [0, -.025, z], laneMark);
-}
-for (const x of [-5.45, 5.45]) {
-  box(scene, [.14, .015, 180], [x, -.018, 0], laneMark);
-}
-
-// Quiet Swiss foothills and conifers; performance friendly and intentionally stylized.
-for (let i = 0; i < 22; i++) {
-  const z = -89 + i * 8;
-  for (const side of [-1, 1]) {
-    const x = side * (11 + (i * 7 % 9));
-    const height = 3.2 + (i * 13 % 17) / 11;
-    const tree = new THREE.Group();
-    tree.position.set(x, 0, z + (i * 11 % 5));
-    scene.add(tree);
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(.14, .22, 2.0, 8), trunk);
-    stem.position.y = 1.02;
-    stem.castShadow = i % 3 === 0;
-    tree.add(stem);
-    for (let j = 0; j < 3; j++) {
-      const crown = new THREE.Mesh(
-        new THREE.ConeGeometry(1.9 - j * .3, height * .6, 9),
-        needles
-      );
-      crown.position.y = 2.8 + j * .82;
-      crown.castShadow = i % 4 === 0;
-      tree.add(crown);
+  // Images on the preview intentionally link to free external placeholders.
+  // On failure, their containers remain usable and display a clear photo slot.
+  const registerImage = (img) => {
+    const frame = img.closest(".photo-frame") || img.parentElement;
+    img.addEventListener("error", () => {
+      if (frame) frame.classList.add("image-unavailable");
+    });
+    img.addEventListener("load", () => {
+      if (frame) frame.classList.remove("image-unavailable");
+    });
+    if (img.complete && !img.naturalWidth && frame) {
+      frame.classList.add("image-unavailable");
     }
-  }
-}
-for (const side of [-1, 1]) {
-  for (let i = 0; i < 6; i++) {
-    const hill = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 16, 10), i % 2 ? paleGrass : soil
-    );
-    hill.scale.set(14 + i * 2, 3.6 + i % 3, 11);
-    hill.position.set(side * (34 + i * 10), -2.7, -45 + i * 21);
-    scene.add(hill);
-  }
-}
+  };
+  $$("img").forEach(registerImage);
 
-// Work-site detail for the crane chapter.
-box(scene, [3.5, .24, 3.0], [8.2, .06, -0.8], gravel);
-for (let i = 0; i < 3; i++) {
-  box(scene, [1.4, .43, .62], [8.15, .38 + i * .44, -0.8],
-    material(i === 2 ? '#c0b39a' : '#bbb8ab'), true);
-}
-for (const x of [6.8, 9.6]) {
-  box(scene, [.12, 1.35, .12], [x, .7, 1.15], material('#d8ac3e'));
-}
-
-// Rig allows easy replacement with our eventual Blender GLB.
-const vehicle = new THREE.Group();
-vehicle.name = 'Rohner vehicle rig';
-scene.add(vehicle);
-const prototype = createRohnerVolvo();
-vehicle.add(prototype.group);
-let detailedModel = null;
-
-// Optional: a separately modeled GLB overrides the procedural truck.
-// Missing asset is expected until our phase 2 modeling work is finished.
-const gltfLoader = new GLTFLoader();
-gltfLoader.load('assets/models/rohner-volvo-fh540.glb', (gltf) => {
-  const object = gltf.scene;
-  const bounds = new THREE.Box3().setFromObject(object);
-  const size = bounds.getSize(new THREE.Vector3());
-  if (size.lengthSq() < .000001) return;
-  const ratio = 7.3 / Math.max(size.z, .0001);
-  object.scale.setScalar(ratio);
-  bounds.setFromObject(object);
-  const center = bounds.getCenter(new THREE.Vector3());
-  object.position.set(-center.x, -bounds.min.y, -center.z);
-  object.traverse((item) => {
-    if (item.isMesh) { item.castShadow = true; item.receiveShadow = true; }
+  // Accessible responsive navigation.
+  const closeMenu = () => {
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Menü öffnen");
+    mobileMenu.hidden = true;
+    header.classList.remove("menu-is-open");
+    document.body.classList.remove("menu-open");
+  };
+  menuButton.addEventListener("click", () => {
+    const opening = menuButton.getAttribute("aria-expanded") !== "true";
+    if (!opening) return closeMenu();
+    mobileMenu.hidden = false;
+    menuButton.setAttribute("aria-expanded", "true");
+    menuButton.setAttribute("aria-label", "Menü schliessen");
+    header.classList.add("menu-is-open");
+    document.body.classList.add("menu-open");
   });
-  vehicle.add(object);
-  detailedModel = object;
-  prototype.group.visible = false;
-  console.info('External Rohner GLB model loaded.');
-}, undefined, () => {
-  console.info('Using self-modeled Volvo FH prototype (no external GLB yet).');
-});
+  $$("a", mobileMenu).forEach((a) => a.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !mobileMenu.hidden) closeMenu();
+  });
+  matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
+    if (event.matches) closeMenu();
+  });
 
-function easing(value) {
-  value = THREE.MathUtils.clamp(value, 0, 1);
-  return value * value * (3 - 2 * value);
-}
-const tripStart = -11;
-function travelAt(t) {
-  if (t < .41) return tripStart + 9.5 * easing(t / .41);
-  if (t <= .74) return tripStart + 9.5;
-  return tripStart + 9.5 + 13.2 * easing((t - .74) / .26);
-}
+  // Scroll progress plus active navigation links.
+  const navAnchors = $$('.desktop-nav a[href^="#"]');
+  let ticking = false;
+  const routePath = $("#route-draw");
+  const intro = $("#intro");
+  let routeLength = 0;
+  if (routePath) {
+    routeLength = routePath.getTotalLength();
+    routePath.style.strokeDasharray = String(routeLength);
+    routePath.style.strokeDashoffset = String(routeLength);
+  }
+  const updateScroll = () => {
+    ticking = false;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const fraction = Math.min(1, Math.max(0, scrollY / max));
+    header.classList.toggle("is-scrolled", scrollY > 30);
+    if (scrollFill) scrollFill.style.height = (fraction * 100).toFixed(1) + "%";
 
-let progress = 0;
-function updateProgress() {
-  const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  progress = THREE.MathUtils.clamp(scrollY / max, 0, 1);
-  progressLine.style.height = (progress * 100).toFixed(1) + '%';
-}
-addEventListener('scroll', updateProgress, { passive: true });
-updateProgress();
+    let active = sections[0]?.id;
+    const threshold = innerHeight * 0.38;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= threshold) active = section.id;
+    }
+    navAnchors.forEach((link) => {
+      if (link.hash === "#" + active) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+    if (routePath && intro) {
+      const rect = intro.getBoundingClientRect();
+      const travel = (innerHeight * 0.72 - rect.top) / Math.max(1, rect.height);
+      const portion = Math.min(1, Math.max(0, travel * 1.65));
+      routePath.style.strokeDashoffset = String(routeLength * (1 - portion));
+    }
+  };
+  const requestScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateScroll);
+    }
+  };
+  addEventListener("scroll", requestScroll, { passive: true });
+  addEventListener("resize", requestScroll);
+  updateScroll();
 
-const viewTarget = new THREE.Vector3();
-const desiredPosition = new THREE.Vector3();
-const clock = new THREE.Clock();
-function frame() {
-  requestAnimationFrame(frame);
-  const dt = Math.min(clock.getDelta(), .05);
-  const t = progress;
-  const travelledDistance = travelAt(t) - tripStart;
-  vehicle.position.z = tripStart + travelledDistance;
-  vehicle.rotation.y = Math.sin(t * Math.PI * 1.25) * .025;
-  if (!detailedModel) prototype.update(t, travelledDistance);
+  // Entrance animations; hidden content never depends on JavaScript succeeding.
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    document.documentElement.classList.add("has-js");
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .10, rootMargin: "0px 0px -30px 0px" });
+    $$(".reveal").forEach((item) => revealObserver.observe(item));
+    // Initial hero is above the fold and should not feel blank on load.
+    setTimeout(() => $$("#start .reveal").forEach((item) =>
+      item.classList.add("is-visible")), 120);
+  }
 
-  const mobile = innerWidth < 700;
-  const atCrane = easing((t - .36) / .16) * (1 - easing((t - .76) / .15));
-  desiredPosition.set(
-    mobile ? 9.5 : 8.5 + 1.8 * atCrane,
-    mobile ? 6.5 : 6.2 + 1.6 * atCrane,
-    vehicle.position.z - (mobile ? 13.5 : 12 - 4 * atCrane)
-  );
-  camera.position.lerp(desiredPosition, 1 - Math.exp(-5 * dt));
-  viewTarget.set(mobile ? -0.4 : -1.2,
-    2.3 + .6 * atCrane, vehicle.position.z - .4);
-  camera.lookAt(viewTarget);
+  // Interactive services. The data is intentionally centralised for easy updates.
+  const serviceImages = [
+    "https://images.unsplash.com/photo-1609867271967-a82f85c48531?auto=format&fit=crop&w=1400&q=80",
+    "https://images.unsplash.com/photo-1751054631354-a42bd7609d75?auto=format&fit=crop&w=1400&q=80",
+    "https://images.unsplash.com/photo-1670509295484-df0c2512fec4?auto=format&fit=crop&w=1400&q=80",
+    "https://images.unsplash.com/photo-1751221703362-4cc62ecb2f8f?auto=format&fit=crop&w=1400&q=80",
+    "https://images.unsplash.com/photo-1763349148643-9b21e1cefe50?auto=format&fit=crop&w=1400&q=80"
+  ];
+  const services = [
+    { title: "Krantransporte", eyebrow: "HEBEN & POSITIONIEREN", description: "Wo Präzision gefragt ist: Lasten bewegen und sicher am richtigen Ort positionieren.", alt: "Kran auf einer Baustelle – vorläufiges Fotomotiv" },
+    { title: "Kippertransporte", eyebrow: "SCHÜTTGUT & BAUSTELLEN", description: "Flexibler Transport von Kies, Sand, Aushub und weiteren Schüttgütern.", alt: "Kipper auf einer Baustelle – vorläufiges Fotomotiv" },
+    { title: "Silotransporte", eyebrow: "SICHER & ZUVERLÄSSIG", description: "Transportlösungen für Silogüter – das passende Rohner-Einsatzfoto ergänzen wir später.", alt: "Transportfahrzeug – Platzhalter, noch kein Silofahrzeugfoto" },
+    { title: "Betontransporte", eyebrow: "GUT ABGESTIMMT", description: "Mit unseren Fahrmischern unterstützen wir Bauprojekte zuverlässig und termingerecht.", alt: "Fahrmischer auf Baustelle – vorläufiges Fotomotiv" },
+    { title: "Spezialtransporte", eyebrow: "BESONDERE AUFGABEN", description: "Für Baumaschinen, sperrige Güter und Transporte, die besondere Lösungen verlangen.", alt: "Baustellenfahrzeug – vorläufiges Fotomotiv" }
+  ];
+  const tabs = $$(".service-tab");
+  const servicePhoto = $("#service-photo");
+  const serviceFrame = $(".service-photo");
+  let serviceRequest = 0;
 
-  // Shadow follows the active stop to avoid an enormous shadow map.
-  sun.position.z = vehicle.position.z - 4;
-  sun.target.position.set(0, 0, vehicle.position.z);
-  sun.target.updateMatrixWorld();
-  renderer.render(scene, camera);
-}
-camera.position.set(8.5, 6.2, tripStart - 12);
-frame();
+  function activateService(index, focus = false) {
+    const item = services[index];
+    if (!item || !servicePhoto) return;
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    if (focus) tabs[index].focus();
+    $("#service-title").textContent = item.title;
+    $("#service-eyebrow").textContent = item.eyebrow;
+    $("#service-description").textContent = item.description;
+    $("#service-counter").textContent = String(index + 1).padStart(2, "0") + " / 05";
+    $("#service-detail").setAttribute("aria-label", item.title);
 
-addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
-  updateProgress();
-});
+    const request = ++serviceRequest;
+    serviceFrame.classList.add("is-changing");
+    const image = new Image();
+    image.onload = () => {
+      if (request !== serviceRequest) return;
+      servicePhoto.src = serviceImages[index];
+      servicePhoto.alt = item.alt;
+      serviceFrame.classList.remove("image-unavailable", "is-changing");
+    };
+    image.onerror = () => {
+      if (request !== serviceRequest) return;
+      servicePhoto.src = serviceImages[index];
+      servicePhoto.alt = item.alt;
+      serviceFrame.classList.remove("is-changing");
+      serviceFrame.classList.add("image-unavailable");
+    };
+    image.src = serviceImages[index];
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => activateService(i));
+    tab.addEventListener("keydown", (event) => {
+      if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      let next = i;
+      if (event.key === "ArrowUp") next = (i + tabs.length - 1) % tabs.length;
+      else if (event.key === "ArrowDown") next = (i + 1) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      activateService(next, true);
+    });
+  });
+
+  // Gallery filters and fullscreen preview, available without photo swaps.
+  const filters = $$(".filter-button");
+  const cards = $$(".gallery-card");
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      filters.forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      cards.forEach((card) => {
+        card.hidden = filter !== "all" && card.dataset.category !== filter;
+      });
+    });
+  });
+
+  const lightbox = $("#lightbox");
+  const lightboxImage = $("#lightbox-image");
+  const lightboxTitle = $("#lightbox-title");
+  const lightboxClose = $(".lightbox-close");
+  let openedBy = null;
+
+  const closeLightbox = () => {
+    if (lightbox.open) lightbox.close();
+  };
+  const showLightbox = (card) => {
+    const image = $("img", card);
+    if (!image) return;
+    openedBy = card;
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt;
+    lightboxTitle.textContent = card.dataset.title;
+    if (typeof lightbox.showModal === "function") {
+      lightbox.showModal();
+      document.body.classList.add("lightbox-open");
+      lightboxClose.focus();
+    } else {
+      window.open(image.src, "_blank", "noopener");
+    }
+  };
+
+  cards.forEach((card) => card.addEventListener("click", () => showLightbox(card)));
+  lightboxClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  lightbox.addEventListener("close", () => {
+    document.body.classList.remove("lightbox-open");
+    lightboxImage.removeAttribute("src");
+    if (openedBy && document.contains(openedBy)) openedBy.focus();
+    openedBy = null;
+  });
+})();
