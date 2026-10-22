@@ -1262,3 +1262,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 @media(prefers-reduced-motion:reduce){
   .vehicle-diamond{transition:none}
 }
+
+/* Prevent background scrolling while the vehicle details are open. */
+body.vehicle-detail-open{overflow:hidden}
