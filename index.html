@@ -16,6 +16,15 @@
     <section id="kontakt" class="chapter"><div class="copy"><span class="eyebrow">03 / ROHNER AG</span><h2>Gemeinsam mehr bewegen.</h2><p>Ihr nächster Transport beginnt mit einem Gespräch.</p><a class="contact" href="mailto:info@rohner-ag.ch">Kontakt aufnehmen ↗</a></div></section>
   </main>
   <div class="progress"><span id="progress-fill"></span></div>
+  <!-- Three.js und GLTFLoader nutzen dieselbe Bibliotheksversion. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
