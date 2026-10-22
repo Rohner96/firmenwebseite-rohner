@@ -9,6 +9,12 @@
 3. `index.html` über **Live Server** öffnen.
 4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
 
+## Offizielles Rohner AG Logo
+
+Die Datei `assets/rohner-logo-offiziell.svg` ist die **Web-Vektorfassung des vom Unternehmen gelieferten offiziellen Logos** aus `2023_Logo_Rohner_rechts_4f.pdf`. Sie enthält die grün-gelbe Wortmarke **„rohner ag“**, die beiden grünen Querlinien und den Zusatz **„Transporte 5462 Siglistorf“**. Diese Datei ist ab jetzt die Referenz für die Website; statt eines frei nachgebauten Schriftzugs immer dieses Originalmotiv verwenden.
+
+Sie ist in **Header**, **Footer** und als **SVG-Favicon** in `index.html` eingebunden. Die Darstellung erfolgt auf einem warm-weissen Hintergrund, damit die Originalfarben auch auf dunklen Bildmotiven gut lesbar bleiben. Für andere spätere Ausgaben kann die PDF-Originaldatei beibehalten werden; das SVG ist eine weboptimierte Umwandlung des eingereichten Logos.
+
 ## V1.5 – Fahrzeugdetails als eigene Fuhrpark-Unteransicht
 
 Ein Klick auf eine gelbe Fahrzeugraute öffnet nun eine **separate Detailansicht innerhalb des Fuhrpark-Bereichs**, statt eines modalen Dialogfensters am Ende der Startseite. Die Fahrzeugübersicht wird vorübergehend ausgeblendet und durch das grosse Fahrzeugporträt mit technischen Informationen ersetzt. Dadurch entsteht kein unerwünschter Rücksprung zur Startseite mehr.
