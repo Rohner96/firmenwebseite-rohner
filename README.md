@@ -1,6 +1,6 @@
 # Rohner AG – Cinematic Website
 
-**Status:** Entwurf V1.4.1 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
+**Status:** Entwurf V1.5 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
 
 ## Vorschau starten
 
@@ -8,6 +8,23 @@
 2. Im Terminal `git pull origin main` ausführen.
 3. `index.html` über **Live Server** öffnen.
 4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
+
+## V1.5 – Fahrzeugdetails als eigene Fuhrpark-Unteransicht
+
+Ein Klick auf eine gelbe Fahrzeugraute öffnet nun eine **separate Detailansicht innerhalb des Fuhrpark-Bereichs**, statt eines modalen Dialogfensters am Ende der Startseite. Die Fahrzeugübersicht wird vorübergehend ausgeblendet und durch das grosse Fahrzeugporträt mit technischen Informationen ersetzt. Dadurch entsteht kein unerwünschter Rücksprung zur Startseite mehr.
+
+- **„Zur Fahrzeugübersicht“** bringt die Besucher zur Übersicht und zur vorher gewählten Raute zurück.
+- **„Vorheriges Fahrzeug“ / „Nächstes Fahrzeug“** wechseln direkt in der Detailansicht.
+- **Pfeiltasten links/rechts** blättern, **Escape** schliesst die Unteransicht.
+- Der aktive **Kategoriefilter bleibt erhalten**.
+- Der Button **„Transport anfragen“** führt weiterhin zur Kontaktsektion.
+- Die Ansicht ist responsiv und funktioniert ohne Reload, neue Dateien oder zusätzliche Bibliotheken.
+
+Technisch liegt das neue \`<section id="vehicle-detail-panel">\` innerhalb der bestehenden Fuhrpark-Sektion. Das modale \`<dialog>\` für Fahrzeugdetails wurde entfernt; nur der Galerie-Lightbox-Dialog bleibt erhalten. JavaScript in \`js/main.js\` schaltet zwischen \`#fleet-overview\` und \`#vehicle-detail-panel\` um. Gezieltes Scrollen führt nur zur Unteransicht oder zurück zur zuvor ausgewählten Raute. Fokuswechsel erfolgen mit \`preventScroll\`.
+
+**Test:** \`git pull origin main\`, Live Server aktualisieren, im Fuhrpark ein Fahrzeug anklicken und anschliessend zwischen den Fahrzeugen wechseln und zurückkehren.
+
+Vor dem Umbau gesichert unter \`backup/vor-fuhrpark-unteransicht-2026-10-22\`.
 
 ## V1.4.1 – Rohner-Schild mit Bild und funktionierende Detailnavigation
 
