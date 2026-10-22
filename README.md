@@ -1,43 +1,28 @@
 # Rohner AG – interaktive 3D-Webseite
 
-Eine scrollgesteuerte Three.js-Webseite für die Rohner AG Transporte, Siglistorf.
+## Stand (Oktober 2026)
 
-## Starten
-1. Das Repository in Visual Studio Code öffnen.
-2. Die Erweiterung **Live Server** starten (`index.html` → "Open with Live Server").
-3. Im Browser scrollen. Die Fahrt hält an der Kran-Station an und führt danach weiter.
+Die Firmenwebseite wird mit einer hochwertigen **fotorealistischen 3D-Reise** geplant: Der originale Rohner Volvo FH 540 (dunkelgrün/gelb), Fassi F545-Kran, Schweizer Landschaft, scrollgesteuerte Fahrt und Entladen.
 
-**Es ist keine kostenpflichtige Software oder kein gekauftes Modell nötig.**
-Eine Internetverbindung ist nötig, um Three.js über jsDelivr zu laden.
+Der erste rein geometrische JavaScript-LKW war qualitativ nicht ausreichend. Er ist **nicht mehr auf der Webseite sichtbar**. Die funktionierende Codeversion ist im GitHub-Branch `backup/volvo-prototyp-phase1-2026-10-22` gesichert. Die Startseite ist bis zur tatsächlichen Modellierung bewusst als schlanke Text-/Designansicht belassen.
 
-## Aktueller Stand – Phase 1
+## Vorgehen – ohne Kauf von 3D-Modellen
 
-- Selbsterstellter, detaillierter **Volvo-FH-inspirierter 3D-Prototyp** mit Rohner-Grün und Gelb
-- Fahrerhaus, Dachspoiler, Scheiben, Spiegel, Grill, Beleuchtung, Tank, Felgen, Reifen und 3 Achsen
-- „ROHNER“-Beschriftung und dreiteiliger **Fassi-inspirierter Ladekran**
-- Scrollgesteuertes Anfahren und Anhalten an der Kran-Station
-- Bewegliche Kranabschnitte, Hydraulik-Nachführung, Haken und Abstützungen
-- Szene mit Strasse, Bäumen und Baustellen-Elementen
-- Keine fremden oder kostenpflichtigen 3D-Assets verwendet
+1. **Blender installieren**: https://www.blender.org/download/
+2. Fahrzeug anhand der vorhandenen Originalfotos mit nachvollziehbaren Mass- und Formreferenzen modellieren (kein automatisches Fantasie-Modell).
+3. Einmaliges statisches Qualitätsreview (Front, Seiten, Dach, Achsen, Original-Lackierung).
+4. Kranbauteile als separate Objekte/Gelenke modellieren, danach Animation testen.
+5. PBR-Materialien, realistische Beleuchtung und passende, optimierte Umgebung.
+6. Export als `assets/models/rohner-volvo-fh540.glb` und Integration in die Three.js-Scrollszene.
 
-Das ist **ein kostenloses, geometrisch modelliertes Zwischenmodell**, noch **keine fotorealistische 1:1-Rekonstruktion** des tatsächlichen Volvo FH 540 mit Fassi F545. Proportionen, Auflieger, Krangelenke und Originalbeschriftung müssen anhand von Referenzen und/oder Blender verfeinert werden.
+**Wichtig:** Ein kostenfreies Blender-Modell kann sehr hochwertig werden, erfordert aber sorgfältige Modellierarbeit. Fotorealismus ist derzeit noch nicht erreicht.
 
-## Dateien
-- `js/main.js` – 3D-Szene, Kamera, Scrollfahrt, Licht und optionales GLB-Laden
-- `js/volvo-prototype.js` – modelliertes Fahrzeug + scrollgesteuerte Kransimulation
-- `css/style.css` – Webseite und Inhaltsstationen
-- `assets/models/` – für spätere echte GLB-Modelle
-- `assets/textures/` – für künftige Lack-/Oberflächentexturen
-- `assets/hdr/` – für künftige Umgebungsbeleuchtung
+Die früheren `js/main.js`- und `js/volvo-prototype.js`-Dateien sind nur als Referenz für die bestehende Scrolltechnik enthalten; sie werden im HTML derzeit **nicht geladen**.
 
-## Später echtes GLB ersetzen
+## Bestehende Struktur
 
-Ein eigenes 3D-Modell kann unter `assets/models/rohner-volvo-fh540.glb` abgelegt werden. Der Loader tauscht das prozedurale Modell automatisch aus. Modellfront sollte in Richtung **-Z**, **+Y** ist oben.
-
-**Wichtig:** Die separate Kran-/Radanimation des prozeduralen Modells lässt sich nicht automatisch auf ein beliebiges GLB übertragen. Dafür müssen die Gelenke des Blender-Modells gezielt benannt und animiert werden.
-
-## Nächste Schritte
-1. Screenshot und Sichtkontrolle in VS Code / Browser.
-2. Geometrie anhand der 9 Fahrzeugfotos verfeinern.
-3. Originaltreue Lackierung/Schriftzüge und die Fassi-Kinematik ausarbeiten.
-4. Materialien, Licht, Schatten und Gelände für Fotorealismus weiterentwickeln.
+- `index.html`, `css/style.css`: aktuell laufende Text-/Designansicht
+- `js/`: bisherige experimentelle 3D-Logik, vorübergehend deaktiviert
+- `assets/models/`: künftiges GLB-Modell
+- `assets/textures/`: hochwertige Oberflächentexturen
+- `assets/hdr/`: Umgebungslicht / HDRI
