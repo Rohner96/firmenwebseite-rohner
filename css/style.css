@@ -788,3 +788,56 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
     top:auto;bottom:142px;right:var(--gutter);font-size:14px;
   }
 }
+
+
+/* ==============================================================
+   ROHNER – Typografie-Korrektur / offizieller Firmenslogan
+   Separate headline lines eliminate colliding outline letterforms.
+   =============================================================== */
+.hero-slogan{
+  margin-top:26px;
+  color:var(--gold);
+  font:800 clamp(16px,1.45vw,22px)/1.45 Manrope,Arial,sans-serif;
+  letter-spacing:.015em;
+  max-width:550px;
+  text-wrap:balance;
+}
+.hero-slogan + .hero-lead{margin-top:9px}
+.intro-grid > div:last-child{min-width:0}
+.intro-title{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:clamp(6px,.8vw,13px);
+  max-width:100%;
+  font-size:clamp(44px,6.25vw,106px)!important;
+  line-height:1.09;
+  letter-spacing:-.038em;
+}
+.intro-title-solid,
+.intro-title-outline{
+  display:block;
+  max-width:100%;
+}
+.intro-title-outline{
+  font-size:.94em;
+  font-weight:700;
+  letter-spacing:.004em;
+  line-height:1.08;
+  white-space:nowrap;
+  -webkit-text-stroke:1.2px var(--ink);
+  paint-order:stroke fill;
+}
+@media(max-width:900px){
+  .intro-title{font-size:clamp(46px,8.3vw,83px)!important}
+}
+@media(max-width:650px){
+  .hero-slogan{font-size:15px;margin-top:20px}
+  .hero-slogan + .hero-lead{margin-top:8px}
+  .intro-title{font-size:clamp(37px,9.3vw,62px)!important;gap:7px}
+  .intro-title-outline{font-size:.9em;letter-spacing:0;-webkit-text-stroke:1px var(--ink)}
+}
+@media(max-width:370px){
+  .intro-title{font-size:35px!important}
+  .intro-title-outline{font-size:.85em}
+}
