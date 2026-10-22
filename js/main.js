@@ -469,15 +469,22 @@
       // Static structural markup; all editable content is set as text below.
       button.innerHTML =
         '<span class="vehicle-diamond" aria-hidden="true">' +
-        '<span class="vehicle-diamond-core">' +
-        '<span class="vehicle-diamond-identifier"></span>' +
-        '<span class="vehicle-diamond-code"></span>' +
-        '</span></span>' +
+          '<span class="vehicle-diamond-inner">' +
+            '<img class="vehicle-diamond-photo" alt="" loading="lazy" decoding="async">' +
+            '<span class="vehicle-diamond-photo-shade"></span>' +
+            '<span class="vehicle-diamond-footer">' +
+              '<span class="vehicle-diamond-logo">rohner</span>' +
+              '<span class="vehicle-diamond-number"></span>' +
+            '</span>' +
+          '</span>' +
+        '</span>' +
         '<span class="vehicle-card-title"></span>' +
         '<span class="vehicle-card-subtitle"></span>';
-      $(".vehicle-diamond-identifier", button).textContent =
+      const image = $(".vehicle-diamond-photo", button);
+      image.src = vehicle.image;
+      image.onerror = () => { image.hidden = true; };
+      $(".vehicle-diamond-number", button).textContent =
         String(vehicle.number).padStart(2, "0");
-      $(".vehicle-diamond-code", button).textContent = category.code;
       $(".vehicle-card-title", button).textContent = vehicle.title;
       $(".vehicle-card-subtitle", button).textContent = category.label.toUpperCase();
       fragment.appendChild(button);
@@ -503,11 +510,11 @@
     $("#vehicle-dialog-equipment").textContent = vehicle.equipment;
     $("#vehicle-dialog-operation").textContent = vehicle.operation;
 
+    const photoArea = $(".vehicle-dialog-image-area");
+    const imageSource = vehicle.image;
     vehicleDialogImage.alt = "Beispielbild für " + category.label +
       " – kein Originalfoto der Rohner AG";
-    vehicleDialogImage.style.opacity = "1";
-    vehicleDialogImage.src = vehicle.image;
-    const photoArea = $(".vehicle-dialog-image-area");
+    // Attach handlers BEFORE changing src, even when the image is cached.
     vehicleDialogImage.onload = () => {
       vehicleDialogImage.style.opacity = "1";
       photoArea?.classList.remove("image-unavailable");
@@ -516,6 +523,9 @@
       vehicleDialogImage.style.opacity = "0";
       photoArea?.classList.add("image-unavailable");
     };
+    photoArea?.classList.remove("image-unavailable");
+    vehicleDialogImage.style.opacity = "1";
+    vehicleDialogImage.src = imageSource;
   };
 
   const openVehicleDialog = (number, trigger = null) => {
@@ -538,7 +548,7 @@
     const list = visibleVehicles();
     if (!list.length) return;
     const currentIndex = list.findIndex((vehicle) => vehicle.number === activeVehicleNumber);
-    const nextIndex = (currentIndex + direction + list.length) % list.length;
+    const nextIndex = ((currentIndex < 0 ? 0 : currentIndex) + direction + list.length) % list.length;
     fillVehicleDialog(list[nextIndex]);
   };
 
@@ -563,11 +573,27 @@
       });
     });
 
-    vehicleDialogClose?.addEventListener("click", closeVehicleDialog);
-    vehicleDialogPrev?.addEventListener("click", () => navigateVehicle(-1));
-    vehicleDialogNext?.addEventListener("click", () => navigateVehicle(1));
+    // Dedicated and delegated controls: close, previous, next.
     vehicleDialog.addEventListener("click", (event) => {
-      if (event.target === vehicleDialog) closeVehicleDialog();
+      const target = event.target;
+      if (target === vehicleDialog || target.closest(".vehicle-dialog-close")) {
+        closeVehicleDialog();
+      } else if (target.closest(".vehicle-dialog-prev")) {
+        navigateVehicle(-1);
+      } else if (target.closest(".vehicle-dialog-next")) {
+        navigateVehicle(1);
+      }
+    });
+    vehicleDialog.addEventListener("keydown", (event) => {
+      // Escape is handled by the native dialog; left/right keys switch models.
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        navigateVehicle(-1);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        navigateVehicle(1);
+      }
     });
     $(".vehicle-dialog-cta")?.addEventListener("click", closeVehicleDialog);
     vehicleDialog.addEventListener("close", () => {
