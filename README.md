@@ -1,6 +1,6 @@
 # Rohner AG – Cinematic Website
 
-**Status:** Entwurf V1.5 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
+**Status:** Entwurf V1.6 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
 
 ## Vorschau starten
 
@@ -13,7 +13,7 @@
 
 Die Datei `assets/rohner-logo-offiziell.svg` ist die **Web-Vektorfassung des vom Unternehmen gelieferten offiziellen Logos** aus `2023_Logo_Rohner_rechts_4f.pdf`. Sie enthält die grün-gelbe Wortmarke **„rohner ag“**, die beiden grünen Querlinien und den Zusatz **„Transporte 5462 Siglistorf“**. Diese Datei ist ab jetzt die Referenz für die Website; statt eines frei nachgebauten Schriftzugs immer dieses Originalmotiv verwenden.
 
-Sie ist in **Header**, **Footer** und als **SVG-Favicon** in `index.html` eingebunden. Die Darstellung erfolgt auf einem warm-weissen Hintergrund, damit die Originalfarben auch auf dunklen Bildmotiven gut lesbar bleiben. Für andere spätere Ausgaben kann die PDF-Originaldatei beibehalten werden; das SVG ist eine weboptimierte Umwandlung des eingereichten Logos.
+Sie ist in **Header**, **Footer** und als **SVG-Favicon** in `index.html` eingebunden. **Seit V1.6** ist die Logodarstellung transparent und ohne weisse Plakette. Die SVG-Sichtfläche wurde auf den tatsächlichen Inhalt des Original-PDFs zugeschnitten, damit nichts abgeschnitten wird und der Schriftzug mehr Platz erhält. Die Navigation ist grösser und besser lesbar; unter 1241 px wechselt die Webseite früher in ein grosszügiges mobiles Menü. Für andere spätere Ausgaben kann die PDF-Originaldatei beibehalten werden; das SVG ist eine weboptimierte Umwandlung des eingereichten Logos.
 
 ## V1.5 – Fahrzeugdetails als eigene Fuhrpark-Unteransicht
 
