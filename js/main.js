@@ -54,6 +54,74 @@
     if (event.matches) closeMenu();
   });
 
+  // Cinematic Transport Journey:
+  // Pin four photographic chapters and link their dissolves to scroll.
+  // No scroll hijacking, paid assets or 3D needed.
+  const cinemaSection = $("#filmreise");
+  const cinemaFrames = cinemaSection ? $(".cinema-frame", cinemaSection) : [];
+  const cinemaSteps = cinemaSection ? $(".cinema-step", cinemaSection) : [];
+  const clip = (value, low = 0, high = 1) => Math.max(low, Math.min(high, value));
+
+  function syncCinema() {
+    if (!cinemaSection || cinemaFrames.length < 2) return;
+    const rect = cinemaSection.getBoundingClientRect();
+    const usable = Math.max(1, cinemaSection.offsetHeight - innerHeight);
+    const fraction = clip(-rect.top / usable);
+    const sceneValue = fraction * (cinemaFrames.length - 1);
+    const active = Math.round(sceneValue);
+    const base = Math.floor(sceneValue);
+    const blend = sceneValue - base;
+
+    cinemaFrames.forEach((frame, index) => {
+      // Earlier frame stays opaque while the next image dissolves over it.
+      const weight = index === base ? 1 : index === base + 1 ? blend : 0;
+      frame.style.opacity = String(weight);
+      frame.style.zIndex = String(index + 1);
+      const current = index === active;
+      frame.classList.toggle("is-current", current);
+      frame.setAttribute("aria-hidden", String(!current));
+      frame.style.pointerEvents = current ? "auto" : "none";
+
+      const copy = $(".cinema-copy-inner", frame);
+      if (copy) {
+        let alpha = 0;
+        if (index === base) alpha = clip(1 - blend * 2.15);
+        else if (index === base + 1) alpha = clip((blend - 0.50) * 2.15);
+        copy.style.opacity = String(alpha);
+      }
+
+      // A restrained crop/zoom gives the impression of a camera move.
+      if (!reducedMotion.matches) {
+        const image = $(".cinema-photo", frame);
+        if (image && Math.abs(index - sceneValue) < 1.5) {
+          const local = clip(sceneValue - index, -1, 1);
+          image.style.setProperty("--cinema-scale", (1.09 + local * .015).toFixed(3));
+          image.style.setProperty("--cinema-drift", (local * -10).toFixed(1) + "px");
+        }
+      }
+    });
+
+    cinemaSteps.forEach((button, index) => {
+      button.classList.toggle("is-current", index === active);
+      button.classList.toggle("is-complete", index < active);
+      if (index === active) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
+  }
+
+  // Optional chapter clicks jump to the corresponding scroll position.
+  cinemaSteps.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      const rect = cinemaSection.getBoundingClientRect();
+      const startY = scrollY + rect.top;
+      const distance = Math.max(1, cinemaSection.offsetHeight - innerHeight);
+      scrollTo({
+        top: startY + (index / (cinemaFrames.length - 1)) * distance,
+        behavior: reducedMotion.matches ? "auto" : "smooth"
+      });
+    });
+  });
+
   // Active chapter navigation and subtle scroll behavior.
   const navAnchors = $$('.desktop-nav a[href^="#"]');
   let ticking = false;
@@ -73,7 +141,7 @@
         link.removeAttribute("aria-current");
       }
     });
-
+    syncCinema();
   };
   const requestScroll = () => {
     if (!ticking) {
