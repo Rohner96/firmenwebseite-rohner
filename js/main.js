@@ -1,4 +1,5 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const container = document.querySelector('#scene');
 const scene = new THREE.Scene();
@@ -49,6 +50,45 @@ const outriggers=[];
 for(const x of [-1,1]){const leg=box(truck,2,.18,.25,x*1.9,1.35,-.25,black);const foot=box(truck,.25,1.25,.25,x*2.85,.67,-.25,steel);outriggers.push([leg,foot]);}
 // Kleine Firmenfarb-Akzente am Führerhaus.
 for(const x of [-1.26,1.26]){const stripe=box(truck,.035,.18,1.6,x,2.35,-1.95,yellow);stripe.rotation.x=-.16;}
+// Optionales, detailliertes Fahrzeugmodell: sobald die Datei vorhanden ist,
+// ersetzt sie den geometrischen Prototyp, ohne die Scrollfahrt zu ändern.
+// Ausrichtung des Modells: Fahrzeugfront in Richtung -Z, Y nach oben.
+const prototypeParts = [...truck.children];
+let detailedModelLoaded = false;
+const modelLoader = new GLTFLoader();
+modelLoader.load(
+  'assets/models/rohner-volvo-fh540.glb',
+  (gltf) => {
+    const model = gltf.scene;
+    const bounds = new THREE.Box3().setFromObject(model);
+    const size = bounds.getSize(new THREE.Vector3());
+    if (size.length() === 0) {
+      console.warn('Volvo-Modell enthält keine nutzbare Geometrie.');
+      return;
+    }
+    // Einheitliche Länge: passt zum bisherigen LKW-Prototyp.
+    const scale = 6.6 / Math.max(size.z, 0.001);
+    model.scale.setScalar(scale);
+    bounds.setFromObject(model);
+    const center = bounds.getCenter(new THREE.Vector3());
+    // Fahrzeug auf Strassenhöhe setzen und um den bisherigen Ursprung zentrieren.
+    model.position.set(-center.x, -bounds.min.y, -center.z);
+    model.traverse((object) => {
+      if (object.isMesh) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
+    });
+    truck.add(model);
+    prototypeParts.forEach((part) => { part.visible = false; });
+    detailedModelLoaded = true;
+    console.info('Rohner Volvo 3D-Modell geladen.');
+  },
+  undefined,
+  () => {
+    console.info('Noch kein Volvo-GLB vorhanden: Der funktionierende Prototyp bleibt sichtbar.');
+  }
+);
 const target=new THREE.Vector3(),desired=new THREE.Vector3();
 let progress=0;
 function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress=max>0?Math.min(1,Math.max(0,scrollY/max)):0;document.querySelector('#progress-fill').style.height=`${progress*100}%`;}
@@ -57,10 +97,10 @@ function animate(){requestAnimationFrame(animate);const t=progress;
 // Fortschritt der Reise: Fahrzeug bewegt sich auf der Strasse.
 truck.position.z=-7+t*17;
 truck.rotation.y=Math.sin(t*Math.PI*2)*.08;
-for(const wheel of wheels)wheel.rotation.x=-t*17/.56;
+if (!detailedModelLoaded) for(const wheel of wheels)wheel.rotation.x=-t*17/.56;
 const lift=THREE.MathUtils.smoothstep(t,.47,.68)*(1-THREE.MathUtils.smoothstep(t,.78,.93));
-armPivot.rotation.x=-lift*.8;boom.rotation.x=-lift*.48;
-for(const [leg,foot] of outriggers){leg.scale.x=1+lift*.55;foot.position.y=.67-lift*.15;}
+if (!detailedModelLoaded) { armPivot.rotation.x=-lift*.8;boom.rotation.x=-lift*.48;
+for(const [leg,foot] of outriggers){leg.scale.x=1+lift*.55;foot.position.y=.67-lift*.15;} }
 const mobile=innerWidth<700;
 const side=mobile?4.5:8;
 desired.set(side, mobile?5.5:6.3,truck.position.z+(mobile?12:13));
