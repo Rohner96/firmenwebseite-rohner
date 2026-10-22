@@ -437,13 +437,11 @@
   });
 
   const fleetGrid = $("#vehicle-grid");
+  const fleetOverview = $("#fleet-overview");
   const fleetFilterButtons = $$(".fleet-filter");
   const fleetVisibleCount = $("#fleet-visible-count");
-  const vehicleDialog = $("#vehicle-dialog");
-  const vehicleDialogImage = $("#vehicle-dialog-image");
-  const vehicleDialogClose = $(".vehicle-dialog-close");
-  const vehicleDialogPrev = $(".vehicle-dialog-prev");
-  const vehicleDialogNext = $(".vehicle-dialog-next");
+  const vehicleDetail = $("#vehicle-detail-panel");
+  const vehicleDetailImage = $("#vehicle-dialog-image");
   let activeFleetFilter = "alle";
   let activeVehicleNumber = 1;
   let vehicleTrigger = null;
@@ -455,7 +453,6 @@
   const renderFleetGrid = () => {
     if (!fleetGrid) return;
     const fragment = document.createDocumentFragment();
-
     fleetVehicles.forEach((vehicle) => {
       if (activeFleetFilter !== "alle" && vehicle.type !== activeFleetFilter) return;
       const button = document.createElement("button");
@@ -465,8 +462,6 @@
       const category = fleetCategories[vehicle.type];
       button.setAttribute("aria-label",
         vehicle.title + ", " + category.label + " – Fahrzeugdetails öffnen");
-
-      // Static structural markup; all editable content is set as text below.
       button.innerHTML =
         '<span class="vehicle-diamond" aria-hidden="true">' +
           '<span class="vehicle-diamond-inner">' +
@@ -481,15 +476,14 @@
         '<span class="vehicle-card-title"></span>' +
         '<span class="vehicle-card-subtitle"></span>';
       const image = $(".vehicle-diamond-photo", button);
-      image.src = vehicle.image;
       image.onerror = () => { image.hidden = true; };
+      image.src = vehicle.image;
       $(".vehicle-diamond-number", button).textContent =
         String(vehicle.number).padStart(2, "0");
       $(".vehicle-card-title", button).textContent = vehicle.title;
       $(".vehicle-card-subtitle", button).textContent = category.label.toUpperCase();
       fragment.appendChild(button);
     });
-
     fleetGrid.replaceChildren(fragment);
     if (fleetVisibleCount) {
       fleetVisibleCount.textContent =
@@ -497,8 +491,8 @@
     }
   };
 
-  const fillVehicleDialog = (vehicle) => {
-    if (!vehicleDialog || !vehicle) return;
+  const fillVehicleDetail = (vehicle) => {
+    if (!vehicleDetail || !vehicle) return;
     activeVehicleNumber = vehicle.number;
     const category = fleetCategories[vehicle.type];
     $("#vehicle-dialog-counter").textContent =
@@ -510,38 +504,55 @@
     $("#vehicle-dialog-equipment").textContent = vehicle.equipment;
     $("#vehicle-dialog-operation").textContent = vehicle.operation;
 
-    const photoArea = $(".vehicle-dialog-image-area");
-    const imageSource = vehicle.image;
-    vehicleDialogImage.alt = "Beispielbild für " + category.label +
+    const photoArea = $(".vehicle-dialog-image-area", vehicleDetail);
+    vehicleDetailImage.alt = "Beispielbild für " + category.label +
       " – kein Originalfoto der Rohner AG";
-    // Attach handlers BEFORE changing src, even when the image is cached.
-    vehicleDialogImage.onload = () => {
-      vehicleDialogImage.style.opacity = "1";
+    vehicleDetailImage.onload = () => {
+      vehicleDetailImage.style.opacity = "1";
       photoArea?.classList.remove("image-unavailable");
     };
-    vehicleDialogImage.onerror = () => {
-      vehicleDialogImage.style.opacity = "0";
+    vehicleDetailImage.onerror = () => {
+      vehicleDetailImage.style.opacity = "0";
       photoArea?.classList.add("image-unavailable");
     };
+    vehicleDetailImage.style.opacity = "1";
     photoArea?.classList.remove("image-unavailable");
-    vehicleDialogImage.style.opacity = "1";
-    vehicleDialogImage.src = imageSource;
+    vehicleDetailImage.src = vehicle.image;
   };
 
-  const openVehicleDialog = (number, trigger = null) => {
+  // Scroll to the local fleet subview, never to the top of the homepage.
+  const scrollInsideFleet = (element, above = 100) => {
+    if (!element) return;
+    const absoluteTop = window.scrollY + element.getBoundingClientRect().top;
+    window.scrollTo({ top: Math.max(0, absoluteTop - above), behavior: "instant" });
+  };
+
+  const openVehicleDetail = (number, trigger = null) => {
     const vehicle = fleetVehicles.find((item) => item.number === number);
-    if (!vehicleDialog || !vehicle) return;
+    if (!fleetOverview || !vehicleDetail || !vehicle) return;
     if (trigger) vehicleTrigger = trigger;
-    fillVehicleDialog(vehicle);
-    if (!vehicleDialog.open) {
-      vehicleDialog.showModal();
-      document.body.classList.add("vehicle-detail-open");
-    }
-    vehicleDialogClose?.focus();
+    fillVehicleDetail(vehicle);
+    fleetOverview.hidden = true;
+    vehicleDetail.hidden = false;
+    // The same position in the Fuhrpark displays a completely separate
+    // content view; changing focus without scrolling prevents browser jumps.
+    scrollInsideFleet(vehicleDetail, 100);
+    vehicleDetail.focus({ preventScroll: true });
   };
 
-  const closeVehicleDialog = () => {
-    if (vehicleDialog?.open) vehicleDialog.close();
+  const closeVehicleDetail = ({ restorePosition = true } = {}) => {
+    if (!fleetOverview || !vehicleDetail || vehicleDetail.hidden) return;
+    vehicleDetail.hidden = true;
+    fleetOverview.hidden = false;
+    if (restorePosition) {
+      const returnCard = vehicleTrigger?.isConnected
+        ? vehicleTrigger
+        : fleetGrid.querySelector('[data-vehicle-number="' + activeVehicleNumber + '"]');
+      // Bring the previously selected row back into view.
+      scrollInsideFleet(returnCard || fleetGrid, returnCard ? Math.min(210, innerHeight * .27) : 100);
+      if (returnCard) returnCard.focus({ preventScroll: true });
+    }
+    vehicleTrigger = null;
   };
 
   const navigateVehicle = (direction) => {
@@ -549,16 +560,16 @@
     if (!list.length) return;
     const currentIndex = list.findIndex((vehicle) => vehicle.number === activeVehicleNumber);
     const nextIndex = ((currentIndex < 0 ? 0 : currentIndex) + direction + list.length) % list.length;
-    fillVehicleDialog(list[nextIndex]);
+    fillVehicleDetail(list[nextIndex]);
   };
 
-  if (fleetGrid && vehicleDialog) {
+  if (fleetGrid && fleetOverview && vehicleDetail) {
     renderFleetGrid();
 
     fleetGrid.addEventListener("click", (event) => {
       const button = event.target.closest(".vehicle-card");
       if (!button) return;
-      openVehicleDialog(Number(button.dataset.vehicleNumber), button);
+      openVehicleDetail(Number(button.dataset.vehicleNumber), button);
     });
 
     fleetFilterButtons.forEach((filterButton) => {
@@ -573,34 +584,28 @@
       });
     });
 
-    // Dedicated and delegated controls: close, previous, next.
-    vehicleDialog.addEventListener("click", (event) => {
+    vehicleDetail.addEventListener("click", (event) => {
       const target = event.target;
-      if (target === vehicleDialog || target.closest(".vehicle-dialog-close")) {
-        closeVehicleDialog();
-      } else if (target.closest(".vehicle-dialog-prev")) {
-        navigateVehicle(-1);
-      } else if (target.closest(".vehicle-dialog-next")) {
-        navigateVehicle(1);
-      }
+      if (target.closest(".vehicle-dialog-close")) closeVehicleDetail();
+      else if (target.closest(".vehicle-dialog-prev")) navigateVehicle(-1);
+      else if (target.closest(".vehicle-dialog-next")) navigateVehicle(1);
     });
-    vehicleDialog.addEventListener("keydown", (event) => {
-      // Escape is handled by the native dialog; left/right keys switch models.
-      if (event.key === "ArrowLeft") {
+    vehicleDetail.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeVehicleDetail();
+      } else if (event.key === "ArrowLeft") {
         event.preventDefault();
         navigateVehicle(-1);
-      }
-      if (event.key === "ArrowRight") {
+      } else if (event.key === "ArrowRight") {
         event.preventDefault();
         navigateVehicle(1);
       }
     });
-    $(".vehicle-dialog-cta")?.addEventListener("click", closeVehicleDialog);
-    vehicleDialog.addEventListener("close", () => {
-      document.body.classList.remove("vehicle-detail-open");
-      if (vehicleTrigger?.isConnected) vehicleTrigger.focus();
-      vehicleTrigger = null;
-    });
+    // When entering the contact section via the CTA, reset the fleet
+    // view but leave native anchor scrolling in charge of navigation.
+    $(".vehicle-dialog-cta", vehicleDetail)?.addEventListener("click", () =>
+      closeVehicleDetail({ restorePosition: false }));
   }
 
   // ---------------------------------------------------------------
