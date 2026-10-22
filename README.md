@@ -1,6 +1,6 @@
 # Rohner AG – Cinematic Website
 
-**Status:** Entwurf V1.3 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
+**Status:** Entwurf V1.4 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
 
 ## Vorschau starten
 
@@ -8,6 +8,29 @@
 2. Im Terminal `git pull origin main` ausführen.
 3. `index.html` über **Live Server** öffnen.
 4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
+
+## V1.4 – Fuhrpark mit 25 gelben Rauten
+
+Direkt unter dem bisherigen Fuhrpark-Fotobereich befindet sich ein **interaktiver Fahrzeugkatalog** mit 25 gelben Rauten. Auf Desktop wachsen diese beim Darüberfahren sanft an, per Mausklick oder Tastatur öffnet sich ein grosses Detailfenster mit Bild, Fahrzeugbezeichnung, Aufbau und Einsatzbereich. Auf Smartphones genügt Antippen.
+
+Der Katalog bietet Beispiel-Filter für Kran, Kipper, Silo, Fahrmischer und Spezialfahrzeuge. Diese **Gruppeneinteilung ist derzeit eine reine Design-Demonstration**, nicht die tatsächliche Zusammensetzung des Rohner-Fuhrparks. Die Rauten und das Detailfenster werden aus einer einzigen Datenliste in `js/main.js` erzeugt, die wir später gegen eure echten Stammdaten ersetzen.
+
+**Bereits konkret:** Fahrzeug 01 wurde als Volvo FH 540 mit Fassi F545 angelegt (aus den zuvor bereitgestellten Rohner-Referenzbildern). Fahrzeuge 02–25 sind bewusst nur Musterplätze mit generischen Titeln. Für diese Modelle sind weder technische Daten noch Originalaufnahmen behauptet.
+
+**Zum späteren Ergänzen pro Fahrzeug:** Kennung, Modell, Fahrzeugkategorie, Aufbau/Kran, Beschreibung, Foto. Eigene Bilder kommen vorzugsweise nach `assets/images/fuhrpark/`; in der Datenliste ersetzt man dann die Foto-URL durch den lokalen Pfad.
+
+Bedienung:
+- **Gelbe Raute:** Fahrzeug auswählen; per Hover wird die Raute etwas grösser.
+- **Detailfenster:** Grosses Foto, Modell, Aufbau, Einsatzbereich und Link zur Kontaktsektion.
+- **Vorheriges / nächstes Fahrzeug:** Wechsel zwischen den aktuell gefilterten Fahrzeugen.
+- **Filter:** Kategorie wählen, die Anzahl sichtbarer Rauten wird angezeigt.
+- **Schliessen:** X, Escape oder ausserhalb des Fensters klicken.
+
+Der Detaildialog basiert auf dem nativen HTML-`dialog`-Element. Tastatur-Fokus wird beim Schliessen zurückgesetzt. Mobile Ansichten zeigen die Rauten zweispaltig, Desktop fünfspaltig. Animationen berücksichtigen `prefers-reduced-motion`.
+
+**Noch nicht erledigt:** Echte Liste der rund 25 Fahrzeuge und eigene Fotos. Der Katalog ist als Designentwurf gedacht, nicht als öffentlich freigegebene Fuhrparkliste.
+
+Vor der Änderung wurde der Backup-Branch `backup/vor-fuhrpark-rauten-2026-10-22` angelegt.
 
 ## V1.3 – Horizontale Filmreise (22.10.2026)
 
