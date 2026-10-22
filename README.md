@@ -1,6 +1,6 @@
 # Rohner AG – Cinematic Website
 
-**Status:** Entwurf V1.2 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
+**Status:** Entwurf V1.2.1 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
 
 ## Vorschau starten
 
@@ -8,6 +8,21 @@
 2. Im Terminal `git pull origin main` ausführen.
 3. `index.html` über **Live Server** öffnen.
 4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
+
+## Korrektur V1.2.1 – Scrollanimation
+
+Nach Auswertung einer Bildschirmaufnahme wurde ein Selektorfehler korrigiert: Die 3D-freie Filmszene hat zuvor nur die erste Fotostation gefunden. Jetzt werden alle **vier** Szenen verarbeitet. Zudem verbessert:
+
+- Sanftes, scrollabhängiges Überblenden der vier Fotos mit kurzen Ruhephasen zum Lesen.
+- Eine weniger auffällige Kamerabewegung statt starker Verschiebungen.
+- Die Kapitelmarken 01–04 zeigen die aktuelle Station und springen beim Anklicken zur richtigen Position.
+- Erster Filmschritt nutzt jetzt ein separates vorläufiges Foto und wiederholt nicht mehr das Hero-Motiv.
+- Die Aktion **„Filmsequenz überspringen“** führt direkt zum nächsten regulären Abschnitt.
+- Verborgene Kapitellinks sind per Tastatur nicht erreichbar, bis ihre Szene aktiv ist.
+- Das Nachladen der übrigen Fotos beginnt rechtzeitig vor der Sequenz.
+- Die ursprüngliche Navigation und das Kontaktformular bleiben unverändert.
+
+Die Animationslogik wurde anhand aller vier Kapitel und mehrerer Scrollpositionen überprüft. Ein realer Browser-Check auf dem Zielgerät ist der nächste Schritt. Erst danach werden die Motive und Geschwindigkeiten endgültig abgestimmt.
 
 ## Transport Journey × Cinematic Scroll – Prototyp V1.2
 
