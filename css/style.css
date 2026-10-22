@@ -512,8 +512,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
    ================================================================ */
 .cinema-journey{
   position:relative;
-  height:410vh;
-  height:410svh;
+  height:510vh;
+  height:510svh;
   color:#f8f8f3;
   background:#081e17;
 }
@@ -758,7 +758,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   .cinema-photo-credit{bottom:108px}
 }
 @media(max-width:650px){
-  .cinema-journey{height:380vh;height:380svh}
+  .cinema-journey{height:435vh;height:435svh}
   .cinema-photo{object-position:58% center;transform:scale(1.045) translate3d(var(--cinema-image-x,0px),0,0)}
   .cinema-photo-shade{
     background:linear-gradient(90deg,rgba(3,16,12,.85),rgba(3,16,12,.44)),
