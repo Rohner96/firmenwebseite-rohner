@@ -506,16 +506,16 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 
 
 /* ================================================================
-   ROHNER CINEMATIC SCROLL – Transport Journey / first prototype
-   Photographic scroll storytelling; no 3D, no route line.
-   All selectors are prefixed "cinema-" to protect the existing site.
+   CINEMATIC HORIZONTAL JOURNEY – V1.3
+   Four full-screen slides move as ONE continuous horizontal film rail
+   in response to ordinary vertical scrolling. No fades, no 3D.
    ================================================================ */
 .cinema-journey{
   position:relative;
-  height:390vh;
-  height:390svh;
+  height:410vh;
+  height:410svh;
   color:#f8f8f3;
-  background:#091d17;
+  background:#081e17;
 }
 .cinema-stage{
   position:sticky;
@@ -525,38 +525,72 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   height:100svh;
   overflow:hidden;
   isolation:isolate;
-  background:linear-gradient(135deg,#18372b 0%,#081b16 100%);
+  background:#0a2119;
 }
-.cinema-frames,.cinema-frame,.cinema-photo-shade{position:absolute;inset:0}
+.cinema-frames{
+  position:absolute;
+  top:0;
+  left:0;
+  height:100%;
+  width:400%;
+  display:flex;
+  flex-wrap:nowrap;
+  transform:translate3d(0,0,0);
+  will-change:transform;
+}
 .cinema-frame{
-  z-index:1;
-  opacity:0;
+  position:relative;
+  flex:0 0 25%;
+  width:25%;
+  min-width:0;
+  height:100%;
+  overflow:hidden;
+  opacity:1;
+  background:radial-gradient(ellipse at 73% 40%,#4e6857,#0a211b 70%);
+  isolation:isolate;
+}
+.cinema-frame:not(:first-child)::before{
+  content:"";
+  position:absolute;
+  z-index:3;
+  top:0;left:0;bottom:0;
+  width:clamp(12px,3vw,50px);
+  background:linear-gradient(to right,rgba(0,14,8,.3),transparent);
   pointer-events:none;
 }
-.cinema-frame.is-current{opacity:1}
 .cinema-photo{
+  position:absolute;
+  inset:0;
   display:block;
   width:100%;
   height:100%;
   object-fit:cover;
   object-position:center;
-  transform:scale(var(--cinema-scale,1.07)) translate3d(0,var(--cinema-drift,0px),0);
+  transform:scale(1.065) translate3d(var(--cinema-image-x,0px),0,0);
   will-change:transform;
 }
 .cinema-photo-shade{
-  background:linear-gradient(90deg,rgba(4,18,15,.91) 0%,rgba(4,18,15,.8) 31%,rgba(4,18,15,.3) 77%),
-    linear-gradient(180deg,rgba(2,11,9,.72),transparent 25%,transparent 65%,rgba(2,11,9,.80));
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(3,17,13,.9) 0%,rgba(3,17,13,.73) 35%,rgba(3,17,13,.18) 85%),
+    linear-gradient(180deg,rgba(4,17,13,.64),transparent 23%,transparent 65%,rgba(2,12,8,.83));
+  pointer-events:none;
 }
 .cinema-frame-copy{
   position:absolute;
   inset:0;
   display:flex;
   align-items:center;
-  padding-top:38px;
-  padding-bottom:30px;
-  z-index:1;
+  padding-top:46px;
+  padding-bottom:34px;
+  z-index:2;
+  pointer-events:none;
 }
-.cinema-copy-inner{max-width:min(100%,1030px)}
+.cinema-copy-inner{
+  max-width:min(100%,1030px);
+  pointer-events:auto;
+}
 .cinema-chapter-tag{
   display:inline-flex;
   gap:13px;
@@ -568,12 +602,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 }
 .cinema-small-line{height:2px;width:32px;background:var(--gold)}
 .cinema-frame-copy h2{
-  max-width:1000px;
-  font-family:Manrope,Arial,sans-serif;
-  font-weight:800;
-  font-size:clamp(46px,6.2vw,113px);
-  letter-spacing:-.087em;
-  line-height:1.005;
+  max-width:1020px;
+  font:800 clamp(46px,6.2vw,113px)/1.015 Manrope,Arial,sans-serif;
+  letter-spacing:-.075em;
   margin-top:24px;
   text-wrap:balance;
 }
@@ -595,19 +626,19 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   padding-bottom:8px;
   font-size:12px;
   font-weight:800;
-  pointer-events:auto;
   color:#fff;
+  pointer-events:auto;
 }
 .cinema-next-link span{color:var(--gold);font-size:17px}
 .cinema-photo-credit{
   position:absolute;
   right:var(--gutter);
-  top:105px;
-  background:rgba(5,24,18,.65);
+  bottom:120px;
+  background:rgba(5,24,18,.68);
   padding:8px 11px;
   border-left:2px solid var(--gold);
-  z-index:2;
-  letter-spacing:.15em;
+  z-index:3;
+  letter-spacing:.14em;
   font-size:9px;
   font-weight:800;
   color:rgba(255,255,255,.85);
@@ -615,7 +646,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .cinema-ui{
   position:absolute;
   inset:0;
-  z-index:4;
+  z-index:5;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
@@ -633,13 +664,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   font-size:10px;
   letter-spacing:.2em;
   font-weight:800;
-  color:rgba(255,255,255,.8);
+  color:rgba(255,255,255,.83);
 }
 .cinema-skip{
   font-size:10px;
   letter-spacing:.05em;
   font-weight:700;
-  border-bottom:1px solid rgba(255,255,255,.55);
+  border-bottom:1px solid rgba(255,255,255,.6);
   padding-bottom:5px;
   color:#fff;
   pointer-events:auto;
@@ -687,10 +718,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   font-weight:800;
   letter-spacing:.12em;
 }
-.cinema-step>span:first-child{
-  font-size:11px;
-  color:var(--gold);
-}
+.cinema-step>span:first-child{font-size:11px;color:var(--gold)}
 .cinema-step i{
   grid-column:1/-1;
   position:relative;
@@ -705,25 +733,36 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   position:absolute;
   inset:0;
   background:var(--gold);
-  transform:scaleX(0);
+  transform:scaleX(var(--cinema-step-fill,0));
   transform-origin:left;
 }
 .cinema-step.is-current{color:#fff}
-.cinema-step.is-current i:after{transform:scaleX(1)}
-.cinema-step.is-complete i:after{transform:scaleX(1)}
+.cinema-step.is-complete{color:#e3e6dc}
 .cinema-step:hover{color:var(--gold)}
+.cinema-frame.image-unavailable .cinema-photo{opacity:0}
+.cinema-frame.image-unavailable:after{
+  content:"BILDPLATZHALTER";
+  position:absolute;
+  z-index:1;
+  top:46%;
+  right:var(--gutter);
+  color:rgba(242,208,108,.45);
+  font:800 clamp(15px,2vw,27px)/1 Manrope,Arial,sans-serif;
+  letter-spacing:.24em;
+  pointer-events:none;
+}
 @media(max-width:1050px){
   .cinema-frame-copy h2{font-size:clamp(47px,8vw,82px)}
   .cinema-scroll-hint{display:none}
   .cinema-steps{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
-  .cinema-photo-credit{top:auto;bottom:111px}
+  .cinema-photo-credit{bottom:108px}
 }
 @media(max-width:650px){
-  .cinema-journey{height:385vh;height:385svh}
-  .cinema-photo{object-position:58% center}
+  .cinema-journey{height:380vh;height:380svh}
+  .cinema-photo{object-position:58% center;transform:scale(1.045) translate3d(var(--cinema-image-x,0px),0,0)}
   .cinema-photo-shade{
-    background:linear-gradient(90deg,rgba(4,18,15,.8),rgba(4,18,15,.42)),
-      linear-gradient(0deg,rgba(3,13,10,.88),transparent 34%,rgba(3,13,10,.52));
+    background:linear-gradient(90deg,rgba(3,16,12,.85),rgba(3,16,12,.44)),
+      linear-gradient(0deg,rgba(3,13,10,.87),transparent 34%,rgba(3,13,10,.49));
   }
   .cinema-ui{padding-top:91px;padding-bottom:25px}
   .cinema-ui-top{align-items:flex-start;gap:10px}
@@ -733,7 +772,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   .cinema-frame-copy h2{
     font-size:clamp(37px,9vw,59px);
     margin-top:15px;
-    letter-spacing:-.076em;
+    letter-spacing:-.064em;
+    line-height:1.045;
   }
   .cinema-frame-copy p{
     margin-top:18px;
@@ -745,12 +785,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   .cinema-photo-credit{
     right:var(--gutter);
     left:var(--gutter);
-    bottom:105px;
-    top:auto;
+    bottom:104px;
     display:block;
     width:fit-content;
     font-size:8px;
   }
+  .cinema-frame.image-unavailable:after{top:auto;bottom:143px;right:var(--gutter);font-size:14px}
   .cinema-steps{gap:7px}
   .cinema-step{grid-template-columns:1fr;gap:6px;font-size:7px;letter-spacing:.04em}
   .cinema-step>span:first-child{font-size:10px}
@@ -760,35 +800,38 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   .cinema-frame-copy h2{font-size:35px}
   .cinema-ui-top{gap:8px}
   .cinema-story-name{max-width:140px}
-  .cinema-photo-credit{bottom:88px}
+  .cinema-photo-credit{bottom:90px}
 }
 @media(prefers-reduced-motion:reduce){
-  .cinema-photo{transform:none!important;will-change:auto}
-  .cinema-frame{transition:none!important}
-}
-
-/* Keep image-slot labels clear of the skip link and story chapter controls. */
-@media(min-width:1051px){
-  .cinema-photo-credit{top:auto;bottom:120px}
-}
-.cinema-frame.image-unavailable{
-  background:radial-gradient(ellipse at 72% 42%,#41684e 0%,#123629 40%,#081e18 100%);
-}
-.cinema-frame.image-unavailable .cinema-photo{opacity:0}
-.cinema-frame.image-unavailable:before{
-  content:"BILDPLATZHALTER";
-  position:absolute;z-index:1;
-  top:46%;right:var(--gutter);
-  color:rgba(245,209,94,.42);
-  font:800 clamp(15px,2vw,27px)/1 Manrope,Arial,sans-serif;
-  letter-spacing:.24em;
-}
-@media(max-width:650px){
-  .cinema-frame.image-unavailable:before{
-    top:auto;bottom:142px;right:var(--gutter);font-size:14px;
+  .cinema-journey{
+    height:auto!important;
   }
+  .cinema-stage{
+    height:auto!important;
+    position:relative;
+    overflow:visible;
+  }
+  .cinema-frames{
+    position:relative;
+    left:auto;top:auto;
+    display:block;
+    width:100%;
+    height:auto;
+    transform:none!important;
+    will-change:auto;
+  }
+  .cinema-frame{
+    position:relative;
+    flex:none;
+    width:100%;
+    height:85svh;
+    min-height:520px;
+    opacity:1!important;
+  }
+  .cinema-frame-copy{padding-top:35px}
+  .cinema-photo{transform:none!important;will-change:auto}
+  .cinema-ui{display:none}
 }
-
 
 /* ==============================================================
    ROHNER – Typografie-Korrektur / offizieller Firmenslogan
