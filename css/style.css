@@ -766,3 +766,25 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   .cinema-photo{transform:none!important;will-change:auto}
   .cinema-frame{transition:none!important}
 }
+
+/* Keep image-slot labels clear of the skip link and story chapter controls. */
+@media(min-width:1051px){
+  .cinema-photo-credit{top:auto;bottom:120px}
+}
+.cinema-frame.image-unavailable{
+  background:radial-gradient(ellipse at 72% 42%,#41684e 0%,#123629 40%,#081e18 100%);
+}
+.cinema-frame.image-unavailable .cinema-photo{opacity:0}
+.cinema-frame.image-unavailable:before{
+  content:"BILDPLATZHALTER";
+  position:absolute;z-index:1;
+  top:46%;right:var(--gutter);
+  color:rgba(245,209,94,.42);
+  font:800 clamp(15px,2vw,27px)/1 Manrope,Arial,sans-serif;
+  letter-spacing:.24em;
+}
+@media(max-width:650px){
+  .cinema-frame.image-unavailable:before{
+    top:auto;bottom:142px;right:var(--gutter);font-size:14px;
+  }
+}
