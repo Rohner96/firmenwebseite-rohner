@@ -437,7 +437,7 @@
   });
 
   const fleetGrid = $("#vehicle-grid");
-  const fleetFilterButtons = $(".fleet-filter");
+  const fleetFilterButtons = $$(".fleet-filter");
   const fleetVisibleCount = $("#fleet-visible-count");
   const vehicleDialog = $("#vehicle-dialog");
   const vehicleDialogImage = $("#vehicle-dialog-image");
