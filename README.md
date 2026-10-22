@@ -1,6 +1,6 @@
 # Rohner AG – Cinematic Website
 
-**Status:** Entwurf V1.4 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
+**Status:** Entwurf V1.4.1 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
 
 ## Vorschau starten
 
@@ -8,6 +8,24 @@
 2. Im Terminal `git pull origin main` ausführen.
 3. `index.html` über **Live Server** öffnen.
 4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
+
+## V1.4.1 – Rohner-Schild mit Bild und funktionierende Detailnavigation
+
+Die Fahrzeugfelder orientieren sich jetzt am übermittelten Rohner-Schriftzug-Schild: **längliche, an beiden Enden spitz zulaufende gelbe Schilder mit dunkelgrüner Kontur**, etwas höher als das Original, damit Platz für ein Foto bleibt. Im unteren Bereich steht in grüner Schrift **„rohner“** mit der Fahrzeugnummer. Die Karten wachsen beim Darüberfahren leicht.
+
+Für jedes Fahrzeug wird derzeit je nach Demo-Kategorie ein Bildmotiv aus dem bestehenden Unsplash-Prototyp gezeigt. Es handelt sich weiterhin nicht um Rohner-Originalfotos. Sobald die echten Fahrzeugbilder bereitstehen, werden die Bilder pro Fahrzeug in `fleetVehicles` bzw. `fleetPhoto` in `js/main.js` ersetzt.
+
+**Fehlerbehebung:** Bei den Fahrzeugfiltern verwendete die vorherige Version `querySelector` statt `querySelectorAll`. Dadurch wurde das Skript bei `.forEach` abgebrochen und die Ereignisbehandlung im Detailfenster sowie eventuell nachfolgende JavaScript-Funktionen nicht mehr eingerichtet. Die Abfrage ist korrigiert; die Detailschaltflächen werden zuverlässig am Dialog selbst behandelt:
+
+- **X** oder Klick auf den Hintergrund schliesst die Detailansicht.
+- **Vorheriges / Nächstes Fahrzeug** wechseln auch innerhalb eines gefilterten Katalogs.
+- Mit **Pfeil links / rechts** lässt sich die Auswahl ebenfalls ändern.
+- **Escape** schliesst das native HTML-Dialogfenster.
+- Der Tastaturfokus springt nach dem Schliessen zurück zur gewählten Raute.
+
+Die Abläufe wurden mit simulierten Klicks und Tastatureingaben für alle wichtigen Fälle geprüft (25 Plätze, Filter, Öffnen, Zurück/Weiter, Übergang zwischen Fahrzeug 01 und 25). Die optische Kontrolle erfolgt anschliessend lokal im Browser.
+
+Backup vor den Änderungen: `backup/vor-rohner-schild-fuhrpark-2026-10-22`.
 
 ## V1.4 – Fuhrpark mit 25 gelben Rauten
 
