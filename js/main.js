@@ -1,4 +1,4 @@
-/* ROHNER AG – Cinematic × The Journey (Version 1.0).
+/* ROHNER AG – Cinematic (Version 1.1).
    No 3D. All motion and interactive elements respect reduced-motion settings. */
 (() => {
   "use strict";
@@ -9,7 +9,6 @@
   const header = $("#site-header");
   const menuButton = $("#menu-button");
   const mobileMenu = $("#mobile-menu");
-  const scrollFill = $("#journey-progress-fill");
   const sections = $$("main section[id]");
 
   $("#year").textContent = new Date().getFullYear();
@@ -55,23 +54,12 @@
     if (event.matches) closeMenu();
   });
 
-  // Scroll progress plus active navigation links.
+  // Active chapter navigation and subtle scroll behavior.
   const navAnchors = $$('.desktop-nav a[href^="#"]');
   let ticking = false;
-  const routePath = $("#route-draw");
-  const intro = $("#intro");
-  let routeLength = 0;
-  if (routePath) {
-    routeLength = routePath.getTotalLength();
-    routePath.style.strokeDasharray = String(routeLength);
-    routePath.style.strokeDashoffset = String(routeLength);
-  }
   const updateScroll = () => {
     ticking = false;
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const fraction = Math.min(1, Math.max(0, scrollY / max));
     header.classList.toggle("is-scrolled", scrollY > 30);
-    if (scrollFill) scrollFill.style.height = (fraction * 100).toFixed(1) + "%";
 
     let active = sections[0]?.id;
     const threshold = innerHeight * 0.38;
@@ -85,12 +73,7 @@
         link.removeAttribute("aria-current");
       }
     });
-    if (routePath && intro) {
-      const rect = intro.getBoundingClientRect();
-      const travel = (innerHeight * 0.72 - rect.top) / Math.max(1, rect.height);
-      const portion = Math.min(1, Math.max(0, travel * 1.65));
-      routePath.style.strokeDashoffset = String(routeLength * (1 - portion));
-    }
+
   };
   const requestScroll = () => {
     if (!ticking) {
@@ -240,4 +223,131 @@
     if (openedBy && document.contains(openedBy)) openedBy.focus();
     openedBy = null;
   });
+  // ---------------------------------------------------------------
+  // Kontaktformular: Formspree + Cloudflare Turnstile
+  // Formspree validates the CAPTCHA token SERVER-SIDE once configured.
+  // IMPORTANT: Never put the private Turnstile secret into this source.
+  // ---------------------------------------------------------------
+  const form = $("#contact-form");
+  if (form) {
+    const formId = (form.dataset.formspreeId || "").trim();
+    const sitekey = (form.dataset.turnstileSitekey || "").trim();
+    const submitButton = $("#contact-submit");
+    const feedback = $("#contact-feedback");
+    const captchaPreview = $("#captcha-preview");
+    const captchaMount = $("#captcha-widget");
+    const formReady = /^[a-zA-Z0-9]{6,40}$/.test(formId) &&
+      /^[a-zA-Z0-9_-]{8,140}$/.test(sitekey);
+
+    let widgetId = null;
+    let sending = false;
+
+    const showFeedback = (message, type = "info") => {
+      feedback.className = "form-feedback is-" + type;
+      feedback.textContent = message;
+    };
+
+    const resetCaptcha = () => {
+      submitButton.disabled = true;
+      if (widgetId !== null && window.turnstile) {
+        window.turnstile.reset(widgetId);
+      }
+    };
+
+    // Capture submission even with incorrect settings: never POST to "#".
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!formReady) {
+        showFeedback("Der Formularversand ist noch nicht eingerichtet. Bitte kontaktieren Sie uns vorerst per E-Mail.", "error");
+        return;
+      }
+      if (sending || !form.reportValidity()) return;
+
+      const token = widgetId !== null && window.turnstile
+        ? window.turnstile.getResponse(widgetId)
+        : "";
+      if (!token) {
+        submitButton.disabled = true;
+        showFeedback("Bitte zuerst die Sicherheitsprüfung abschliessen.", "error");
+        return;
+      }
+      const formData = new FormData(form);
+      formData.set("cf-turnstile-response", token);
+
+      sending = true;
+      submitButton.disabled = true;
+      showFeedback("Ihre Anfrage wird sicher übermittelt …");
+      try {
+        const response = await fetch("https://formspree.io/f/" + formId, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" }
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const detail = Array.isArray(result.errors)
+            ? result.errors.map((item) => item.message).filter(Boolean).join(" ")
+            : "";
+          throw new Error(detail || "Der Versand ist fehlgeschlagen.");
+        }
+        form.reset();
+        showFeedback("Vielen Dank! Ihre Anfrage wurde erfolgreich übermittelt.", "success");
+      } catch (error) {
+        console.error("Kontaktformular:", error);
+        showFeedback("Leider konnte Ihre Anfrage nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns per E-Mail.", "error");
+      } finally {
+        sending = false;
+        // Turnstile tokens expire and are single-use. Always request a new one.
+        resetCaptcha();
+      }
+    });
+
+    if (!formReady) {
+      showFeedback(
+        "Vorschau: Das Kontaktformular und der CAPTCHA-Platz sind vorbereitet. Für den E-Mail-Versand müssen Formspree und Cloudflare Turnstile noch verbunden werden."
+      );
+    } else {
+      showFeedback("Die Sicherheitsprüfung wird geladen …");
+      // Load Turnstile ONLY when the public key and the form ID are set.
+      // The private secret is configured in Formspree, never in the browser.
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.onload = () => {
+        if (!window.turnstile) {
+          showFeedback("Die Sicherheitsprüfung ist derzeit nicht verfügbar. Bitte laden Sie die Seite erneut.", "error");
+          return;
+        }
+        try {
+          widgetId = window.turnstile.render(captchaMount, {
+            sitekey,
+            theme: "light",
+            language: "de",
+            callback: (token) => {
+              submitButton.disabled = !token;
+              showFeedback("Sicherheitsprüfung abgeschlossen. Sie können Ihre Anfrage jetzt senden.");
+            },
+            "expired-callback": () => {
+              submitButton.disabled = true;
+              showFeedback("Die Sicherheitsprüfung ist abgelaufen. Bitte wiederholen Sie diese.", "error");
+            },
+            "error-callback": () => {
+              submitButton.disabled = true;
+              showFeedback("Die Sicherheitsprüfung konnte nicht abgeschlossen werden. Bitte erneut versuchen.", "error");
+            }
+          });
+          captchaPreview.hidden = true;
+          showFeedback("Bitte die Sicherheitsprüfung abschliessen, um Ihre Anfrage zu senden.");
+        } catch (error) {
+          console.error("Turnstile:", error);
+          showFeedback("Der Spamschutz konnte nicht gestartet werden. Bitte die Einstellungen prüfen.", "error");
+        }
+      };
+      script.onerror = () => {
+        showFeedback("Der CAPTCHA-Dienst konnte nicht geladen werden. Bitte prüfen Sie die Internetverbindung.", "error");
+      };
+      document.head.appendChild(script);
+    }
+  }
+
 })();
