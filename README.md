@@ -1,68 +1,102 @@
-# Rohner AG – Cinematic × The Journey
+# Rohner AG – Cinematic Website
 
-**Status:** Vorschau V1.0 (Oktober 2026). Die aktuelle Webseite verwendet **keine 3D-Technik**. Sie dient als modernes, responsives Grunddesign, in das später eure besten Rohner-Fotos und Videos eingesetzt werden.
+**Status:** Entwurf V1.1 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
 
-## Lokal anschauen
+## Vorschau starten
 
-1. In VS Code das Projekt `firmenwebseite-rohner` öffnen.
-2. Im Terminal einmal `git pull origin main` ausführen.
-3. `index.html` mit der Erweiterung **Live Server** öffnen.
-4. Durch die Seite scrollen, Leistungen anklicken, Galerie filtern und Fotos vergrössern.
+1. VS Code öffnen → Projektordner `firmenwebseite-rohner`.
+2. Im Terminal `git pull origin main` ausführen.
+3. `index.html` über **Live Server** öffnen.
+4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
 
-## Designkonzept
+## Änderungen V1.1
 
-- **Cinematic Hero:** Grosser Titel mit bildschirmfüllendem Foto.
-- **The Journey:** Gelbe Routenlinie, Scrollfortschritt, dezente Einblendungen.
-- **Leistungen:** Klickbare Service-Bereiche mit wechselnden Bildern und Text.
-- **Fuhrpark:** Grosses Fahrzeugporträt plus weitere Fahrzeugbilder.
-- **Über uns:** Ruhiger emotionaler Bereich.
-- **Geschichte:** Zeitstrahl-Platzhalter ohne erfundene Jahreszahlen.
-- **Galerie:** Filter mit Kran, Transport, Baustelle; Bilder in Grossansicht.
-- **Kontakt:** Einfache E-Mail-Handlung, bevor ein echtes Anfrageformular dazukommt.
+- Gelbe Routenlinie „Dein Weg durch Rohner“ entfernt.
+- Seitliche „The Journey“-Fortschrittsanzeige entfernt.
+- Kapitel, Bildplätze, Galerie und dezente Scroll-Einblendungen bleiben erhalten.
+- Hochwertiges Kontaktformular mit Name, optionaler Firma, E-Mail, optionalem Telefon, Anfrageart, Nachricht, Honeypot und Turnstile-CAPTCHA-Bereich.
+- Versand ist bewusst **noch deaktiviert**, weil keine Formspree-Form-ID oder Turnstile-Site-Key vorhanden sind.
 
-## Platzhalterfotos
+## Kontaktformular AKTIVIEREN – Formspree + Cloudflare Turnstile
 
-Derzeit verwenden mehrere Bildbereiche **temporäre Bilder von Unsplash**, teils mit fremden Fahrzeugen und Orten. Die Bilder sind **nicht** als Rohner-eigene Einsätze zu verstehen. Die sichtbar gekennzeichneten Bildplätze werden später gegen eigene Firmenfotos ersetzt.
+Die Webseite wird derzeit ohne eigenen Server betrieben. Zur echten Übermittlung nutzen wir den Formularservice **Formspree** und das CAPTCHA **Cloudflare Turnstile**. Formspree validiert das CAPTCHA-Token **serverseitig**, sofern Turnstile in den Formspree-Einstellungen aktiviert und korrekt konfiguriert ist. **Es genügt nicht, nur ein sichtbares CAPTCHA auf der Webseite anzuzeigen.**
 
-Die externen Bild-URLs stehen aktuell in `index.html` und für das interaktive Leistungsbild in `js/main.js`. Die Fotoplätze sind absichtlich so gebaut, dass vorhandene URLs durch lokale Pfade getauscht werden können, ohne die Layouts anzupassen.
+### 1. Formspree einrichten
 
-| Platz | Vorschlag für das finale Motiv | Späterer lokaler Pfad |
-|---|---|---|
-| 01 Hero | Querformatfoto eures markanten Volvo oder kurzer Film beim Anfahren | `assets/images/hero-rohner.webp` |
-| 02 Hauptfahrzeug | Volvo FH 540 / Fassi mit sauberen Fahrzeugdetails, seitlich | `assets/images/fuhrpark-volvo.webp` |
-| 03 Kipper | Euer Kipper beim Abladen / im Einsatz | `assets/images/kipper.webp` |
-| 04 Beton & Silo | Euer Fahrmischer oder Silozug, bevorzugt vor Ort | `assets/images/beton-silo.webp` |
-| 05 Über uns | Team, Fuhrpark oder Arbeitssituation | `assets/images/team.webp` |
-| 06–11 Galerie | Echte Transporte und Kranarbeiten aus unterschiedlichen Blickwinkeln | `assets/images/galerie-01.webp` … |
+- Bei https://formspree.io anmelden und E-Mail-Adresse bestätigen.
+- Neues Formular erstellen, z. B. „Rohner AG – Kontakt“.
+- Die gewünschten E-Mail-Benachrichtigungen hinterlegen.
+- Im Formular **Settings → CAPTCHA / Spam Protection** aktivieren.
+- **Cloudflare Turnstile** als CAPTCHA-Lösung auswählen (Schritt 2).
+- In den **Integrations** die Formular-ID ablesen, etwa `abcdefgh`.
 
-**Kriterien für gute Aufnahmen:**
-- Hero: Querformat (ideal 16:9), mindestens etwa 1920 px breit, freie Fläche für Text links.
-- Fuhrpark: Fahrzeug vollständig sichtbar, ruhiger Hintergrund, gute Lichtstimmung.
-- Galerie: Mix aus Übersicht, Detail, Arbeitssituation, Perspektiven und Tageszeiten.
-- Möglichst keine erkennbaren Personen oder Kennzeichen ohne Prüfung der Rechte/Einwilligung.
-- Vor Veröffentlichung Bildoptimierung (WebP/AVIF) und Freigabe.
+### 2. Cloudflare Turnstile einrichten
 
-## Anpassen
+- Cloudflare-Konto unter https://dash.cloudflare.com anlegen.
+- In **Turnstile** ein Widget erstellen.
+- Für lokale Tests `localhost` als erlaubte Domain aufnehmen, später die echte Rohner-Webdomain hinzufügen.
+- Öffentlichen **Site Key** kopieren.
+- **Geheimen Secret Key ausschliesslich in den CAPTCHA-Einstellungen von Formspree hinterlegen** und niemals in GitHub, HTML, JavaScript oder im Chat veröffentlichen.
+- In Formspree die Einstellung speichern und prüfen, dass Turnstile aktiv ist.
 
-`css/style.css` – Layout, Schriftgrössen, Rohner-Grün und Goldgelb.
+### 3. Nur zwei ÖFFENTLICHE Kennungen in index.html eintragen
 
-`js/main.js` – Menü, Scroll- und Routenanimation, Dienstleistungsumschaltung, Galerie-Filter und Bildgrossansicht.
+Am Anfang des Kontaktformulars steht:
 
-`index.html` – Texte und alle fest eingebauten Bildplatzhalter.
+```html
+<form id="contact-form" method="post" action="#" data-formspree-id="" data-turnstile-sitekey="">
+```
 
-## Vor öffentlicher Veröffentlichung unbedingt prüfen
+Dort **nur** die öffentlich nutzbare Formspree-Form-ID und den öffentlichen Turnstile-Site-Key ergänzen:
 
-1. Echte Rohner-Fotos bzw. lizenzierte Bilder verwenden, externe Vorschau-Platzhalter entfernen.
-2. **Kontaktadresse** (`info@rohner-ag.ch`) prüfen – stammt aus der früheren Testseite und wurde noch nicht verifiziert.
-3. Unternehmens- und Leistungsangaben, Rechtstexte, Datenschutzerklärung und Impressum vervollständigen.
-4. Gegebenenfalls Social-Media-Links und Logo als Originaldatei ergänzen.
-5. Mobilgeräte, Tastaturbedienung und Performance abschliessend testen.
-6. Google Fonts und externe Unsplash-Bilder derzeit benötigen Internetzugang; für Veröffentlichung nach Möglichkeit lokal hosten und datenschutzrechtlich prüfen.
+```html
+<form id="contact-form" method="post" action="#"
+      data-formspree-id="FORM_ID_VON_FORMSPREE"
+      data-turnstile-sitekey="ÖFFENTLICHER_TURNSTILE_SITE_KEY">
+```
 
-## Bildlizenz im Entwurf
+Der JavaScript-Code in `js/main.js` aktiviert daraufhin den Turnstile-Widget und den Absende-Button, sobald der Bot-Schutz bestanden ist. Der Versand nutzt das HTTPS-Formspree-Endpoint, prüft den HTTP-Erfolg und zeigt eine Bestätigung oder Fehlermeldung. Nach dem Senden wird das Token zurückgesetzt.
 
-Die verwendeten Vorschau-Fotos stammen aus **Unsplash** und unterliegen der [Unsplash-Lizenz](https://unsplash.com/license). Die Site kennzeichnet sie als vorläufig und nennt die Bildquelle im Footer. Vor dem echten Launch bevorzugen wir ausschliesslich eigene freigegebene Rohner-Motive.
+**Wichtig:** Die derzeitigen Platzhalter `FORM_ID_VON_FORMSPREE` und `ÖFFENTLICHER_TURNSTILE_SITE_KEY` sind keine echten Werte. Ein funktionierendes CAPTCHA kann erst nach der Einrichtung getestet werden. Das Browser-CAPTCHA ersetzt die serverseitige Prüfung bei Formspree **nicht**.
+
+### 4. Vor dem Go-live testen
+
+- Echte Formularübermittlung auf **localhost** und später der richtigen Produktionsdomain testen.
+- Prüfen, ob E-Mail-Benachrichtigungen korrekt ankommen.
+- Prüfen, ob das Formular ohne erfolgreich gelöstes CAPTCHA nicht senden kann.
+- Fehlerfall (Netzwerk getrennt) testen; keine falschen Erfolgsmeldungen anzeigen.
+- Absender-, Empfänger- und Spam-Einstellungen prüfen.
+- Den Link `mailto:info@rohner-ag.ch` **verifizieren**; dieser stammt aus der bisherigen Testseite.
+- Datenschutzerklärung und Impressum ergänzen. Die Drittanbieter Formspree und Cloudflare, deren Datenverarbeitung und mögliche Übermittlungen ins Ausland müssen datenschutzrechtlich beurteilt und transparent erklärt werden.
+- Bei Formspree gegebenenfalls „Restrict to Domain“ für die später freigeschaltete Domain verwenden.
+
+### Anbieter-Dokumentation
+
+- https://help.formspree.io/articles/form-and-project-settings/protecting-your-forms-with-cloudflare-turnstile
+- https://help.formspree.io/articles/building-your-form/building-an-html-form/
+- https://help.formspree.io/articles/building-your-form/honeypot-spam-filtering
+
+## Bilder und Design
+
+Platzhalterbilder stammen von Unsplash und sind als solche erkennbar. Die URLs stehen in `index.html` bzw. bei interaktiven Dienstleistungen in `js/main.js`. Später ersetzen wir sie durch freigegebene Rohner-Fotos; ideal sind Querformataufnahmen mit freier Textfläche.
+
+| Platz | Gewünschtes Motiv |
+|---|---|
+| Hero | Euer Volvo in Aktion, vorzugsweise im Querformat mit Platz links für Text |
+| Fuhrpark | Volvo FH 540 / Fassi F545, eine ruhige, präzise Fahrzeugaufnahme |
+| Weitere Fahrzeugbilder | Kipper / Fahrmischer / Silo aus eurem Fuhrpark |
+| Über uns | Team oder authentische Arbeitsszene |
+| Galerie | Kranarbeiten, Transporte und Baustellen aus mehreren Perspektiven |
+
+## Struktur
+
+- `index.html`: Inhalte, Navigation, Kontaktformular, Foto-Platzhalter.
+- `css/style.css`: Design, Layout, responsives Verhalten.
+- `js/main.js`: Navigation, Dienstleistungsauswahl, Galerie, Formspree + Turnstile.
+- `js/volvo-prototype.js`: alter, nicht mehr verwendeter 3D-Versuch.
+- `assets/`: für eigene Bilder, Texturen und spätere Medien.
 
 ## Backup
 
-Die frühere 3D-Version liegt im GitHub-Branch `backup/vor-cinematic-v1-2026-10-22` und wurde nicht gelöscht. Der experimentelle Code `js/volvo-prototype.js` wird von der neuen Seite nicht mehr geladen.
+Der Stand unmittelbar vor dem Kontaktformular liegt im Branch `backup/vor-kontaktformular-2026-10-22`.
+Die frühere 3D-Version ist ebenfalls in einem separaten Backup-Branch gespeichert.
