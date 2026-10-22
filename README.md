@@ -1,6 +1,6 @@
 # Rohner AG – Cinematic Website
 
-**Status:** Entwurf V1.1 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
+**Status:** Entwurf V1.2 (22.10.2026). Modernes Webdesign mit Platzhalterfotos, Scrollanimationen und einem vorbereiteten Kontaktformular. Das frühere 3D-Projekt ist gesichert; es wird aktuell **kein 3D** verwendet.
 
 ## Vorschau starten
 
@@ -8,6 +8,38 @@
 2. Im Terminal `git pull origin main` ausführen.
 3. `index.html` über **Live Server** öffnen.
 4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
+
+## Transport Journey × Cinematic Scroll – Prototyp V1.2
+
+Die neue Scrollsequenz befindet sich **direkt nach dem Startbildschirm** und vor dem Unternehmensabschnitt. Sie zeigt vier filmisch inszenierte Etappen eines Transports. Die Motive sind bewusst nur **Platzhalter**; vor einem öffentlichen Launch durch eigene Rohner-Fotos ersetzen.
+
+- **01 Abfahrt:** Start mit einem Lastwagenmotiv, später idealerweise ein Foto beim Verlassen des Firmenareals.
+- **02 Unterwegs:** Transport auf der Strasse, später euer Fahrzeug während der Fahrt.
+- **03 Im Einsatz:** Kran-/Abladevorgang, später Fassi F545 bei der Arbeit.
+- **04 Ziel erreicht:** Abgelieferter Auftrag, später Abschluss des Einsatzes.
+
+Im Browser scrollt man durch die Sequenz; pro Kapitel bleibt das Bild zunächst ruhig sichtbar und geht dann in die nächste Szene über. Unten gibt es **vier anwählbare Kapitel** und oben „Filmsequenz überspringen“. Das funktioniert auch auf Mobilgeräten; `prefers-reduced-motion` reduziert die Bewegung.
+
+Die **frühere gelbe Routenlinie („Dein Weg durch Rohner“) und die seitliche Fortschrittsanzeige bleiben entfernt**. Der Film erzählt die Reise nur durch die Aufnahmen und die Übergänge.
+
+Technik: Standbilder, CSS und JavaScript; keine 3D-Modelle, kein GSAP und kein kostenpflichtiger Dienst notwendig. Die vier Motive stehen in `index.html` unter `<section id="filmreise">`; die Animation in `js/main.js` unter `syncCinema()`, die Gestaltung in `css/style.css` unter `ROHNER CINEMATIC SCROLL`.
+
+**Fototipps:**
+1. Für **Abfahrt** Querformat 16:9 mit Platz links für die Überschrift.
+2. Für **Unterwegs** seitliche / fahrende Perspektive oder Begleitfahrzeugaufnahme.
+3. Für **Kranarbeiten** Detail und Gesamtaufnahme; deutlich erkennbare Last und Kran.
+4. Für **Ziel** ruhige Aufnahme nach getaner Arbeit, Baustelle oder fertig abgeladene Ladung.
+
+Alle Bildplätze verwenden derzeit externe Unsplash-URLs. Einige können in der Vorschau fehlen; dann wird eine beschriftete Ersatzfläche gezeigt.
+
+### Testen
+1. VS Code → Terminal: `git pull origin main`.
+2. Browser mit Live Server öffnen und `Ctrl + Shift + R` drücken.
+3. Nach dem Startbildschirm langsam scrollen: vier Kapitel und Übergänge prüfen.
+4. Die vier kleinen Kapitelmarken anklicken; „Filmsequenz überspringen“ ausprobieren.
+5. Auf Smartphone und Desktop überprüfen, ob Titel und Bildausschnitte passen.
+
+Backup vor diesem Umbau: `backup/vor-cinematic-scroll-prototyp-2026-10-22`.
 
 ## Änderungen V1.1
 
