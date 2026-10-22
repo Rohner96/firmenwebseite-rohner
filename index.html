@@ -204,6 +204,38 @@
             <span class="photo-stamp small-stamp">BILDPLATZ 04</span>
           </a>
         </div>
+
+        <!-- INTERAKTIVER FUHRPARK: 25 visuelle Plätze; genaue Inventarliste folgt. -->
+        <div class="fleet-catalog reveal" id="fahrzeug-uebersicht">
+          <div class="fleet-catalog-header">
+            <div>
+              <span class="fleet-catalog-overline"><span class="fleet-catalog-dot"></span> UNSERE FAHRZEUGÜBERSICHT</span>
+              <h3>25 FAHRZEUGE.<br><span>25 PERSPEKTIVEN.</span></h3>
+            </div>
+            <div class="fleet-catalog-intro">
+              <p>Wähle eine gelbe Raute und entdecke das Fahrzeug in der Detailansicht.</p>
+              <span>VORSCHAU · 25 PLATZHALTER, NOCH KEINE VOLLSTÄNDIGE FAHRZEUGLISTE</span>
+            </div>
+          </div>
+          <div class="fleet-catalog-toolbar">
+            <div class="fleet-catalog-filters" role="group" aria-label="Fahrzeugübersicht filtern">
+              <button type="button" class="fleet-filter is-active" data-vehicle-filter="alle" aria-pressed="true">Alle</button>
+              <button type="button" class="fleet-filter" data-vehicle-filter="kran" aria-pressed="false">Kran</button>
+              <button type="button" class="fleet-filter" data-vehicle-filter="kipper" aria-pressed="false">Kipper</button>
+              <button type="button" class="fleet-filter" data-vehicle-filter="silo" aria-pressed="false">Silo</button>
+              <button type="button" class="fleet-filter" data-vehicle-filter="beton" aria-pressed="false">Fahrmischer</button>
+              <button type="button" class="fleet-filter" data-vehicle-filter="spezial" aria-pressed="false">Spezial</button>
+            </div>
+            <span class="fleet-catalog-total" id="fleet-visible-count" aria-live="polite">25 / 25</span>
+          </div>
+          <div class="vehicle-grid" id="vehicle-grid" aria-label="Fahrzeugübersicht">
+            <p class="fleet-grid-loading">Die Fahrzeugübersicht wird geladen …</p>
+          </div>
+          <div class="fleet-catalog-bottom">
+            <span><span class="fleet-catalog-dot"></span> FAHRZEUG AUSWÄHLEN, UM DETAILS ANZUZEIGEN</span>
+            <span>ROHNER AG / FUHRPARK</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -345,6 +377,35 @@
   </main>
 
   <footer class="site-footer"><div class="page-shell footer-row"><a class="footer-brand" href="#start">ROHNER<span> AG</span></a><span>© <span id="year">2026</span> Rohner AG Transporte</span><a href="#start">Zurück nach oben ↑</a></div><div class="page-shell footer-note">Entwurf V1.0 · Bildmaterial ist vorläufig und zeigt teilweise fremde Fahrzeuge / Orte. Vor einer Veröffentlichung bitte Originalfotos, Kontaktadresse und Rechtstexte prüfen. <details><summary>Bildnachweise</summary><p>Temporäre Fotos unter <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash-Lizenz</a>, u. a. Zieben VH, Jan Huber, John Kakuk, Muhammad Shakir und LEGENDERRY. Externe Bilder werden nur für die Designvorschau eingesetzt.</p></details></div></footer>
+  <!-- FZG-DETAIL: Ein wiederverwendbares Fenster für alle 25 Rauten. -->
+  <dialog class="vehicle-dialog" id="vehicle-dialog" aria-labelledby="vehicle-dialog-title" aria-modal="true">
+    <button type="button" class="vehicle-dialog-close" aria-label="Fahrzeugansicht schliessen">×</button>
+    <div class="vehicle-dialog-grid">
+      <div class="vehicle-dialog-image-area">
+        <img id="vehicle-dialog-image" src="" alt="">
+        <div class="vehicle-dialog-image-fallback" aria-hidden="true"><span>ROHNER<br>FUHRPARK</span></div>
+        <span class="vehicle-dialog-photo-note">BILDPLATZHALTER · FOTO SPÄTER ERSETZEN</span>
+      </div>
+      <div class="vehicle-dialog-info">
+        <div class="vehicle-dialog-topline"><span>ROHNER AG / FAHRZEUGDETAIL</span><span id="vehicle-dialog-counter">01 / 25</span></div>
+        <span class="vehicle-dialog-type" id="vehicle-dialog-type">KRANFAHRZEUG</span>
+        <h2 id="vehicle-dialog-title">Fahrzeug 01</h2>
+        <p id="vehicle-dialog-description">Weitere Angaben folgen.</p>
+        <dl class="vehicle-dialog-facts">
+          <div><dt>Fahrzeug / Modell</dt><dd id="vehicle-dialog-model">Wird ergänzt</dd></div>
+          <div><dt>Aufbau / Ausrüstung</dt><dd id="vehicle-dialog-equipment">Wird ergänzt</dd></div>
+          <div><dt>Einsatzbereich</dt><dd id="vehicle-dialog-operation">Wird ergänzt</dd></div>
+        </dl>
+        <p class="vehicle-dialog-disclaimer">Entwurfsansicht: Mit Ausnahme des bekannten Volvo FH 540 sind Fahrzeugnamen, Zuordnungen und Angaben noch Musterplätze.</p>
+        <a href="#kontakt" class="vehicle-dialog-cta">Transport anfragen <span aria-hidden="true">↗</span></a>
+        <div class="vehicle-dialog-pager">
+          <button type="button" class="vehicle-dialog-prev">← Vorheriges Fahrzeug</button>
+          <button type="button" class="vehicle-dialog-next">Nächstes Fahrzeug →</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="lightbox" id="lightbox" aria-label="Galeriebild"><button class="lightbox-close" type="button" aria-label="Bild schliessen">×</button><div class="lightbox-inner"><img id="lightbox-image" alt=""><div class="lightbox-caption"><span id="lightbox-title"></span><small>PLATZHALTERFOTO · MOTIV SPÄTER ERSETZEN</small></div></div></dialog>
 </body>
 </html>
