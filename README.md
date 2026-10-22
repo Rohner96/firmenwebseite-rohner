@@ -4,9 +4,9 @@
 
 ## Lokal anschauen
 
-1. In VS Code das Projekt \`firmenwebseite-rohner\` öffnen.
-2. Im Terminal einmal \`git pull origin main\` ausführen.
-3. \`index.html\` mit der Erweiterung **Live Server** öffnen.
+1. In VS Code das Projekt `firmenwebseite-rohner` öffnen.
+2. Im Terminal einmal `git pull origin main` ausführen.
+3. `index.html` mit der Erweiterung **Live Server** öffnen.
 4. Durch die Seite scrollen, Leistungen anklicken, Galerie filtern und Fotos vergrössern.
 
 ## Designkonzept
@@ -24,16 +24,16 @@
 
 Derzeit verwenden mehrere Bildbereiche **temporäre Bilder von Unsplash**, teils mit fremden Fahrzeugen und Orten. Die Bilder sind **nicht** als Rohner-eigene Einsätze zu verstehen. Die sichtbar gekennzeichneten Bildplätze werden später gegen eigene Firmenfotos ersetzt.
 
-Die externen Bild-URLs stehen aktuell in \`index.html\` und für das interaktive Leistungsbild in \`js/main.js\`. Die Fotoplätze sind absichtlich so gebaut, dass vorhandene URLs durch lokale Pfade getauscht werden können, ohne die Layouts anzupassen.
+Die externen Bild-URLs stehen aktuell in `index.html` und für das interaktive Leistungsbild in `js/main.js`. Die Fotoplätze sind absichtlich so gebaut, dass vorhandene URLs durch lokale Pfade getauscht werden können, ohne die Layouts anzupassen.
 
 | Platz | Vorschlag für das finale Motiv | Späterer lokaler Pfad |
 |---|---|---|
-| 01 Hero | Querformatfoto eures markanten Volvo oder kurzer Film beim Anfahren | \`assets/images/hero-rohner.webp\` |
-| 02 Hauptfahrzeug | Volvo FH 540 / Fassi mit sauberen Fahrzeugdetails, seitlich | \`assets/images/fuhrpark-volvo.webp\` |
-| 03 Kipper | Euer Kipper beim Abladen / im Einsatz | \`assets/images/kipper.webp\` |
-| 04 Beton & Silo | Euer Fahrmischer oder Silozug, bevorzugt vor Ort | \`assets/images/beton-silo.webp\` |
-| 05 Über uns | Team, Fuhrpark oder Arbeitssituation | \`assets/images/team.webp\` |
-| 06–11 Galerie | Echte Transporte und Kranarbeiten aus unterschiedlichen Blickwinkeln | \`assets/images/galerie-01.webp\` … |
+| 01 Hero | Querformatfoto eures markanten Volvo oder kurzer Film beim Anfahren | `assets/images/hero-rohner.webp` |
+| 02 Hauptfahrzeug | Volvo FH 540 / Fassi mit sauberen Fahrzeugdetails, seitlich | `assets/images/fuhrpark-volvo.webp` |
+| 03 Kipper | Euer Kipper beim Abladen / im Einsatz | `assets/images/kipper.webp` |
+| 04 Beton & Silo | Euer Fahrmischer oder Silozug, bevorzugt vor Ort | `assets/images/beton-silo.webp` |
+| 05 Über uns | Team, Fuhrpark oder Arbeitssituation | `assets/images/team.webp` |
+| 06–11 Galerie | Echte Transporte und Kranarbeiten aus unterschiedlichen Blickwinkeln | `assets/images/galerie-01.webp` … |
 
 **Kriterien für gute Aufnahmen:**
 - Hero: Querformat (ideal 16:9), mindestens etwa 1920 px breit, freie Fläche für Text links.
@@ -44,16 +44,16 @@ Die externen Bild-URLs stehen aktuell in \`index.html\` und für das interaktive
 
 ## Anpassen
 
-\`css/style.css\` – Layout, Schriftgrössen, Rohner-Grün und Goldgelb.
+`css/style.css` – Layout, Schriftgrössen, Rohner-Grün und Goldgelb.
 
-\`js/main.js\` – Menü, Scroll- und Routenanimation, Dienstleistungsumschaltung, Galerie-Filter und Bildgrossansicht.
+`js/main.js` – Menü, Scroll- und Routenanimation, Dienstleistungsumschaltung, Galerie-Filter und Bildgrossansicht.
 
-\`index.html\` – Texte und alle fest eingebauten Bildplatzhalter.
+`index.html` – Texte und alle fest eingebauten Bildplatzhalter.
 
 ## Vor öffentlicher Veröffentlichung unbedingt prüfen
 
 1. Echte Rohner-Fotos bzw. lizenzierte Bilder verwenden, externe Vorschau-Platzhalter entfernen.
-2. **Kontaktadresse** (\`info@rohner-ag.ch\`) prüfen – stammt aus der früheren Testseite und wurde noch nicht verifiziert.
+2. **Kontaktadresse** (`info@rohner-ag.ch`) prüfen – stammt aus der früheren Testseite und wurde noch nicht verifiziert.
 3. Unternehmens- und Leistungsangaben, Rechtstexte, Datenschutzerklärung und Impressum vervollständigen.
 4. Gegebenenfalls Social-Media-Links und Logo als Originaldatei ergänzen.
 5. Mobilgeräte, Tastaturbedienung und Performance abschliessend testen.
@@ -65,4 +65,4 @@ Die verwendeten Vorschau-Fotos stammen aus **Unsplash** und unterliegen der [Uns
 
 ## Backup
 
-Die frühere 3D-Version liegt im GitHub-Branch \`backup/vor-cinematic-v1-2026-10-22\` und wurde nicht gelöscht. Der experimentelle Code \`js/volvo-prototype.js\` wird von der neuen Seite nicht mehr geladen.
+Die frühere 3D-Version liegt im GitHub-Branch `backup/vor-cinematic-v1-2026-10-22` und wurde nicht gelöscht. Der experimentelle Code `js/volvo-prototype.js` wird von der neuen Seite nicht mehr geladen.
