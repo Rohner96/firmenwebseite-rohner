@@ -167,7 +167,7 @@ export function createRohnerVolvo() {
     block(group, [2.06, 0.028, 0.04], [0, y, -3.795], steel, 0.01);
   }
   const sash = bar(group, [-0.66, 2.1, -3.83], [0.66, 2.78, -3.83], 0.028, chrome);
-  sign(group, 'VOLVO', 0.94, 0.18, [0, 2.93, -3.77], Math.PI, {
+  sign(group, 'VOLVO', 0.94, 0.18, [0, 2.93, -3.84], Math.PI, {
     base: 'transparent', ink: '#e9eee7', size: 112
   });
   block(group, [2.48, 0.35, 0.34], [0, 1.73, -3.75], paintBright, 0.075);
