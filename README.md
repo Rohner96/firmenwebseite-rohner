@@ -1,28 +1,68 @@
-# Rohner AG – interaktive 3D-Webseite
+# Rohner AG – Cinematic × The Journey
 
-## Stand (Oktober 2026)
+**Status:** Vorschau V1.0 (Oktober 2026). Die aktuelle Webseite verwendet **keine 3D-Technik**. Sie dient als modernes, responsives Grunddesign, in das später eure besten Rohner-Fotos und Videos eingesetzt werden.
 
-Die Firmenwebseite wird mit einer hochwertigen **fotorealistischen 3D-Reise** geplant: Der originale Rohner Volvo FH 540 (dunkelgrün/gelb), Fassi F545-Kran, Schweizer Landschaft, scrollgesteuerte Fahrt und Entladen.
+## Lokal anschauen
 
-Der erste rein geometrische JavaScript-LKW war qualitativ nicht ausreichend. Er ist **nicht mehr auf der Webseite sichtbar**. Die funktionierende Codeversion ist im GitHub-Branch `backup/volvo-prototyp-phase1-2026-10-22` gesichert. Die Startseite ist bis zur tatsächlichen Modellierung bewusst als schlanke Text-/Designansicht belassen.
+1. In VS Code das Projekt \`firmenwebseite-rohner\` öffnen.
+2. Im Terminal einmal \`git pull origin main\` ausführen.
+3. \`index.html\` mit der Erweiterung **Live Server** öffnen.
+4. Durch die Seite scrollen, Leistungen anklicken, Galerie filtern und Fotos vergrössern.
 
-## Vorgehen – ohne Kauf von 3D-Modellen
+## Designkonzept
 
-1. **Blender installieren**: https://www.blender.org/download/
-2. Fahrzeug anhand der vorhandenen Originalfotos mit nachvollziehbaren Mass- und Formreferenzen modellieren (kein automatisches Fantasie-Modell).
-3. Einmaliges statisches Qualitätsreview (Front, Seiten, Dach, Achsen, Original-Lackierung).
-4. Kranbauteile als separate Objekte/Gelenke modellieren, danach Animation testen.
-5. PBR-Materialien, realistische Beleuchtung und passende, optimierte Umgebung.
-6. Export als `assets/models/rohner-volvo-fh540.glb` und Integration in die Three.js-Scrollszene.
+- **Cinematic Hero:** Grosser Titel mit bildschirmfüllendem Foto.
+- **The Journey:** Gelbe Routenlinie, Scrollfortschritt, dezente Einblendungen.
+- **Leistungen:** Klickbare Service-Bereiche mit wechselnden Bildern und Text.
+- **Fuhrpark:** Grosses Fahrzeugporträt plus weitere Fahrzeugbilder.
+- **Über uns:** Ruhiger emotionaler Bereich.
+- **Geschichte:** Zeitstrahl-Platzhalter ohne erfundene Jahreszahlen.
+- **Galerie:** Filter mit Kran, Transport, Baustelle; Bilder in Grossansicht.
+- **Kontakt:** Einfache E-Mail-Handlung, bevor ein echtes Anfrageformular dazukommt.
 
-**Wichtig:** Ein kostenfreies Blender-Modell kann sehr hochwertig werden, erfordert aber sorgfältige Modellierarbeit. Fotorealismus ist derzeit noch nicht erreicht.
+## Platzhalterfotos
 
-Die früheren `js/main.js`- und `js/volvo-prototype.js`-Dateien sind nur als Referenz für die bestehende Scrolltechnik enthalten; sie werden im HTML derzeit **nicht geladen**.
+Derzeit verwenden mehrere Bildbereiche **temporäre Bilder von Unsplash**, teils mit fremden Fahrzeugen und Orten. Die Bilder sind **nicht** als Rohner-eigene Einsätze zu verstehen. Die sichtbar gekennzeichneten Bildplätze werden später gegen eigene Firmenfotos ersetzt.
 
-## Bestehende Struktur
+Die externen Bild-URLs stehen aktuell in \`index.html\` und für das interaktive Leistungsbild in \`js/main.js\`. Die Fotoplätze sind absichtlich so gebaut, dass vorhandene URLs durch lokale Pfade getauscht werden können, ohne die Layouts anzupassen.
 
-- `index.html`, `css/style.css`: aktuell laufende Text-/Designansicht
-- `js/`: bisherige experimentelle 3D-Logik, vorübergehend deaktiviert
-- `assets/models/`: künftiges GLB-Modell
-- `assets/textures/`: hochwertige Oberflächentexturen
-- `assets/hdr/`: Umgebungslicht / HDRI
+| Platz | Vorschlag für das finale Motiv | Späterer lokaler Pfad |
+|---|---|---|
+| 01 Hero | Querformatfoto eures markanten Volvo oder kurzer Film beim Anfahren | \`assets/images/hero-rohner.webp\` |
+| 02 Hauptfahrzeug | Volvo FH 540 / Fassi mit sauberen Fahrzeugdetails, seitlich | \`assets/images/fuhrpark-volvo.webp\` |
+| 03 Kipper | Euer Kipper beim Abladen / im Einsatz | \`assets/images/kipper.webp\` |
+| 04 Beton & Silo | Euer Fahrmischer oder Silozug, bevorzugt vor Ort | \`assets/images/beton-silo.webp\` |
+| 05 Über uns | Team, Fuhrpark oder Arbeitssituation | \`assets/images/team.webp\` |
+| 06–11 Galerie | Echte Transporte und Kranarbeiten aus unterschiedlichen Blickwinkeln | \`assets/images/galerie-01.webp\` … |
+
+**Kriterien für gute Aufnahmen:**
+- Hero: Querformat (ideal 16:9), mindestens etwa 1920 px breit, freie Fläche für Text links.
+- Fuhrpark: Fahrzeug vollständig sichtbar, ruhiger Hintergrund, gute Lichtstimmung.
+- Galerie: Mix aus Übersicht, Detail, Arbeitssituation, Perspektiven und Tageszeiten.
+- Möglichst keine erkennbaren Personen oder Kennzeichen ohne Prüfung der Rechte/Einwilligung.
+- Vor Veröffentlichung Bildoptimierung (WebP/AVIF) und Freigabe.
+
+## Anpassen
+
+\`css/style.css\` – Layout, Schriftgrössen, Rohner-Grün und Goldgelb.
+
+\`js/main.js\` – Menü, Scroll- und Routenanimation, Dienstleistungsumschaltung, Galerie-Filter und Bildgrossansicht.
+
+\`index.html\` – Texte und alle fest eingebauten Bildplatzhalter.
+
+## Vor öffentlicher Veröffentlichung unbedingt prüfen
+
+1. Echte Rohner-Fotos bzw. lizenzierte Bilder verwenden, externe Vorschau-Platzhalter entfernen.
+2. **Kontaktadresse** (\`info@rohner-ag.ch\`) prüfen – stammt aus der früheren Testseite und wurde noch nicht verifiziert.
+3. Unternehmens- und Leistungsangaben, Rechtstexte, Datenschutzerklärung und Impressum vervollständigen.
+4. Gegebenenfalls Social-Media-Links und Logo als Originaldatei ergänzen.
+5. Mobilgeräte, Tastaturbedienung und Performance abschliessend testen.
+6. Google Fonts und externe Unsplash-Bilder derzeit benötigen Internetzugang; für Veröffentlichung nach Möglichkeit lokal hosten und datenschutzrechtlich prüfen.
+
+## Bildlizenz im Entwurf
+
+Die verwendeten Vorschau-Fotos stammen aus **Unsplash** und unterliegen der [Unsplash-Lizenz](https://unsplash.com/license). Die Site kennzeichnet sie als vorläufig und nennt die Bildquelle im Footer. Vor dem echten Launch bevorzugen wir ausschliesslich eigene freigegebene Rohner-Motive.
+
+## Backup
+
+Die frühere 3D-Version liegt im GitHub-Branch \`backup/vor-cinematic-v1-2026-10-22\` und wurde nicht gelöscht. Der experimentelle Code \`js/volvo-prototype.js\` wird von der neuen Seite nicht mehr geladen.
