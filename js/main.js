@@ -67,10 +67,15 @@
     const rect = cinemaSection.getBoundingClientRect();
     const usable = Math.max(1, cinemaSection.offsetHeight - innerHeight);
     const fraction = clip(-rect.top / usable);
-    const sceneValue = fraction * (cinemaFrames.length - 1);
-    const active = Math.round(sceneValue);
-    const base = Math.floor(sceneValue);
-    const blend = sceneValue - base;
+    // Each chapter holds its image before a brief cinematic dissolve.
+    // The last chapter stays visible until the next website section begins.
+    const segmentPosition = fraction * cinemaFrames.length;
+    const base = Math.min(cinemaFrames.length - 1, Math.floor(segmentPosition));
+    const blend = base === cinemaFrames.length - 1 ? 0 :
+      clip((segmentPosition - base - 0.64) / 0.36);
+    const sceneValue = base + blend;
+    const active = Math.min(cinemaFrames.length - 1,
+      base + (blend >= .5 ? 1 : 0));
 
     cinemaFrames.forEach((frame, index) => {
       // Earlier frame stays opaque while the next image dissolves over it.
@@ -116,7 +121,7 @@
       const startY = scrollY + rect.top;
       const distance = Math.max(1, cinemaSection.offsetHeight - innerHeight);
       scrollTo({
-        top: startY + (index / (cinemaFrames.length - 1)) * distance,
+        top: startY + (index / cinemaFrames.length + 0.035) * distance,
         behavior: reducedMotion.matches ? "auto" : "smooth"
       });
     });
