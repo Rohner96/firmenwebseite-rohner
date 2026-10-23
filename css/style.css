@@ -837,15 +837,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
    ROHNER – Typografie-Korrektur / offizieller Firmenslogan
    Separate headline lines eliminate colliding outline letterforms.
    =============================================================== */
-.hero-slogan{
-  margin-top:26px;
-  color:var(--gold);
-  font:800 clamp(16px,1.45vw,22px)/1.45 Manrope,Arial,sans-serif;
-  letter-spacing:.015em;
-  max-width:550px;
-  text-wrap:balance;
-}
-.hero-slogan + .hero-lead{margin-top:9px}
 .intro-grid > div:last-child{min-width:0}
 .intro-title{
   display:flex;
@@ -875,8 +866,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   .intro-title{font-size:clamp(46px,8.3vw,83px)!important}
 }
 @media(max-width:650px){
-  .hero-slogan{font-size:15px;margin-top:20px}
-  .hero-slogan + .hero-lead{margin-top:8px}
   .intro-title{font-size:clamp(37px,9.3vw,62px)!important;gap:7px}
   .intro-title-outline{font-size:.9em;letter-spacing:0;-webkit-text-stroke:1px var(--ink)}
 }
@@ -1719,4 +1708,59 @@ body.vehicle-detail-open{overflow:hidden}
 @media(max-width:650px){
   .site-header .brand-official{width:min(calc(100vw - var(--gutter)*2 - 66px),285px)}
   .site-header .brand-official img{width:100%;height:100%;object-fit:contain}
+}
+
+
+/* ==============================================================
+   ROHNER / HERO V1.8 – Slogan statt alter XL-Schlagzeile
+   Drei Zeilen links im ruhigen Bildbereich. Die Original-Flotte bleibt
+   rechts sichtbar; der kleinere Untertitel wurde bewusst entfernt.
+   ============================================================== */
+.hero .hero-content{
+  top:-5.2vh;
+}
+.hero h1.hero-main-title{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:clamp(2px,.28vw,5px);
+  max-width:min(660px,45vw);
+  font-family:Manrope,Arial,sans-serif;
+  font-size:clamp(49px,4.15vw,78px);
+  font-weight:800;
+  line-height:1.03;
+  letter-spacing:-.058em;
+  text-transform:none;
+  color:#fff;
+  text-wrap:nowrap;
+}
+.hero-main-title span{display:block;white-space:nowrap}
+.hero-main-title .hero-main-title-accent{color:var(--gold)}
+.hero .hero-lead{
+  max-width:490px;
+  margin-top:26px;
+  line-height:1.58;
+}
+.hero .hero-actions{margin-top:32px}
+@media(max-width:1100px){
+  .hero h1.hero-main-title{
+    max-width:76vw;
+    font-size:clamp(43px,5.55vw,65px);
+  }
+  .hero .hero-content{top:-4vh}
+}
+@media(max-width:650px){
+  .hero h1.hero-main-title{
+    max-width:100%;
+    font-size:clamp(35px,8.9vw,55px);
+    line-height:1.07;
+    letter-spacing:-.055em;
+  }
+  .hero .hero-content{top:-3.5vh;padding-top:30px}
+  .hero .hero-topline{margin-bottom:18px}
+  .hero .hero-lead{font-size:15px;margin-top:23px;max-width:340px}
+  .hero .hero-actions{margin-top:27px}
+}
+@media(max-width:380px){
+  .hero h1.hero-main-title{font-size:clamp(32px,8.9vw,37px)}
 }
