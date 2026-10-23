@@ -9,6 +9,14 @@
 3. `index.html` über **Live Server** öffnen.
 4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
 
+## Hero V1.8 – Firmenclaim als Titel
+
+Der Startbildschirm trägt neu den offiziellen Claim **„Ihr Partner rund um den Transport“** als grosse, **dreizeilige** Hauptüberschrift. „Ihr Partner“ ist gelb, „rund um den Transport“ weiss. Die Gestaltung ist bewusst kleiner und auf die **linke Bildhälfte** begrenzt, sodass die echte, bei Nacht beleuchtete Rohner-Flotte auf dem Titelmotiv sichtbar bleibt. Der bisherige Titel „WIR BEWEGEN MEHR.“ und die kleine doppelte Claim-Zeile wurden entfernt.
+
+Der erklärende Text **„Nicht einfach von A nach B. Sondern mit Erfahrung, Präzision und Leidenschaft.“** bleibt erhalten. Ebenso werden die Buttons, der Scrollhinweis und die Kapitelnummer unverändert angezeigt. Die Entwicklungsbeschriftung **„Bildplatz 01 / Titelmotiv“** ist entfernt.
+
+Dateien: `index.html` und `css/style.css`. Zur Kontrolle nach `git pull origin main` den Browser mit `Ctrl + Shift + R` aktualisieren. Für die endgültige Abnahme auf Desktop und Smartphone die Text-/Bildbalance nochmals visuell prüfen.
+
 ## Titelmotiv 01 – Rohner-Flotte bei Nacht
 
 Das Startbild `BILDPLATZ 01 / TITELMOTIV` nutzt jetzt die echte Rohner-Flottenaufnahme `images/titelmotiv-01.jpg` (1920 × 1080, optimiertes JPEG). Grundlage ist die vom Nutzer eingereichte Originalfotografie. Die ebenfalls lokal abgelegte PDF-Version ist **nicht** als Bildquelle für das HTML nötig: Ein `<img>`-Element kann PDF-Dateien nicht unmittelbar anzeigen. Beim nächsten `git pull origin main` wird die benötigte JPEG-Datei automatisch in den Projektordner geladen.
