@@ -1646,3 +1646,77 @@ body.vehicle-detail-open{overflow:hidden}
   .mobile-menu a{font-size:clamp(24px,6.4vw,32px)}
   .footer-brand-official{width:min(100%,305px)}
 }
+
+
+/* V1.7 – ORIGINAL LOGO FROM PDF, NO REPAINTING OR FILTERING
+   The logo contains deep-green letters and thin lines. Put the whole
+   navigation/footer on ivory to provide contrast; the logo itself
+   stays fully transparent. Do not add a separate plaque. */
+.site-header,
+.site-header.is-scrolled,
+.site-header.menu-is-open{
+  color:#10382b;
+  background:rgba(243,242,235,.97);
+  box-shadow:0 1px 0 rgba(8,64,42,.12);
+  backdrop-filter:blur(14px);
+}
+.site-header .brand-official,
+.footer-brand-official{
+  background:transparent!important;
+  border:0!important;
+  overflow:visible;
+}
+.site-header .brand-official img,
+.footer-brand-official img{
+  display:block;
+  object-fit:contain;
+  object-position:center left;
+  filter:none!important;
+  transform:none!important;
+  opacity:1;
+  max-width:100%;
+}
+.desktop-nav a{
+  color:#133d30;
+}
+.desktop-nav a:hover,
+.desktop-nav a[aria-current="location"]{
+  color:#956f05;
+}
+.desktop-nav a:after{background:#ad8909}
+.header-cta{
+  color:#113b2c;
+  border-color:rgba(12,72,49,.5);
+}
+.header-cta:hover{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#102d21;
+}
+.menu-button{border-color:rgba(12,72,49,.4)}
+.menu-button span{background:#113b2c}
+.menu-button:hover,.menu-button:focus-visible{background:rgba(218,186,73,.18)}
+.mobile-menu{
+  background:#f2f0e9;
+  box-shadow:0 12px 30px rgba(0,0,0,.15);
+}
+.mobile-menu a{
+  color:#133b2c;
+  border-color:rgba(17,75,51,.16);
+}
+.mobile-menu a:hover{color:#957113}
+/* Full-width light footer: original deep-green lettering remains visible. */
+.site-footer{
+  background:#f0efe7;
+  color:#163e2f;
+}
+.footer-row>span,.footer-row>a:last-child{color:#38584a}
+.footer-note{
+  border-color:rgba(16,62,44,.18);
+  color:#64786b;
+}
+.footer-note summary{color:#234a39}
+@media(max-width:650px){
+  .site-header .brand-official{width:min(calc(100vw - var(--gutter)*2 - 66px),285px)}
+  .site-header .brand-official img{width:100%;height:100%;object-fit:contain}
+}
