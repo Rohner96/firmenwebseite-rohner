@@ -9,6 +9,12 @@
 3. `index.html` über **Live Server** öffnen.
 4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
 
+## Titelmotiv 01 – Rohner-Flotte bei Nacht
+
+Das Startbild `BILDPLATZ 01 / TITELMOTIV` nutzt jetzt die echte Rohner-Flottenaufnahme `images/titelmotiv-01.jpg` (1920 × 1080, optimiertes JPEG). Grundlage ist die vom Nutzer eingereichte Originalfotografie. Die ebenfalls lokal abgelegte PDF-Version ist **nicht** als Bildquelle für das HTML nötig: Ein `<img>`-Element kann PDF-Dateien nicht unmittelbar anzeigen. Beim nächsten `git pull origin main` wird die benötigte JPEG-Datei automatisch in den Projektordner geladen.
+
+Die CSS-Regel `.hero-image` verwendet `width:100%; height:100%; object-fit:cover; object-position:center 53%`. Dadurch wird das Motiv je nach Bildschirmformat **beschnitten, aber nie in die Breite oder Höhe verzerrt**. Auf sehr schmalen Smartphone-Displays zeigt der Cover-Ausschnitt naturgemäss nur einen mittleren Teil des breiten Flottenfotos.
+
 ## Offizielles Rohner AG Logo
 
 Die Datei `assets/rohner-logo-offiziell.svg` ist die **Web-Vektorfassung des vom Unternehmen gelieferten offiziellen Logos** aus `2023_Logo_Rohner_rechts_4f.pdf`. Sie enthält die grün-gelbe Wortmarke **„rohner ag“**, die beiden grünen Querlinien und den Zusatz **„Transporte 5462 Siglistorf“**. Diese Datei ist ab jetzt die Referenz für die Website; statt eines frei nachgebauten Schriftzugs immer dieses Originalmotiv verwenden.
