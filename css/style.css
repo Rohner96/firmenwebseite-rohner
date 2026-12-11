@@ -42,7 +42,9 @@
   background:var(--ivory);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:78px}
+/* Sprungziele (z. B. Menü → „Leistungen“) landen direkt unter der Kopfzeile:
+   scroll-padding-top = Höhe der Kopfzeile nach dem Scrollen (90/85/80px). */
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;min-width:320px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.menu-open,body.lightbox-open{overflow:hidden}
 button,input{font:inherit}
@@ -54,8 +56,12 @@ h1,h2,h3{font-family:Manrope,Arial,sans-serif}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 [hidden]{display:none!important}
 
+@media(max-width:1240px){
+  html{scroll-padding-top:85px}
+}
 @media(max-width:650px){
   :root{--gutter:22px}
+  html{scroll-padding-top:80px}
 }
 
 

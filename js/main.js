@@ -1,5 +1,6 @@
-/* ROHNER AG – Cinematic (Version 1.1).
-   No 3D. All motion and interactive elements respect reduced-motion settings. */
+/* ROHNER AG TRANSPORTE – Bedienung und Bewegung der Webseite.
+   Menü · Filmreise · Leistungen · Galerie · Fahrzeugübersicht · Kontaktformular.
+   Alle Animationen respektieren die Einstellung „Bewegung reduzieren“. */
 (() => {
   "use strict";
 
@@ -9,7 +10,9 @@
   const header = $("#site-header");
   const menuButton = $("#menu-button");
   const mobileMenu = $("#mobile-menu");
-  const sections = $$("main section[id]");
+  // Only top-level sections drive the menu highlight. (The hidden vehicle
+  // detail panel inside the fleet is a nested <section> and must not count.)
+  const sections = $$("main > section[id]");
 
   $("#year").textContent = new Date().getFullYear();
 
@@ -50,7 +53,7 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !mobileMenu.hidden) closeMenu();
   });
-  matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
+  matchMedia("(min-width: 1241px)").addEventListener("change", (event) => {
     if (event.matches) closeMenu();
   });
 
@@ -210,12 +213,9 @@
   if (skipFilm) {
     skipFilm.addEventListener("click", (event) => {
       event.preventDefault();
-      const nextSection = document.getElementById("intro");
-      if (!nextSection) return;
-      window.scrollTo({
-        top: scrollY + nextSection.getBoundingClientRect().top - 76,
-        behavior: "instant"
-      });
+      // Jump instantly (smooth scrolling would play the whole film strip).
+      // The CSS scroll-padding keeps the target clear of the fixed header.
+      document.getElementById("intro")?.scrollIntoView({ behavior: "instant", block: "start" });
     });
   }
 
