@@ -1,6 +1,6 @@
 # Rohner AG Transporte – Firmenwebseite
 
-**Status:** Entwurf V1.9 (11.12.2026) – noch nicht veröffentlicht.
+**Status:** Entwurf V2.0 (11.12.2026) – noch nicht veröffentlicht.
 Design, Aufbau und Funktionen stehen. Die meisten Fotos und viele Angaben sind noch **Platzhalter** (siehe unten).
 
 Die Seite besteht nur aus HTML, CSS und JavaScript. Sie braucht keinen eigenen Server, keine Datenbank und keine Zusatzprogramme.
@@ -26,6 +26,7 @@ Die Seite besteht nur aus HTML, CSS und JavaScript. Sie braucht keinen eigenen S
 | `images/` | Eigene Fotos (z. B. `titelmotiv-01.jpg`) |
 | `assets/rohner-logo-offiziell.svg` | Offizielles Logo (siehe unten) |
 | `assets/fonts/` | Schriften DM Sans und Manrope (lokal, siehe unten) |
+| `favicon.ico`, `assets/icons/` | Symbol im Browser-Tab und auf dem Handy-Startbildschirm (gelb-grünes «r») |
 
 ### Abschnitte der Seite (in dieser Reihenfolge)
 
@@ -46,7 +47,9 @@ Die Seite besteht nur aus HTML, CSS und JavaScript. Sie braucht keinen eigenen S
 
 | Element | Stand |
 |---|---|
-| Logo | ✅ Original (aus `2023_Logo_Rohner_rechts_4f.pdf`) |
+| Logo | ✅ Original, korrigiertes Logo ab April 2024, rechtsbündige Variante |
+| Farben | ✅ Logo-Gelb und Logo-Grün (siehe „Farben“) |
+| Symbol im Browser-Tab | ✅ Original-Signet «r» in Gelb/Grün |
 | Startbild | ✅ Echtes Foto der Rohner-Flotte bei Nacht |
 | Claim „Ihr Partner rund um den Transport“ | ✅ Offizieller Firmenclaim |
 | Volvo FH 540 mit Fassi F545 | ✅ Aus Rohner-Referenzbildern |
@@ -61,11 +64,30 @@ Die Seite besteht nur aus HTML, CSS und JavaScript. Sie braucht keinen eigenen S
 
 ## Logo
 
-`assets/rohner-logo-offiziell.svg` ist die Web-Fassung des offiziellen Logos aus `2023_Logo_Rohner_rechts_4f.pdf` (grün-gelbe Wortmarke „rohner ag“, zwei grüne Linien, „Transporte 5462 Siglistorf“). Die Vektorpfade stammen unverändert aus der PDF. Bei Änderungen immer von der Original-PDF ausgehen, nie das Logo nachzeichnen.
+`assets/rohner-logo-offiziell.svg` ist die Web-Fassung des offiziellen Logos (grün-gelbe Wortmarke „rohner ag“, zwei grüne Linien, „Transporte 5462 Siglistorf“). Die Vektorpfade stammen unverändert aus der Original-PDF. Sie entsprechen genau dem **korrigierten Logo ab April 2024** (`2024_Logo_Rohner_gelb_gruen.pdf`, obere Variante; am 11.12.2026 Punkt für Punkt verglichen).
 
-Logofarben: Grün `#086a4e`, Gelb `#ffcb27`.
+**Immer die rechtsbündige Variante verwenden** (Schriftzug rechts auf den Linien). Bei Änderungen immer von der Original-PDF ausgehen, nie das Logo nachzeichnen.
 
 Kopf- und Fusszeile sind hell, damit die grüne Schrift gut lesbar bleibt. Das Logo wird ohne Schatten, Rahmen oder Farbeffekte gezeigt. Der Zusatz `?v=…` an der Bildadresse sorgt dafür, dass Browser keine alte Version aus dem Zwischenspeicher zeigen.
+
+## Farben
+
+Alle Farben der Webseite stammen aus dem Logo. Im Logo sind sie als Druckfarben (CMYK) angelegt; für den Bildschirm wurden sie mit einem Standard-Farbprofil umgerechnet:
+
+| Farbe | Druck (CMYK) | Bildschirm | Verwendung (Name in `css/style.css`) |
+|---|---|---|---|
+| Logo-Gelb | 0 / 20 / 93 / 0 | `#ffcb27` | Knöpfe, Hervorhebungen, Laufband (`--gold`) |
+| Logo-Grün | 89 / 33 / 77 / 26 | `#086a4e` | grüne Akzente auf hellem Grund (`--logo-green`) |
+| Tiefes Logo-Grün | – | `#043527` | dunkle Flächen (`--green`) |
+| Schriftfarbe | – | `#082019` | Text auf hellem Grund (`--ink`) |
+| Dunkles Logo-Gelb | – | `#856500` | gelbe Schrift auf hellem Grund, gut lesbar (`--gold-text`) |
+| Hellgrund | – | `#f2f0ea` | helle Abschnitte (`--ivory`) |
+
+Alle übrigen Grün- und Gelbtöne sind hellere oder dunklere Stufen dieser beiden Logo-Farben. Regel: Logo-Gelb nie als kleine Schrift auf hellem Grund verwenden (zu schwacher Kontrast), dafür gibt es `--gold-text`.
+
+## Symbol im Browser-Tab (Favicon)
+
+Das gelb-grüne «r» liegt als `favicon.ico` (16, 32 und 48 Pixel) im Hauptordner, dazu in `assets/icons/` als 180 px (iPhone-Startbildschirm) und 192 px (Android, Google-Suche). Die Farben sind dieselben wie im Logo. Falls das Symbol nach einer Änderung im Browser nicht wechselt: Die Zahl hinter `?v=` in `index.html` erhöhen.
 
 ## Schriften
 
@@ -123,8 +145,6 @@ Anleitungen: [Formspree + Turnstile](https://help.formspree.io/articles/form-and
 - [ ] Impressum und Datenschutzerklärung ergänzen
 - [ ] Echte Fotos für alle Bildplätze
 - [ ] Leistungen, Fahrzeugliste und Firmengeschichte bestätigen
-- [ ] Firmenfarben festlegen (Webseite nutzt derzeit ein gedämpftes Gold `#daba49` statt Logo-Gelb `#ffcb27`)
-- [ ] Quadratisches Symbol für den Browser-Tab (Favicon)
 - [ ] Kontaktformular aktivieren oder bewusst weglassen
 - [ ] Unsplash-Bildnachweise in der Fusszeile entfernen, sobald keine Fremdfotos mehr verwendet werden
 - [ ] Hinweise „Entwurf“ / „BILDPLATZ“ entfernen
@@ -133,6 +153,7 @@ Anleitungen: [Formspree + Turnstile](https://help.formspree.io/articles/form-and
 
 ## Änderungsverlauf
 
+- **V2.0 (11.12.2026)** – Farben der ganzen Seite auf Logo-Gelb und Logo-Grün umgestellt (gelbe Schrift auf hellem Grund besser lesbar), gelb-grünes «r» als Symbol im Browser-Tab, gut sichtbarer Rahmen für Tastaturbedienung, Zählung „01 / 07“ im Startbild entfernt.
 - **V1.9 (11.12.2026)** – Aufgeräumt: Gestaltungsdatei neu geordnet (gleiches Aussehen, jede Regel nur noch einmal), unbenutzte Dateien des alten 3D-Versuchs entfernt, Schriften lokal eingebunden, durchgehend „Sie“, Menü-Hervorhebung und Sprungziele korrigiert.
 - **V1.8** – Firmenclaim „Ihr Partner rund um den Transport“ als Haupttitel im Startbild.
 - **V1.7** – Echtes Titelfoto (Flotte bei Nacht); Logo direkt aus den Original-Vektorpfaden der PDF; helle Kopf- und Fusszeile.
