@@ -594,6 +594,82 @@
     }
   };
 
+  // Hover preview: the photo grows out of the sign (FLIP animation).
+  // It starts exactly on the cropped photo of the sign and expands to the
+  // full, uncropped photo centred on the sign; leaving reverses it.
+  const canHover = matchMedia("(hover: hover) and (pointer: fine)");
+  const previewState = new WeakMap();
+
+  const openPreview = (card) => {
+    const preview = $(".vehicle-hover-preview", card);
+    const img = preview && $("img", preview);
+    const photo = $(".vehicle-diamond-photo", card);
+    const frame = card.closest(".fleet-catalog");
+    if (!img || !img.naturalWidth || !photo || !frame) return;
+    const state = previewState.get(preview) || {};
+    clearTimeout(state.hideTimer);
+
+    const c = card.getBoundingClientRect();
+    const p = photo.getBoundingClientRect();
+    const f = frame.getBoundingClientRect();
+    const ratio = img.naturalWidth / img.naturalHeight;
+    const max = Math.min(380, f.width - 24, innerHeight * 0.55);
+    const w = ratio >= 1 ? max : max * ratio;
+    const h = ratio >= 1 ? max / ratio : max;
+    const cx = p.left + p.width / 2 - c.left;
+    const cy = p.top + p.height / 2 - c.top;
+    const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+    const left = clamp(cx - w / 2, f.left + 12 - c.left, f.right - 12 - w - c.left);
+    const top = clamp(cy - h / 2, f.top + 12 - c.top, f.bottom - 12 - h - c.top);
+    Object.assign(preview.style, {
+      left: left + "px", top: top + "px", width: w + "px", height: h + "px"
+    });
+
+    // Start frame: same size and crop as the photo inside the sign.
+    const scale = p.width / w;
+    const visibleH = Math.min(h, p.height / scale);
+    const focusY = parseFloat((photo.style.objectPosition || "50% 50%").split(" ")[1]) / 100 || 0.5;
+    const cutTop = (h - visibleH) * focusY;
+    const cutBottom = (h - visibleH) * (1 - focusY);
+    const dx = cx - (left + w / 2);
+    const dy = cy - (top + h / 2);
+    const from = {
+      transform: "translate(" + dx + "px," + dy + "px) scale(" + scale + ")",
+      clipPath: "inset(" + cutTop + "px 0px " + cutBottom + "px 0px)",
+      boxShadow: "0 0 0 0 rgba(255,213,60,0), 0 0 0 rgba(0,0,0,0)"
+    };
+    const to = {
+      transform: "translate(0,0) scale(1)",
+      // Negative inset so the gold edge and the shadow stay visible.
+      clipPath: "inset(-60px -90px -120px -90px)",
+      boxShadow: "0 0 0 3px #ffd53c, 0 28px 70px rgba(0,0,0,.55)"
+    };
+    state.animation?.cancel();
+    preview.classList.add("is-open");
+    state.animation = preview.animate([from, to], {
+      duration: reducedMotion.matches ? 1 : 420,
+      easing: "cubic-bezier(.2,.8,.2,1)",
+      fill: "both"
+    });
+    previewState.set(preview, state);
+  };
+
+  const closePreview = (card) => {
+    const preview = $(".vehicle-hover-preview", card);
+    const state = preview && previewState.get(preview);
+    if (!state?.animation) return;
+    const animation = state.animation;
+    animation.playbackRate = 1.35;
+    animation.reverse();
+    animation.finished.then(() => {
+      if (state.animation === animation && animation.playbackRate < 0) {
+        preview.classList.remove("is-open");
+        animation.cancel();
+        state.animation = null;
+      }
+    }).catch(() => {});
+  };
+
   const fillVehicleDetail = (vehicle) => {
     if (!vehicleDetail || !vehicle) return;
     activeVehicleNumber = vehicle.number;
@@ -702,9 +778,29 @@
   if (fleetGrid && fleetOverview && vehicleDetail) {
     renderFleetGrid();
 
+    let hoverTimer = null;
+    fleetGrid.addEventListener("pointerover", (event) => {
+      if (!canHover.matches || event.pointerType !== "mouse") return;
+      const card = event.target.closest(".vehicle-card");
+      if (!card || card.contains(event.relatedTarget)) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => openPreview(card), 90);
+    });
+    fleetGrid.addEventListener("pointerout", (event) => {
+      const card = event.target.closest(".vehicle-card");
+      if (!card || card.contains(event.relatedTarget)) return;
+      clearTimeout(hoverTimer);
+      closePreview(card);
+    });
+
     fleetGrid.addEventListener("click", (event) => {
       const button = event.target.closest(".vehicle-card");
       if (!button) return;
+      clearTimeout(hoverTimer);
+      $$(".vehicle-hover-preview.is-open", fleetGrid).forEach((preview) => {
+        preview.getAnimations().forEach((animation) => animation.cancel());
+        preview.classList.remove("is-open");
+      });
       openVehicleDetail(Number(button.dataset.vehicleNumber), button);
     });
 
