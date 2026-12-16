@@ -54,172 +54,6 @@
     if (event.matches) closeMenu();
   });
 
-  // CINEMATIC HORIZONTAL JOURNEY – V1.3
-  // Four contiguous full-screen photographs move right-to-left while the
-  // visitor scrolls down. The scroll position controls the x-transform of
-  // ONE rail; there is no slideshow fade, snapping or wheel interception.
-  const cinemaSection = document.getElementById("filmreise");
-  const cinemaStage = cinemaSection?.querySelector(".cinema-stage");
-  const cinemaRail = cinemaSection?.querySelector(".cinema-frames");
-  const cinemaFrames = cinemaSection
-    ? Array.from(cinemaSection.querySelectorAll(".cinema-frame"))
-    : [];
-  const cinemaSteps = cinemaSection
-    ? Array.from(cinemaSection.querySelectorAll(".cinema-step"))
-    : [];
-  const clip = (value, low = 0, high = 1) =>
-    Math.max(low, Math.min(high, value));
-
-  let cinemaTarget = 0;
-  let cinemaDisplayed = 0;
-  let cinemaAnimating = false;
-  let cinemaLastTime = 0;
-
-  const renderCinema = (progress) => {
-    if (!cinemaRail || cinemaFrames.length < 2 || reducedMotion.matches) return;
-
-    const lastIndex = cinemaFrames.length - 1;
-    const travel = clip(progress) * lastIndex;
-    // The parent rail is N viewports wide; moving by (N-1)/N of its
-    // width exactly aligns the final frame with the browser viewport.
-    const railX = -(clip(progress) * lastIndex / cinemaFrames.length * 100);
-    cinemaRail.style.transform = "translate3d(" + railX.toFixed(5) + "%,0,0)";
-    const active = Math.min(lastIndex, Math.round(travel));
-
-    cinemaFrames.forEach((frame, index) => {
-      const current = index === active;
-      frame.classList.toggle("is-current", current);
-      frame.setAttribute("aria-hidden", String(!current));
-      frame.inert = !current;
-
-      // Very small independent photo drift adds depth without fake 3D.
-      const image = frame.querySelector(".cinema-photo");
-      if (image && Math.abs(travel - index) < 1.5) {
-        const shift = clip((index - travel) * 16, -22, 22);
-        image.style.setProperty("--cinema-image-x", shift.toFixed(1) + "px");
-      }
-    });
-
-    cinemaSteps.forEach((button, index) => {
-      button.classList.toggle("is-current", index === active);
-      button.classList.toggle("is-complete", index < active);
-      if (index === active) button.setAttribute("aria-current", "step");
-      else button.removeAttribute("aria-current");
-
-      const fill = index === lastIndex
-        ? clip(travel - (lastIndex - 1))
-        : clip(travel - index);
-      button.style.setProperty("--cinema-step-fill", fill.toFixed(4));
-    });
-  };
-
-  const drawCinemaFrame = (now) => {
-    if (!cinemaAnimating || reducedMotion.matches) {
-      cinemaAnimating = false;
-      cinemaLastTime = 0;
-      return;
-    }
-    const elapsed = cinemaLastTime ? Math.min(now - cinemaLastTime, 64) : 16;
-    cinemaLastTime = now;
-    // Gentle damping reduces mouse-wheel judder; still follows
-    // reverse scrolling, trackpads and scrollbar dragging.
-    const factor = 1 - Math.exp(-elapsed / 85);
-    cinemaDisplayed += (cinemaTarget - cinemaDisplayed) * factor;
-
-    if (Math.abs(cinemaTarget - cinemaDisplayed) <= 0.0003) {
-      cinemaDisplayed = cinemaTarget;
-      cinemaAnimating = false;
-    }
-    renderCinema(cinemaDisplayed);
-    if (cinemaAnimating) requestAnimationFrame(drawCinemaFrame);
-    else cinemaLastTime = 0;
-  };
-
-  const syncCinema = () => {
-    if (!cinemaSection || !cinemaStage || cinemaFrames.length < 2) return;
-    if (reducedMotion.matches) return;
-
-    const rect = cinemaSection.getBoundingClientRect();
-    // Compare the section height with the actual sticky stage height,
-    // which is more reliable than innerHeight on mobile browser chrome.
-    const travelDistance = Math.max(1, cinemaSection.offsetHeight - cinemaStage.offsetHeight);
-    cinemaTarget = clip(-rect.top / travelDistance);
-
-    if (!cinemaAnimating) {
-      cinemaAnimating = true;
-      requestAnimationFrame(drawCinemaFrame);
-    }
-  };
-
-  const configureCinemaAccessibility = () => {
-    if (!cinemaSection) return;
-    if (reducedMotion.matches) {
-      cinemaSection.classList.remove("cinema-horizontal");
-      cinemaRail?.style.removeProperty("transform");
-      cinemaAnimating = false;
-      cinemaLastTime = 0;
-      cinemaFrames.forEach((frame) => {
-        frame.inert = false;
-        frame.setAttribute("aria-hidden", "false");
-      });
-    } else {
-      cinemaSection.classList.add("cinema-horizontal");
-      cinemaDisplayed = cinemaTarget;
-      renderCinema(cinemaDisplayed);
-      syncCinema();
-    }
-  };
-  configureCinemaAccessibility();
-  if (typeof reducedMotion.addEventListener === "function") {
-    reducedMotion.addEventListener("change", configureCinemaAccessibility);
-  }
-
-  // Load all four photographs before the visitor reaches the film strip.
-  if (cinemaSection && "IntersectionObserver" in window) {
-    const prefetch = new IntersectionObserver((entries, observer) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      cinemaFrames.forEach((frame) => {
-        const image = frame.querySelector(".cinema-photo");
-        if (!image) return;
-        image.loading = "eager";
-        if (image.decode) image.decode().catch(() => {});
-      });
-      observer.disconnect();
-    }, { rootMargin: "1200px 0px" });
-    prefetch.observe(cinemaSection);
-  }
-
-  // The markers jump to exact positions on the horizontal journey.
-  // If motion is reduced, the chapters become ordinary vertical sections.
-  cinemaSteps.forEach((button, index) => {
-    button.addEventListener("click", () => {
-      if (!cinemaSection || !cinemaStage || cinemaFrames.length < 2) return;
-      if (reducedMotion.matches) {
-        cinemaFrames[index]?.scrollIntoView({ behavior: "auto", block: "start" });
-        return;
-      }
-      const sectionTop = scrollY + cinemaSection.getBoundingClientRect().top;
-      const distance = Math.max(1, cinemaSection.offsetHeight - cinemaStage.offsetHeight);
-      const fraction = index / (cinemaFrames.length - 1);
-      window.scrollTo({ top: sectionTop + fraction * distance,
-        behavior: "smooth" });
-    });
-  });
-
-  const skipFilm = cinemaSection?.querySelector(".cinema-skip");
-  if (skipFilm) {
-    skipFilm.addEventListener("click", (event) => {
-      event.preventDefault();
-      const nextSection = document.getElementById("intro");
-      if (!nextSection) return;
-      window.scrollTo({
-        top: scrollY + nextSection.getBoundingClientRect().top - 76,
-        behavior: "instant"
-      });
-    });
-  }
-
-
   // Anchor links jump directly to the target section. Instead of a long
   // scroll ride, the page fades out briefly, jumps and fades back in.
   const jumpTo = (target, hash) => {
@@ -251,7 +85,7 @@
   let ticking = false;
   const updateScroll = () => {
     ticking = false;
-    header.classList.toggle("is-scrolled", scrollY > 30);
+    header.classList.toggle("is-scrolled", scrollY > 30 || document.body.classList.contains("subpage"));
 
     let active = sections[0]?.id;
     const threshold = innerHeight * 0.38;
@@ -265,7 +99,6 @@
         link.removeAttribute("aria-current");
       }
     });
-    syncCinema();
   };
   const requestScroll = () => {
     if (!ticking) {

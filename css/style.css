@@ -1847,3 +1847,14 @@ main{transition:opacity .22s ease}
 body.is-jumping main{opacity:0;transition-duration:.16s}
 @media (prefers-reduced-motion:reduce){body.is-jumping main{opacity:1}}
 main section[id]:focus{outline:none}
+
+/* V1.10 – Eigene Seiten für Geschichte und Galerie */
+.subpage main > section:first-child{padding-top:150px}
+.page-teaser{padding:70px 0}
+.page-teaser-row{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.page-teaser-row p{margin:0;font-size:1.25rem;max-width:520px}
+.page-teaser-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.about-links{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.desktop-nav a[aria-current="page"]{color:#956f05}
+.desktop-nav a[aria-current="page"]:after{right:0}
+@media (max-width:760px){.subpage main > section:first-child{padding-top:115px}.page-teaser{padding:50px 0}}
