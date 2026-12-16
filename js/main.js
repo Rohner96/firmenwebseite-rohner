@@ -269,14 +269,14 @@
   // Interactive services. The data is intentionally centralised for easy updates.
   const serviceImages = [
     "images/leistungen/kranarbeiten-1600.webp",
-    "https://images.unsplash.com/photo-1751054631354-a42bd7609d75?auto=format&fit=crop&w=1400&q=80",
+    "images/leistungen/kippertransporte-1024.webp",
     "https://images.unsplash.com/photo-1670509295484-df0c2512fec4?auto=format&fit=crop&w=1400&q=80",
     "https://images.unsplash.com/photo-1751221703362-4cc62ecb2f8f?auto=format&fit=crop&w=1400&q=80",
     "https://images.unsplash.com/photo-1763349148643-9b21e1cefe50?auto=format&fit=crop&w=1400&q=80"
   ];
   const services = [
     { title: "Kranarbeiten", eyebrow: "HEBEN & POSITIONIEREN", description: "Wo Präzision gefragt ist: Lasten bewegen und sicher am richtigen Ort positionieren.", alt: "Rohner-Volvo FH 540 hebt mit dem Fassi-Ladekran eine Pflanze auf die Dachterrasse eines Mehrfamilienhauses", original: true },
-    { title: "Kippertransporte", eyebrow: "SCHÜTTGUT & BAUSTELLEN", description: "Flexibler Transport von Kies, Sand, Aushub und weiteren Schüttgütern.", alt: "Kipper auf einer Baustelle – vorläufiges Fotomotiv" },
+    { title: "Kippertransporte", eyebrow: "SCHÜTTGUT & BAUSTELLEN", description: "Flexibler Transport von Kies, Sand, Aushub und weiteren Schüttgütern.", alt: "Grüner Rohner-Scania-4-Achs-Kipper wird auf einer Baustelle von einem Bagger mit Aushub beladen", original: true },
     { title: "Silotransporte", eyebrow: "SICHER & ZUVERLÄSSIG", description: "Transportlösungen für Silogüter – das passende Rohner-Einsatzfoto ergänzen wir später.", alt: "Transportfahrzeug – Platzhalter, noch kein Silofahrzeugfoto" },
     { title: "Betontransporte", eyebrow: "GUT ABGESTIMMT", description: "Mit unseren Fahrmischern unterstützen wir Bauprojekte zuverlässig und termingerecht.", alt: "Fahrmischer auf Baustelle – vorläufiges Fotomotiv" },
     { title: "Spezialtransporte", eyebrow: "BESONDERE AUFGABEN", description: "Für Baumaschinen, sperrige Güter und Transporte, die besondere Lösungen verlangen.", alt: "Baustellenfahrzeug – vorläufiges Fotomotiv" }
