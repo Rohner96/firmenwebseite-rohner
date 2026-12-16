@@ -271,14 +271,14 @@
     "images/leistungen/kranarbeiten-1600.webp",
     "images/leistungen/kippertransporte-1024.webp",
     "images/leistungen/silotransporte-1600.webp",
-    "https://images.unsplash.com/photo-1751221703362-4cc62ecb2f8f?auto=format&fit=crop&w=1400&q=80",
+    "images/leistungen/betontransporte-1600.webp",
     "images/leistungen/spezialtransporte-1600.webp"
   ];
   const services = [
     { title: "Kranarbeiten", eyebrow: "HEBEN & POSITIONIEREN", description: "Wo Präzision gefragt ist: Lasten bewegen und sicher am richtigen Ort positionieren.", alt: "Rohner-Volvo FH 540 hebt mit dem Fassi-Ladekran eine Pflanze auf die Dachterrasse eines Mehrfamilienhauses", original: true },
     { title: "Kippertransporte", eyebrow: "SCHÜTTGUT & BAUSTELLEN", description: "Flexibler Transport von Kies, Sand, Aushub und weiteren Schüttgütern.", alt: "Grüner Rohner-Scania-4-Achs-Kipper wird auf einer Baustelle von einem Bagger mit Aushub beladen", original: true },
     { title: "Silotransporte", eyebrow: "SICHER & ZUVERLÄSSIG", description: "Transportlösungen für Silogüter – sicher, sauber und termingerecht.", alt: "Grünes Rohner-Silofahrzeug mit angehobenem Kippsilo auf einem Kiesplatz", original: true },
-    { title: "Betontransporte", eyebrow: "GUT ABGESTIMMT", description: "Mit unseren Fahrmischern unterstützen wir Bauprojekte zuverlässig und termingerecht.", alt: "Fahrmischer auf Baustelle – vorläufiges Fotomotiv" },
+    { title: "Betontransporte", eyebrow: "GUT ABGESTIMMT", description: "Mit unseren Fahrmischern unterstützen wir Bauprojekte zuverlässig und termingerecht.", alt: "Grüner Rohner-Fahrmischer mit gelber Trommel vor einem Betonwerk", original: true, focus: "47% center" },
     { title: "Spezialtransporte", eyebrow: "BESONDERE AUFGABEN", description: "Für Baumaschinen, sperrige Güter und Transporte, die besondere Lösungen verlangen.", alt: "Grüne Rohner-Scania-Sattelzugmaschine mit Tieflader, beladen mit einem gelben Turmdrehkran-Ausleger", original: true }
   ];
   const tabs = $$(".service-tab");
@@ -310,6 +310,7 @@
       servicePhoto.src = serviceImages[index];
       servicePhoto.alt = item.alt;
       serviceFrame.classList.toggle("is-original", Boolean(item.original));
+      servicePhoto.style.objectPosition = item.focus || "";
       serviceFrame.classList.remove("image-unavailable", "is-changing");
     };
     image.onerror = () => {

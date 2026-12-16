@@ -17,7 +17,7 @@ Die Fotos aus dem Ordner „Rohner – The Journey“ sind eingebaut und fürs W
 - **Geschichte** (`images/geschichte/`): Archivbereich mit 6 historischen Bildern, per Klick in der Lightbox.
 - **Filmsequenz** (`images/filmsequenz/`): vier Fotos aus „Gallerie“ (Flotte, unterwegs, Kraneinsatz, Spiegelung), 1200 und 2200 px.
 - **Galerie** (`images/galerie/`): 56 Bilder, Filter Kranarbeiten / Holz & Rohre / Baustelle / Wegbau / Flotte & Unterwegs. Es werden zuerst 12 Bilder gezeigt, der Rest über „Weitere Bilder anzeigen“.
-- **Leistungen** (`images/leistungen/`): Titelbilder Kranarbeiten (WG 11), Kippertransporte (WG 9), Silotransporte (WG 7) und Spezialtransporte (WG 8). Betontransporte zeigt noch einen Platzhalter.
+- **Leistungen** (`images/leistungen/`): Titelbilder Kranarbeiten (WG 11), Kippertransporte (WG 9), Silotransporte (WG 7), Betontransporte (WG 10) und Spezialtransporte (WG 8).
 
 Neue Fotos: als WebP in den passenden Ordner legen und in `index.html` (Galerie/Geschichte) bzw. `fleetData` (Fuhrpark) eintragen.
 
