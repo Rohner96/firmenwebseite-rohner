@@ -443,75 +443,75 @@
     spezial: { label: "Spezialfahrzeug", code: "SP", action: "Spezialtransporte" }
   };
   const fleetData = {
-    1: { type: "spezial", title: "Scania S", model: "Scania S", equipment: "Sattelzugmaschine", operation: "Sattel-, Holz- und Tiefladertransporte",
+    1: { focus: "50% 50%", type: "spezial", title: "Scania S", model: "Scania S", equipment: "Sattelzugmaschine", operation: "Sattel-, Holz- und Tiefladertransporte",
       description: "Unsere grüne Scania S Sattelzugmaschine – unterwegs mit Flachbett-, Holz- und Tieflader-Auflieger.",
       alt: "Grüne Rohner-Scania-S-Sattelzugmaschine",
       photos: ["fahrzeug-01-1", "fahrzeug-01-2", "fahrzeug-01-3", "fahrzeug-01-4", "fahrzeug-01-5", "fahrzeug-01-6", "fahrzeug-01-7"] },
-    2: { type: "kran", title: "Scania mit HIAB eX 232", model: "Scania", equipment: "HIAB eX 232 HiPro Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
+    2: { focus: "50% 60%", cover: 2, type: "kran", title: "Scania mit HIAB eX 232", model: "Scania", equipment: "HIAB eX 232 HiPro Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
       description: "Weisse Scania mit HIAB-Ladekran – im Einsatz für Holz- und Rohrtransporte, auch in den Bergen.",
       alt: "Weisse Rohner-Scania mit HIAB-Ladekran",
       photos: ["fahrzeug-02-1", "fahrzeug-02-2", "fahrzeug-02-3", "fahrzeug-02-4", "fahrzeug-02-5"] },
-    3: { type: "kipper", title: "Scania R Sattelkipper", model: "Scania R", equipment: "Kippsattelauflieger", operation: "Schüttguttransporte",
+    3: { focus: "50% 55%", type: "kipper", title: "Scania R Sattelkipper", model: "Scania R", equipment: "Kippsattelauflieger", operation: "Schüttguttransporte",
       description: "Scania R mit Kippsattelauflieger für Kies, Aushub und Schüttgut.",
       alt: "Grüne Rohner-Scania-R mit Kippsattelauflieger",
       photos: ["fahrzeug-03-1", "fahrzeug-03-2", "fahrzeug-03-3"] },
-    4: { type: "spezial", title: "Iveco Daily", model: "Iveco Daily", equipment: "Lieferwagen", operation: "Kleintransporte und Kurierfahrten",
+    4: { focus: "50% 55%", type: "spezial", title: "Iveco Daily", model: "Iveco Daily", equipment: "Lieferwagen", operation: "Kleintransporte und Kurierfahrten",
       description: "Wendiger Lieferwagen für kleinere Transporte – auch in engen Altstadtgassen.",
       alt: "Weisser Iveco-Daily-Lieferwagen",
       photos: ["fahrzeug-04-1", "fahrzeug-04-2"] },
-    5: { type: "kran", title: "Scania mit HIAB X-HiPro 302", model: "Scania", equipment: "HIAB X-HiPro 302 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
+    5: { focus: "50% 55%", type: "kran", title: "Scania mit HIAB X-HiPro 302", model: "Scania", equipment: "HIAB X-HiPro 302 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
       description: "Weisse Scania mit HIAB X-HiPro 302 – für Holz-, Rohr- und Krantransporte.",
       alt: "Weisse Rohner-Scania mit HIAB-X-HiPro-302-Ladekran",
       photos: ["fahrzeug-05-1", "fahrzeug-05-2", "fahrzeug-05-3"] },
-    6: { cover: 1, type: "kipper", title: "Volvo FH Sattelkipper", model: "Volvo FH", equipment: "Kippsattelauflieger", operation: "Schüttguttransporte",
+    6: { focus: "50% 45%", cover: 1, type: "kipper", title: "Volvo FH Sattelkipper", model: "Volvo FH", equipment: "Kippsattelauflieger", operation: "Schüttguttransporte",
       description: "Volvo FH mit Kippsattelauflieger für Aushub, Kies und Recyclingmaterial.",
       alt: "Grüner Rohner-Volvo-FH mit Kippsattelauflieger",
       photos: ["fahrzeug-06-1", "fahrzeug-06-2"] },
-    7: { type: "silo", title: "Silo-Kipper", model: "Wird ergänzt", equipment: "Kippsilo", operation: "Silotransporte",
+    7: { focus: "50% 45%", type: "silo", title: "Silo-Kipper", model: "Wird ergänzt", equipment: "Kippsilo", operation: "Silotransporte",
       description: "Fahrzeug mit Kippsilo für lose Schüttgüter.",
       alt: "Grünes Rohner-Silofahrzeug mit Kippsilo",
       photos: ["fahrzeug-07-1", "fahrzeug-07-2"] },
-    8: { type: "spezial", title: "Scania S Sattelzug", model: "Scania S", equipment: "Sattelzugmaschine, Winterdienst-Schneepflug", operation: "Kipper-, Tieflader- und Winterdienst-Einsätze",
+    8: { focus: "50% 55%", type: "spezial", title: "Scania S Sattelzug", model: "Scania S", equipment: "Sattelzugmaschine, Winterdienst-Schneepflug", operation: "Kipper-, Tieflader- und Winterdienst-Einsätze",
       description: "Vielseitige Scania S Sattelzugmaschine – mit Kipper oder Tieflader und im Winter mit Schneepflug.",
       alt: "Grüne Rohner-Scania-S-Sattelzugmaschine",
       photos: ["fahrzeug-08-1", "fahrzeug-08-2", "fahrzeug-08-3", "fahrzeug-08-4", "fahrzeug-08-5", "fahrzeug-08-6", "fahrzeug-08-7"] },
-    9: { cover: 6, type: "kipper", title: "Scania R 4-Achs-Kipper", model: "Scania R", equipment: "4-Achs-Kipper", operation: "Schüttgut- und Baustellentransporte",
+    9: { focus: "50% 55%", cover: 6, type: "kipper", title: "Scania R 4-Achs-Kipper", model: "Scania R", equipment: "4-Achs-Kipper", operation: "Schüttgut- und Baustellentransporte",
       description: "Scania R 4-Achs-Kipper – kommt auch auf schmalen Wald- und Baustellenwegen ans Ziel.",
       alt: "Grüner Rohner-Scania-R-4-Achs-Kipper",
       photos: ["fahrzeug-09-1", "fahrzeug-09-2", "fahrzeug-09-3", "fahrzeug-09-4", "fahrzeug-09-5", "fahrzeug-09-6", "fahrzeug-09-7", "fahrzeug-09-8"] },
-    10: { cover: 1, type: "beton", title: "Volvo Fahrmischer", model: "Volvo", equipment: "Betonmischer-Aufbau", operation: "Betontransporte",
+    10: { focus: "50% 60%", cover: 1, type: "beton", title: "Volvo Fahrmischer", model: "Volvo", equipment: "Betonmischer-Aufbau", operation: "Betontransporte",
       description: "Volvo-Fahrmischer für die zuverlässige Belieferung mit Frischbeton.",
       alt: "Grüner Rohner-Volvo-Fahrmischer",
       photos: ["fahrzeug-10-1", "fahrzeug-10-2"] },
-    11: { cover: 1, type: "kran", title: "Volvo FH 540", model: "Volvo FH 540", equipment: "Fassi F545RA Ladekran", operation: "Krantransporte",
+    11: { focus: "50% 60%", cover: 1, type: "kran", title: "Volvo FH 540", model: "Volvo FH 540", equipment: "Fassi F545RA Ladekran", operation: "Krantransporte",
       description: "Unser Volvo FH 540 mit Fassi-F545RA-Kran – für präzise Hebearbeiten an Fassaden, Neubauten und Baustellen.",
       alt: "Grüner Rohner-Volvo-FH-540 mit Fassi-Ladekran",
       photos: ["fahrzeug-11-1", "fahrzeug-11-2", "fahrzeug-11-3", "fahrzeug-11-4", "fahrzeug-11-5", "fahrzeug-11-6", "fahrzeug-11-7", "fahrzeug-11-8", "fahrzeug-11-9", "fahrzeug-11-10", "fahrzeug-11-11"] },
-    12: { type: "kipper", title: "Scania R 4-Achs-Kipper", model: "Scania R", equipment: "4-Achs-Kipper", operation: "Schüttgut- und Baustellentransporte",
+    12: { focus: "50% 50%", type: "kipper", title: "Scania R 4-Achs-Kipper", model: "Scania R", equipment: "4-Achs-Kipper", operation: "Schüttgut- und Baustellentransporte",
       description: "Scania R 4-Achs-Kipper für Aushub, Kies und Baustellenlogistik.",
       alt: "Grüner Rohner-Scania-R-4-Achs-Kipper",
       photos: ["fahrzeug-12-1", "fahrzeug-12-2"] },
-    14: { type: "kipper", title: "Volvo FH Sattelkipper", model: "Volvo FH", equipment: "Alu-Kippsattelauflieger", operation: "Schüttguttransporte",
+    14: { focus: "50% 55%", type: "kipper", title: "Volvo FH Sattelkipper", model: "Volvo FH", equipment: "Alu-Kippsattelauflieger", operation: "Schüttguttransporte",
       description: "Volvo FH mit grossvolumigem Alu-Kippsattelauflieger.",
       alt: "Grüner Rohner-Volvo-FH mit Alu-Kippsattelauflieger",
       photos: ["fahrzeug-14-1", "fahrzeug-14-2"] },
-    15: { type: "spezial", title: "Scania 4-Achser", model: "Scania", equipment: "Wird ergänzt", operation: "Wird ergänzt",
+    15: { focus: "50% 55%", type: "spezial", title: "Scania 4-Achser", model: "Scania", equipment: "Wird ergänzt", operation: "Wird ergänzt",
       description: "Vierachsiges Scania-Fahrgestell. Aufbau und Einsatzbereich werden noch ergänzt.",
       alt: "Grünes Rohner-Scania-4-Achs-Fahrgestell",
       photos: ["fahrzeug-15-1"] },
-    16: { type: "beton", title: "Volvo FH", model: "Volvo FH", equipment: "Wird ergänzt", operation: "Betontransporte",
+    16: { focus: "50% 45%", type: "beton", title: "Volvo FH", model: "Volvo FH", equipment: "Wird ergänzt", operation: "Betontransporte",
       description: "Volvo FH im Einsatz rund um Beton. Genaue Angaben folgen.",
       alt: "Grüner Rohner-Volvo-FH auf einem Betonwerkgelände",
       photos: ["fahrzeug-16-1"] },
-    17: { type: "kipper", title: "Volvo FH 4-Achs-Kipper", model: "Volvo FH", equipment: "4-Achs-Kipper", operation: "Schüttgut- und Baustellentransporte",
+    17: { focus: "50% 60%", type: "kipper", title: "Volvo FH 4-Achs-Kipper", model: "Volvo FH", equipment: "4-Achs-Kipper", operation: "Schüttgut- und Baustellentransporte",
       description: "Dunkelblauer Volvo FH mit rotem Kipperaufbau – beim Beladen direkt ab Bagger.",
       alt: "Dunkelblauer Volvo-FH-Kipper mit rotem Aufbau",
       photos: ["fahrzeug-17-1"] },
-    24: { type: "kran", title: "Scania mit HIAB X-HiDuo 228", model: "Scania", equipment: "HIAB X-HiDuo 228 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
+    24: { focus: "50% 42%", type: "kran", title: "Scania mit HIAB X-HiDuo 228", model: "Scania", equipment: "HIAB X-HiDuo 228 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
       description: "Weisse Scania mit HIAB X-HiDuo 228 – unterwegs bis ins Bündnerland.",
       alt: "Weisse Rohner-Scania mit HIAB-Ladekran",
       photos: ["fahrzeug-24-1"] },
-    25: { type: "kran", title: "Scania S mit HIAB X-HiDuo 228", model: "Scania S", equipment: "HIAB X-HiDuo 228 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
+    25: { focus: "50% 55%", type: "kran", title: "Scania S mit HIAB X-HiDuo 228", model: "Scania S", equipment: "HIAB X-HiDuo 228 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
       description: "Weisse Scania S mit HIAB X-HiDuo 228 – für Holz, Rohre und Kranarbeiten.",
       alt: "Weisse Rohner-Scania-S mit HIAB-Ladekran",
       photos: ["fahrzeug-25-1", "fahrzeug-25-2", "fahrzeug-25-3", "fahrzeug-25-4", "fahrzeug-25-5"] }
@@ -563,13 +563,24 @@
             '</span>' +
           '</span>' +
         '</span>' +
+        '<span class="vehicle-hover-preview" aria-hidden="true"><img alt="" decoding="async"></span>' +
         '<span class="vehicle-card-title"></span>' +
         '<span class="vehicle-card-subtitle"></span>';
       const image = $(".vehicle-diamond-photo", button);
       image.onerror = () => { image.hidden = true; };
-      // "cover" picks a landscape photo for the sign (index into photos).
-      if (vehicle.photos.length) image.src = fleetImage(vehicle.photos[vehicle.cover || 0], 800);
-      else image.hidden = true;
+      // "cover" picks the photo for the sign (index into photos), "focus"
+      // keeps the vehicle inside the cropped sign. On hover the same photo
+      // appears uncropped in a larger preview above the sign.
+      const preview = $(".vehicle-hover-preview img", button);
+      if (vehicle.photos.length) {
+        const src = fleetImage(vehicle.photos[vehicle.cover || 0], 800);
+        image.src = src;
+        image.style.objectPosition = vehicle.focus || "50% 50%";
+        preview.src = src;
+      } else {
+        image.hidden = true;
+        $(".vehicle-hover-preview", button).remove();
+      }
       $(".vehicle-diamond-number", button).textContent =
         String(vehicle.number).padStart(2, "0");
       $(".vehicle-card-title", button).textContent = vehicle.title;

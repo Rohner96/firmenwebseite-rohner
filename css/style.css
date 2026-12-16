@@ -1806,20 +1806,45 @@ body.vehicle-detail-open{overflow:hidden}
   .vehicle-dialog-thumb{width:64px;height:46px}
 }
 
-/* V1.9.1 – Fuhrpark: ganze Fotos zeigen statt beschneiden.
-   Das Schild ist höher (Fotofeld ca. 4:3), das Foto liegt innerhalb der
-   geraden Schildkanten und wird mit object-fit:contain vollständig gezeigt. */
-.vehicle-diamond{aspect-ratio:1.42/1}
-.vehicle-diamond-photo{
-  top:5px;left:11%;right:11%;
-  width:78%;
-  height:calc(100% - 37px);
-  object-fit:contain;
-  background:#0b2f22;
-}
-.vehicle-diamond-photo-shade{display:none}
+/* V1.9.2 – Fuhrpark: Schild wie gehabt (gefülltes Foto, Ausschnitt pro
+   Fahrzeug über "focus" in fleetData). Beim Darüberfahren erscheint das
+   ganze Foto gross über dem Schild. Detailansicht zeigt das ganze Foto. */
 .vehicle-dialog-image-area>img{object-fit:contain;background:#09251c}
-@media(max-width:650px){
-  .vehicle-diamond{aspect-ratio:1.42/1}
-  .vehicle-diamond-photo{height:calc(100% - 32px)}
+.vehicle-hover-preview{
+  position:absolute;
+  left:50%;bottom:calc(100% - 26px);
+  z-index:20;
+  width:max-content;
+  padding:5px;
+  background:#ffd53c;
+  box-shadow:0 22px 55px rgba(0,0,0,.5);
+  opacity:0;
+  visibility:hidden;
+  transform:translate(-50%,12px) scale(.94);
+  transform-origin:50% 100%;
+  transition:opacity .22s ease,transform .26s cubic-bezier(.18,.74,.26,1.1),visibility 0s linear .26s;
+  pointer-events:none;
 }
+.vehicle-hover-preview img{display:block;width:auto;height:auto;max-width:min(340px,calc(100vw - 42px));max-height:340px}
+.vehicle-hover-preview:after{
+  content:"";position:absolute;left:50%;top:100%;
+  border:9px solid transparent;border-top-color:#ffd53c;transform:translateX(-50%);
+}
+@media(hover:hover) and (pointer:fine){
+  .vehicle-card:hover .vehicle-hover-preview,
+  .vehicle-card:focus-visible .vehicle-hover-preview{
+    opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);
+    transition:opacity .22s ease .12s,transform .26s cubic-bezier(.18,.74,.26,1.1) .12s,visibility 0s;
+  }
+}
+@media(hover:none),(pointer:coarse){.vehicle-hover-preview{display:none}}
+/* Previews at the left/right edge of the grid stay inside the page. */
+.vehicle-card:nth-child(5n+1) .vehicle-hover-preview{left:0;transform:translate(0,12px) scale(.94);transform-origin:0 100%}
+.vehicle-card:nth-child(5n) .vehicle-hover-preview{left:auto;right:0;transform:translate(0,12px) scale(.94);transform-origin:100% 100%}
+@media(hover:hover) and (pointer:fine){
+  .vehicle-card:nth-child(5n+1):hover .vehicle-hover-preview,
+  .vehicle-card:nth-child(5n):hover .vehicle-hover-preview{transform:none}
+}
+.vehicle-card:nth-child(5n+1) .vehicle-hover-preview:after{left:30%}
+.vehicle-card:nth-child(5n) .vehicle-hover-preview:after{left:70%}
+@media(prefers-reduced-motion:reduce){.vehicle-hover-preview{transition:none!important}}
