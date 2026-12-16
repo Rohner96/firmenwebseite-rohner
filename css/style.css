@@ -6,7 +6,7 @@
   font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:var(--ivory);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:78px}
+html{scroll-behavior:auto;scroll-padding-top:78px}
 body{margin:0;min-width:320px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.menu-open,body.lightbox-open{overflow:hidden}
 button,input{font:inherit}button{cursor:pointer}
@@ -1841,3 +1841,9 @@ body.vehicle-detail-open{overflow:hidden}
 
 /* Leistungen: bei Originalfotos den Platzhalter-Stempel ausblenden. */
 .service-photo.is-original .photo-stamp{display:none}
+
+/* V1.10 – Menü springt direkt zum Abschnitt: kurzes Aus- und Einblenden statt Scrollfahrt */
+main{transition:opacity .22s ease}
+body.is-jumping main{opacity:0;transition-duration:.16s}
+@media (prefers-reduced-motion:reduce){body.is-jumping main{opacity:1}}
+main section[id]:focus{outline:none}

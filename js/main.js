@@ -219,6 +219,33 @@
     });
   }
 
+
+  // Anchor links jump directly to the target section. Instead of a long
+  // scroll ride, the page fades out briefly, jumps and fades back in.
+  const jumpTo = (target, hash) => {
+    const go = () => {
+      const top = scrollY + target.getBoundingClientRect().top - 76;
+      window.scrollTo({ top: Math.max(0, hash === "#start" ? 0 : top), behavior: "instant" });
+      history.pushState(null, "", hash);
+      target.setAttribute("tabindex", target.getAttribute("tabindex") || "-1");
+      target.focus({ preventScroll: true });
+    };
+    if (reducedMotion.matches) { go(); return; }
+    document.body.classList.add("is-jumping");
+    setTimeout(() => {
+      go();
+      requestAnimationFrame(() => document.body.classList.remove("is-jumping"));
+    }, 170);
+  };
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.hash.length < 2) return;
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!target) return;
+    event.preventDefault();
+    jumpTo(target, link.hash);
+  });
   // Active chapter navigation and subtle scroll behavior.
   const navAnchors = $$('.desktop-nav a[href^="#"]');
   let ticking = false;
