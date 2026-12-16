@@ -268,14 +268,14 @@
 
   // Interactive services. The data is intentionally centralised for easy updates.
   const serviceImages = [
-    "https://images.unsplash.com/photo-1609867271967-a82f85c48531?auto=format&fit=crop&w=1400&q=80",
+    "images/leistungen/kranarbeiten-1600.webp",
     "https://images.unsplash.com/photo-1751054631354-a42bd7609d75?auto=format&fit=crop&w=1400&q=80",
     "https://images.unsplash.com/photo-1670509295484-df0c2512fec4?auto=format&fit=crop&w=1400&q=80",
     "https://images.unsplash.com/photo-1751221703362-4cc62ecb2f8f?auto=format&fit=crop&w=1400&q=80",
     "https://images.unsplash.com/photo-1763349148643-9b21e1cefe50?auto=format&fit=crop&w=1400&q=80"
   ];
   const services = [
-    { title: "Krantransporte", eyebrow: "HEBEN & POSITIONIEREN", description: "Wo Präzision gefragt ist: Lasten bewegen und sicher am richtigen Ort positionieren.", alt: "Kran auf einer Baustelle – vorläufiges Fotomotiv" },
+    { title: "Kranarbeiten", eyebrow: "HEBEN & POSITIONIEREN", description: "Wo Präzision gefragt ist: Lasten bewegen und sicher am richtigen Ort positionieren.", alt: "Rohner-Volvo FH 540 hebt mit dem Fassi-Ladekran eine Pflanze auf die Dachterrasse eines Mehrfamilienhauses", original: true },
     { title: "Kippertransporte", eyebrow: "SCHÜTTGUT & BAUSTELLEN", description: "Flexibler Transport von Kies, Sand, Aushub und weiteren Schüttgütern.", alt: "Kipper auf einer Baustelle – vorläufiges Fotomotiv" },
     { title: "Silotransporte", eyebrow: "SICHER & ZUVERLÄSSIG", description: "Transportlösungen für Silogüter – das passende Rohner-Einsatzfoto ergänzen wir später.", alt: "Transportfahrzeug – Platzhalter, noch kein Silofahrzeugfoto" },
     { title: "Betontransporte", eyebrow: "GUT ABGESTIMMT", description: "Mit unseren Fahrmischern unterstützen wir Bauprojekte zuverlässig und termingerecht.", alt: "Fahrmischer auf Baustelle – vorläufiges Fotomotiv" },
@@ -309,6 +309,7 @@
       if (request !== serviceRequest) return;
       servicePhoto.src = serviceImages[index];
       servicePhoto.alt = item.alt;
+      serviceFrame.classList.toggle("is-original", Boolean(item.original));
       serviceFrame.classList.remove("image-unavailable", "is-changing");
     };
     image.onerror = () => {
@@ -436,7 +437,7 @@
   // Images: images/fuhrpark/<name>-800.webp and -1400.webp
   // ---------------------------------------------------------------
   const fleetCategories = {
-    kran: { label: "Kranfahrzeug", code: "KR", action: "Krantransporte" },
+    kran: { label: "Kranfahrzeug", code: "KR", action: "Kranarbeiten" },
     kipper: { label: "Kipper", code: "KI", action: "Schüttguttransporte" },
     silo: { label: "Silofahrzeug", code: "SI", action: "Silotransporte" },
     beton: { label: "Fahrmischer", code: "BE", action: "Betontransporte" },
@@ -447,7 +448,7 @@
       description: "Unsere grüne Scania S Sattelzugmaschine – unterwegs mit Flachbett-, Holz- und Tieflader-Auflieger.",
       alt: "Grüne Rohner-Scania-S-Sattelzugmaschine",
       photos: ["fahrzeug-01-1", "fahrzeug-01-2", "fahrzeug-01-3", "fahrzeug-01-4", "fahrzeug-01-5", "fahrzeug-01-6", "fahrzeug-01-7"] },
-    2: { focus: "50% 60%", cover: 2, type: "kran", title: "Scania mit HIAB eX 232", model: "Scania", equipment: "HIAB eX 232 HiPro Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
+    2: { focus: "50% 60%", cover: 2, type: "kran", title: "Scania mit HIAB eX 232", model: "Scania", equipment: "HIAB eX 232 HiPro Ladekran", operation: "Kranarbeiten, Holz- und Rohrtransporte",
       description: "Weisse Scania mit HIAB-Ladekran – im Einsatz für Holz- und Rohrtransporte, auch in den Bergen.",
       alt: "Weisse Rohner-Scania mit HIAB-Ladekran",
       photos: ["fahrzeug-02-1", "fahrzeug-02-2", "fahrzeug-02-3", "fahrzeug-02-4", "fahrzeug-02-5"] },
@@ -459,8 +460,8 @@
       description: "Wendiger Lieferwagen für kleinere Transporte – auch in engen Altstadtgassen.",
       alt: "Weisser Iveco-Daily-Lieferwagen",
       photos: ["fahrzeug-04-1", "fahrzeug-04-2"] },
-    5: { focus: "50% 55%", type: "kran", title: "Scania mit HIAB X-HiPro 302", model: "Scania", equipment: "HIAB X-HiPro 302 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
-      description: "Weisse Scania mit HIAB X-HiPro 302 – für Holz-, Rohr- und Krantransporte.",
+    5: { focus: "50% 55%", type: "kran", title: "Scania mit HIAB X-HiPro 302", model: "Scania", equipment: "HIAB X-HiPro 302 Ladekran", operation: "Kranarbeiten, Holz- und Rohrtransporte",
+      description: "Weisse Scania mit HIAB X-HiPro 302 – für Kranarbeiten, Holz- und Rohrtransporte.",
       alt: "Weisse Rohner-Scania mit HIAB-X-HiPro-302-Ladekran",
       photos: ["fahrzeug-05-1", "fahrzeug-05-2", "fahrzeug-05-3"] },
     6: { focus: "50% 45%", cover: 1, type: "kipper", title: "Volvo FH Sattelkipper", model: "Volvo FH", equipment: "Kippsattelauflieger", operation: "Schüttguttransporte",
@@ -483,7 +484,7 @@
       description: "Volvo-Fahrmischer für die zuverlässige Belieferung mit Frischbeton.",
       alt: "Grüner Rohner-Volvo-Fahrmischer",
       photos: ["fahrzeug-10-1", "fahrzeug-10-2"] },
-    11: { focus: "50% 60%", cover: 1, type: "kran", title: "Volvo FH 540", model: "Volvo FH 540", equipment: "Fassi F545RA Ladekran", operation: "Krantransporte",
+    11: { focus: "50% 60%", cover: 1, type: "kran", title: "Volvo FH 540", model: "Volvo FH 540", equipment: "Fassi F545RA Ladekran", operation: "Kranarbeiten",
       description: "Unser Volvo FH 540 mit Fassi-F545RA-Kran – für präzise Hebearbeiten an Fassaden, Neubauten und Baustellen.",
       alt: "Grüner Rohner-Volvo-FH-540 mit Fassi-Ladekran",
       photos: ["fahrzeug-11-1", "fahrzeug-11-2", "fahrzeug-11-3", "fahrzeug-11-4", "fahrzeug-11-5", "fahrzeug-11-6", "fahrzeug-11-7", "fahrzeug-11-8", "fahrzeug-11-9", "fahrzeug-11-10", "fahrzeug-11-11"] },
@@ -507,11 +508,11 @@
       description: "Dunkelblauer Volvo FH mit rotem Kipperaufbau – beim Beladen direkt ab Bagger.",
       alt: "Dunkelblauer Volvo-FH-Kipper mit rotem Aufbau",
       photos: ["fahrzeug-17-1"] },
-    24: { focus: "50% 42%", type: "kran", title: "Scania mit HIAB X-HiDuo 228", model: "Scania", equipment: "HIAB X-HiDuo 228 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
+    24: { focus: "50% 42%", type: "kran", title: "Scania mit HIAB X-HiDuo 228", model: "Scania", equipment: "HIAB X-HiDuo 228 Ladekran", operation: "Kranarbeiten, Holz- und Rohrtransporte",
       description: "Weisse Scania mit HIAB X-HiDuo 228 – unterwegs bis ins Bündnerland.",
       alt: "Weisse Rohner-Scania mit HIAB-Ladekran",
       photos: ["fahrzeug-24-1"] },
-    25: { focus: "50% 55%", type: "kran", title: "Scania S mit HIAB X-HiDuo 228", model: "Scania S", equipment: "HIAB X-HiDuo 228 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
+    25: { focus: "50% 55%", type: "kran", title: "Scania S mit HIAB X-HiDuo 228", model: "Scania S", equipment: "HIAB X-HiDuo 228 Ladekran", operation: "Kranarbeiten, Holz- und Rohrtransporte",
       description: "Weisse Scania S mit HIAB X-HiDuo 228 – für Holz, Rohre und Kranarbeiten.",
       alt: "Weisse Rohner-Scania-S mit HIAB-Ladekran",
       photos: ["fahrzeug-25-1", "fahrzeug-25-2", "fahrzeug-25-3", "fahrzeug-25-4", "fahrzeug-25-5"] }

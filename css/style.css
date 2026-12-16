@@ -1838,3 +1838,6 @@ body.vehicle-detail-open{overflow:hidden}
 .vehicle-hover-footer .vehicle-diamond-logo{font-size:var(--footer-font,22px)}
 .vehicle-hover-footer .vehicle-diamond-number{font-size:calc(var(--footer-font,22px) * .85)}
 @media(hover:none),(pointer:coarse){.vehicle-hover-preview{display:none}}
+
+/* Leistungen: bei Originalfotos den Platzhalter-Stempel ausblenden. */
+.service-photo.is-original .photo-stamp{display:none}
