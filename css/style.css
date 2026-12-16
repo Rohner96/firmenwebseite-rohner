@@ -1805,3 +1805,21 @@ body.vehicle-detail-open{overflow:hidden}
   .history-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px;gap:9px}
   .vehicle-dialog-thumb{width:64px;height:46px}
 }
+
+/* V1.9.1 – Fuhrpark: ganze Fotos zeigen statt beschneiden.
+   Das Schild ist höher (Fotofeld ca. 4:3), das Foto liegt innerhalb der
+   geraden Schildkanten und wird mit object-fit:contain vollständig gezeigt. */
+.vehicle-diamond{aspect-ratio:1.42/1}
+.vehicle-diamond-photo{
+  top:5px;left:11%;right:11%;
+  width:78%;
+  height:calc(100% - 37px);
+  object-fit:contain;
+  background:#0b2f22;
+}
+.vehicle-diamond-photo-shade{display:none}
+.vehicle-dialog-image-area>img{object-fit:contain;background:#09251c}
+@media(max-width:650px){
+  .vehicle-diamond{aspect-ratio:1.42/1}
+  .vehicle-diamond-photo{height:calc(100% - 32px)}
+}

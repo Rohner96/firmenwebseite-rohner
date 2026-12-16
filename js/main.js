@@ -428,11 +428,11 @@
     openedBy = null;
   });
   // ---------------------------------------------------------------
-  // ROHNER FUHRPARK / 25 yellow diamond cards
+  // ROHNER FUHRPARK / yellow sign cards
   // Photos come from the folders "WG 1" … "WG 25" (Wagennummer = slot).
   // Model and equipment were derived from the photos and the crane load
   // charts in those folders; please verify before going live.
-  // Numbers without an entry have no photos yet and show the logo slot.
+  // Wagennummern 13 and 18–23 are currently not in the fleet (hidden).
   // Images: images/fuhrpark/<name>-800.webp and -1400.webp
   // ---------------------------------------------------------------
   const fleetCategories = {
@@ -463,7 +463,7 @@
       description: "Weisse Scania mit HIAB X-HiPro 302 – für Holz-, Rohr- und Krantransporte.",
       alt: "Weisse Rohner-Scania mit HIAB-X-HiPro-302-Ladekran",
       photos: ["fahrzeug-05-1", "fahrzeug-05-2", "fahrzeug-05-3"] },
-    6: { type: "kipper", title: "Volvo FH Sattelkipper", model: "Volvo FH", equipment: "Kippsattelauflieger", operation: "Schüttguttransporte",
+    6: { cover: 1, type: "kipper", title: "Volvo FH Sattelkipper", model: "Volvo FH", equipment: "Kippsattelauflieger", operation: "Schüttguttransporte",
       description: "Volvo FH mit Kippsattelauflieger für Aushub, Kies und Recyclingmaterial.",
       alt: "Grüner Rohner-Volvo-FH mit Kippsattelauflieger",
       photos: ["fahrzeug-06-1", "fahrzeug-06-2"] },
@@ -475,15 +475,15 @@
       description: "Vielseitige Scania S Sattelzugmaschine – mit Kipper oder Tieflader und im Winter mit Schneepflug.",
       alt: "Grüne Rohner-Scania-S-Sattelzugmaschine",
       photos: ["fahrzeug-08-1", "fahrzeug-08-2", "fahrzeug-08-3", "fahrzeug-08-4", "fahrzeug-08-5", "fahrzeug-08-6", "fahrzeug-08-7"] },
-    9: { type: "kipper", title: "Scania R 4-Achs-Kipper", model: "Scania R", equipment: "4-Achs-Kipper", operation: "Schüttgut- und Baustellentransporte",
+    9: { cover: 6, type: "kipper", title: "Scania R 4-Achs-Kipper", model: "Scania R", equipment: "4-Achs-Kipper", operation: "Schüttgut- und Baustellentransporte",
       description: "Scania R 4-Achs-Kipper – kommt auch auf schmalen Wald- und Baustellenwegen ans Ziel.",
       alt: "Grüner Rohner-Scania-R-4-Achs-Kipper",
       photos: ["fahrzeug-09-1", "fahrzeug-09-2", "fahrzeug-09-3", "fahrzeug-09-4", "fahrzeug-09-5", "fahrzeug-09-6", "fahrzeug-09-7", "fahrzeug-09-8"] },
-    10: { type: "beton", title: "Volvo Fahrmischer", model: "Volvo", equipment: "Betonmischer-Aufbau", operation: "Betontransporte",
+    10: { cover: 1, type: "beton", title: "Volvo Fahrmischer", model: "Volvo", equipment: "Betonmischer-Aufbau", operation: "Betontransporte",
       description: "Volvo-Fahrmischer für die zuverlässige Belieferung mit Frischbeton.",
       alt: "Grüner Rohner-Volvo-Fahrmischer",
       photos: ["fahrzeug-10-1", "fahrzeug-10-2"] },
-    11: { type: "kran", title: "Volvo FH 540", model: "Volvo FH 540", equipment: "Fassi F545RA Ladekran", operation: "Krantransporte",
+    11: { cover: 1, type: "kran", title: "Volvo FH 540", model: "Volvo FH 540", equipment: "Fassi F545RA Ladekran", operation: "Krantransporte",
       description: "Unser Volvo FH 540 mit Fassi-F545RA-Kran – für präzise Hebearbeiten an Fassaden, Neubauten und Baustellen.",
       alt: "Grüner Rohner-Volvo-FH-540 mit Fassi-Ladekran",
       photos: ["fahrzeug-11-1", "fahrzeug-11-2", "fahrzeug-11-3", "fahrzeug-11-4", "fahrzeug-11-5", "fahrzeug-11-6", "fahrzeug-11-7", "fahrzeug-11-8", "fahrzeug-11-9", "fahrzeug-11-10", "fahrzeug-11-11"] },
@@ -518,25 +518,13 @@
   };
   const fleetImage = (name, size) => "images/fuhrpark/" + name + "-" + size + ".webp";
 
-  const fleetVehicles = Array.from({ length: 25 }, (_, i) => {
-    const number = i + 1;
-    const data = fleetData[number];
-    const label = "Fahrzeug " + String(number).padStart(2, "0");
-    if (!data) {
-      return {
-        number,
-        type: "spezial",
-        title: label,
-        model: "Wird ergänzt",
-        equipment: "Wird ergänzt",
-        operation: "Wird ergänzt",
-        description: "Für dieses Fahrzeug folgen Fotos und Angaben.",
-        alt: "",
-        photos: []
-      };
-    }
-    return { number, ...data };
-  });
+  // Only vehicles that are currently in the fleet are shown. The number on
+  // the sign is the Wagennummer (folder "WG N"), so gaps are intentional.
+  const fleetVehicles = Object.keys(fleetData)
+    .map(Number)
+    .sort((a, b) => a - b)
+    .map((number) => ({ number, ...fleetData[number] }));
+  const fleetTotal = String(fleetVehicles.length).padStart(2, "0");
 
   const fleetGrid = $("#vehicle-grid");
   const fleetOverview = $("#fleet-overview");
@@ -579,7 +567,8 @@
         '<span class="vehicle-card-subtitle"></span>';
       const image = $(".vehicle-diamond-photo", button);
       image.onerror = () => { image.hidden = true; };
-      if (vehicle.photos.length) image.src = fleetImage(vehicle.photos[0], 800);
+      // "cover" picks a landscape photo for the sign (index into photos).
+      if (vehicle.photos.length) image.src = fleetImage(vehicle.photos[vehicle.cover || 0], 800);
       else image.hidden = true;
       $(".vehicle-diamond-number", button).textContent =
         String(vehicle.number).padStart(2, "0");
@@ -590,7 +579,7 @@
     fleetGrid.replaceChildren(fragment);
     if (fleetVisibleCount) {
       fleetVisibleCount.textContent =
-        String(visibleVehicles().length).padStart(2, "0") + " / 25";
+        String(visibleVehicles().length).padStart(2, "0") + " / " + fleetTotal;
     }
   };
 
@@ -599,7 +588,7 @@
     activeVehicleNumber = vehicle.number;
     const category = fleetCategories[vehicle.type];
     $("#vehicle-dialog-counter").textContent =
-      String(vehicle.number).padStart(2, "0") + " / 25";
+      String(fleetVehicles.indexOf(vehicle) + 1).padStart(2, "0") + " / " + fleetTotal;
     $("#vehicle-dialog-type").textContent = category.label.toUpperCase();
     $("#vehicle-dialog-title").textContent = vehicle.title;
     $("#vehicle-dialog-description").textContent = vehicle.description;
@@ -653,7 +642,7 @@
     }
     vehicleDetailImage.style.opacity = "1";
     photoArea?.classList.remove("image-unavailable");
-    showPhoto(0);
+    showPhoto(vehicle.cover || 0);
   };
 
   // Scroll to the local fleet subview, never to the top of the homepage.
