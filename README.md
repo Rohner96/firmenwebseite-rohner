@@ -266,6 +266,6 @@ Die frühere 3D-Version ist ebenfalls in einem separaten Backup-Branch gespeiche
 
 ## V1.10 – Einfachere Startseite, eigene Seiten für Geschichte und Galerie
 
-- **Startseite (`index.html`)** zeigt nur noch das Transportorientierte: Start, Leistungen (01), Fuhrpark (02), Kontakt (03) und zum Schluss Über uns (04). Laufband, Scrollhinweis, Kapitelzähler, „Mehr als Transport“ und die Filmsequenz sind entfernt; der Satz aus „Mehr als Transport“ steht jetzt bei „Über uns“, dort mit dem Flottenfoto am Waldrand statt des Platzhalters.
+- **Startseite (`index.html`)** zeigt nur noch das Transportorientierte: Start, Leistungen (01), Fuhrpark (02), ein kleiner Galerie-Teaser („Bilder sagen mehr als Worte“), Kontakt (03) und zum Schluss Über uns (04). Laufband, Scrollhinweis, Kapitelzähler, „Mehr als Transport“ und die Filmsequenz sind entfernt; der Satz aus „Mehr als Transport“ steht jetzt bei „Über uns“, dort mit dem Flottenfoto am Waldrand statt des Platzhalters.
 - **`geschichte.html`** und **`galerie.html`** sind eigene Seiten mit gleichem Kopf, Menü und Fusszeile. Sie nutzen dieselben `css/style.css` und `js/main.js`.
 - **Menü:** Ein Klick auf einen Abschnitt der Startseite blendet kurz aus und springt direkt dorthin, statt über die ganze Seite zu scrollen.
