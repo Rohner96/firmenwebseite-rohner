@@ -9,6 +9,16 @@
 3. `index.html` über **Live Server** öffnen.
 4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
 
+## V1.9 – Originalfotos in Fuhrpark, Geschichte und Galerie
+
+Die Fotos aus dem Ordner „Rohner – The Journey“ sind eingebaut und fürs Web optimiert (WebP, je 800 px und 1400 px lange Kante, **ohne EXIF/GPS-Daten**).
+
+- **Fuhrpark** (`images/fuhrpark/fahrzeug-NN-X-*.webp`): Ordner „WG N“ = Fahrzeug N. 18 Fahrzeuge haben Fotos, die Detailansicht zeigt alle Bilder als Vorschaubilder. Fahrzeuge 13 und 18–23 haben noch keine Fotos. Die Fahrzeugdaten stehen in `fleetData` in `js/main.js`; Modell und Kran wurden aus Fotos und Kran-Datenblättern abgeleitet und müssen noch geprüft werden. Der Volvo FH 540 mit Fassi F545RA ist jetzt **Fahrzeug 11** (Ordner WG 11).
+- **Geschichte** (`images/geschichte/`): Archivbereich mit 6 historischen Bildern, per Klick in der Lightbox.
+- **Galerie** (`images/galerie/`): 56 Bilder, Filter Kranarbeiten / Holz & Rohre / Baustelle / Wegbau / Flotte & Unterwegs. Es werden zuerst 12 Bilder gezeigt, der Rest über „Weitere Bilder anzeigen“.
+
+Neue Fotos: als WebP in den passenden Ordner legen und in `index.html` (Galerie/Geschichte) bzw. `fleetData` (Fuhrpark) eintragen.
+
 ## Hero V1.8 – Firmenclaim als Titel
 
 Der Startbildschirm trägt neu den offiziellen Claim **„Ihr Partner rund um den Transport“** als grosse, **dreizeilige** Hauptüberschrift. „Ihr Partner“ ist gelb, „rund um den Transport“ weiss. Die Gestaltung ist bewusst kleiner und auf die **linke Bildhälfte** begrenzt, sodass die echte, bei Nacht beleuchtete Rohner-Flotte auf dem Titelmotiv sichtbar bleibt. Der bisherige Titel „WIR BEWEGEN MEHR.“ und die kleine doppelte Claim-Zeile wurden entfernt.

@@ -1764,3 +1764,44 @@ body.vehicle-detail-open{overflow:hidden}
 @media(max-width:380px){
   .hero h1.hero-main-title{font-size:clamp(32px,8.9vw,37px)}
 }
+
+/* ---------------------------------------------------------------
+   V1.9 – Originalfotos: Fuhrpark-Thumbnails, Geschichte-Archiv,
+   grössere Galerie mit "Weitere Bilder anzeigen".
+   --------------------------------------------------------------- */
+.vehicle-dialog-media{display:flex;flex-direction:column;min-width:0;background:#09251c}
+.vehicle-dialog-media .vehicle-dialog-image-area{flex:1 1 auto}
+.vehicle-dialog-media .vehicle-dialog-image-area.image-unavailable .vehicle-dialog-photo-note{display:none}
+.vehicle-dialog-thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;scrollbar-width:thin}
+.vehicle-dialog-thumbs:empty{display:none}
+.vehicle-dialog-thumb{flex:0 0 auto;width:78px;height:56px;padding:0;border:2px solid transparent;background:#173b2e;opacity:.62;transition:opacity .2s,border-color .2s;cursor:pointer}
+.vehicle-dialog-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vehicle-dialog-thumb:hover,.vehicle-dialog-thumb:focus-visible{opacity:1}
+.vehicle-dialog-thumb[aria-current="true"]{opacity:1;border-color:var(--gold)}
+.vehicle-dialog-image-area>img{transition:opacity .25s}
+
+.history-archive{margin-top:70px}
+.history-archive-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#7f8a7f}
+.history-archive-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:14px}
+.history-photo{position:relative;padding:0;border:0;overflow:hidden;background:#315341;cursor:zoom-in;text-align:left;min-width:0}
+.history-photo:first-child{grid-column:span 2;grid-row:span 2}
+.history-photo:last-child{grid-column:1/-1;height:min(32vw,440px)}
+.history-photo:last-child img{object-position:center 60%}
+.history-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s;filter:saturate(.92)}
+.history-photo:hover img{transform:scale(1.05);filter:saturate(1.08)}
+.history-photo:after{position:absolute;inset:0;content:"";background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 50%);pointer-events:none}
+.history-photo-caption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff;font-size:12px;font-weight:800;letter-spacing:.03em;line-height:1.35}
+
+.gallery-grid{grid-auto-flow:dense}
+.gallery-card:nth-child(4){grid-column:auto}
+.gallery-card.is-collapsed{display:none}
+.gallery-more-row{display:flex;justify-content:center;margin-top:34px}
+.gallery-more[hidden]{display:none}
+.button-outline-dark{border:1px solid var(--green);color:var(--green);background:transparent}
+.button-outline-dark:hover{background:var(--green);color:#fff}
+.lightbox-inner img{background:#0b211c}
+
+@media(max-width:900px){
+  .history-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px;gap:9px}
+  .vehicle-dialog-thumb{width:64px;height:46px}
+}

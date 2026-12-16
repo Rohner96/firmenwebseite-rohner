@@ -335,22 +335,58 @@
     });
   });
 
-  // Gallery filters and fullscreen preview, available without photo swaps.
+  // Gallery: category filter plus "Weitere Bilder anzeigen". Only the
+  // first GALLERY_STEP matching photos are shown until the visitor asks
+  // for more, so the page stays short and lazy images load on demand.
   const filters = $$(".filter-button");
   const cards = $$(".gallery-card");
+  const galleryMore = $("#gallery-more");
+  const GALLERY_STEP = 12;
+  let galleryFilter = "all";
+  let galleryLimit = GALLERY_STEP;
+
+  const applyGallery = () => {
+    let shown = 0;
+    let matching = 0;
+    cards.forEach((card) => {
+      const matches = galleryFilter === "all" || card.dataset.category === galleryFilter;
+      const wasOut = card.hidden || card.classList.contains("is-collapsed");
+      card.hidden = !matches;
+      if (matches) matching += 1;
+      const collapsed = matches && shown >= galleryLimit;
+      card.classList.toggle("is-collapsed", collapsed);
+      if (matches && !collapsed) {
+        shown += 1;
+        // Cards that were hidden may have missed the scroll observer.
+        if (wasOut) card.classList.add("is-visible");
+      }
+    });
+    if (galleryMore) {
+      const rest = matching - shown;
+      galleryMore.hidden = rest <= 0;
+      galleryMore.firstChild.textContent = "Weitere " + rest + " Bilder anzeigen ";
+    }
+  };
+
   filters.forEach((button) => {
     button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
+      galleryFilter = button.dataset.filter;
+      galleryLimit = GALLERY_STEP;
       filters.forEach((item) => {
         const selected = item === button;
         item.classList.toggle("active", selected);
         item.setAttribute("aria-pressed", String(selected));
       });
-      cards.forEach((card) => {
-        card.hidden = filter !== "all" && card.dataset.category !== filter;
-      });
+      applyGallery();
     });
   });
+  galleryMore?.addEventListener("click", () => {
+    const firstNew = cards.find((card) => !card.hidden && card.classList.contains("is-collapsed"));
+    galleryLimit += GALLERY_STEP;
+    applyGallery();
+    firstNew?.focus({ preventScroll: true });
+  });
+  applyGallery();
 
   const lightbox = $("#lightbox");
   const lightboxImage = $("#lightbox-image");
@@ -365,7 +401,8 @@
     const image = $("img", card);
     if (!image) return;
     openedBy = card;
-    lightboxImage.src = image.currentSrc || image.src;
+    // Larger version for the fullscreen view, if available.
+    lightboxImage.src = card.dataset.full || image.currentSrc || image.src;
     lightboxImage.alt = image.alt;
     lightboxTitle.textContent = card.dataset.title;
     if (typeof lightbox.showModal === "function") {
@@ -378,6 +415,8 @@
   };
 
   cards.forEach((card) => card.addEventListener("click", () => showLightbox(card)));
+  $$(".history-photo").forEach((photo) =>
+    photo.addEventListener("click", () => showLightbox(photo)));
   lightboxClose.addEventListener("click", closeLightbox);
   lightbox.addEventListener("click", (event) => {
     if (event.target === lightbox) closeLightbox();
@@ -390,16 +429,12 @@
   });
   // ---------------------------------------------------------------
   // ROHNER FUHRPARK / 25 yellow diamond cards
-  // One known Volvo; other entries are explicit DEMO placeholders.
-  // Later, replace this array with verified vehicles and original photos.
+  // Photos come from the folders "WG 1" … "WG 25" (Wagennummer = slot).
+  // Model and equipment were derived from the photos and the crane load
+  // charts in those folders; please verify before going live.
+  // Numbers without an entry have no photos yet and show the logo slot.
+  // Images: images/fuhrpark/<name>-800.webp and -1400.webp
   // ---------------------------------------------------------------
-  const fleetPhoto = {
-    kran: "https://images.unsplash.com/photo-1609867271967-a82f85c48531?auto=format&fit=crop&w=1200&q=82",
-    kipper: "https://images.unsplash.com/photo-1751054631354-a42bd7609d75?auto=format&fit=crop&w=1200&q=82",
-    silo: "https://images.unsplash.com/photo-1670509295484-df0c2512fec4?auto=format&fit=crop&w=1200&q=82",
-    beton: "https://images.unsplash.com/photo-1751221703362-4cc62ecb2f8f?auto=format&fit=crop&w=1200&q=82",
-    spezial: "https://images.unsplash.com/photo-1763349148643-9b21e1cefe50?auto=format&fit=crop&w=1200&q=82"
-  };
   const fleetCategories = {
     kran: { label: "Kranfahrzeug", code: "KR", action: "Krantransporte" },
     kipper: { label: "Kipper", code: "KI", action: "Schüttguttransporte" },
@@ -407,33 +442,100 @@
     beton: { label: "Fahrmischer", code: "BE", action: "Betontransporte" },
     spezial: { label: "Spezialfahrzeug", code: "SP", action: "Spezialtransporte" }
   };
-
-  // Example grouping for the design preview, NOT an inventory or a
-  // statement about the actual number of vehicles per category.
-  const demoCategory = (number) => {
-    if (number <= 6) return "kran";
-    if (number <= 13) return "kipper";
-    if (number <= 16) return "silo";
-    if (number <= 21) return "beton";
-    return "spezial";
+  const fleetData = {
+    1: { type: "spezial", title: "Scania S", model: "Scania S", equipment: "Sattelzugmaschine", operation: "Sattel-, Holz- und Tiefladertransporte",
+      description: "Unsere grüne Scania S Sattelzugmaschine – unterwegs mit Flachbett-, Holz- und Tieflader-Auflieger.",
+      alt: "Grüne Rohner-Scania-S-Sattelzugmaschine",
+      photos: ["fahrzeug-01-1", "fahrzeug-01-2", "fahrzeug-01-3", "fahrzeug-01-4", "fahrzeug-01-5", "fahrzeug-01-6", "fahrzeug-01-7"] },
+    2: { type: "kran", title: "Scania mit HIAB eX 232", model: "Scania", equipment: "HIAB eX 232 HiPro Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
+      description: "Weisse Scania mit HIAB-Ladekran – im Einsatz für Holz- und Rohrtransporte, auch in den Bergen.",
+      alt: "Weisse Rohner-Scania mit HIAB-Ladekran",
+      photos: ["fahrzeug-02-1", "fahrzeug-02-2", "fahrzeug-02-3", "fahrzeug-02-4", "fahrzeug-02-5"] },
+    3: { type: "kipper", title: "Scania R Sattelkipper", model: "Scania R", equipment: "Kippsattelauflieger", operation: "Schüttguttransporte",
+      description: "Scania R mit Kippsattelauflieger für Kies, Aushub und Schüttgut.",
+      alt: "Grüne Rohner-Scania-R mit Kippsattelauflieger",
+      photos: ["fahrzeug-03-1", "fahrzeug-03-2", "fahrzeug-03-3"] },
+    4: { type: "spezial", title: "Iveco Daily", model: "Iveco Daily", equipment: "Lieferwagen", operation: "Kleintransporte und Kurierfahrten",
+      description: "Wendiger Lieferwagen für kleinere Transporte – auch in engen Altstadtgassen.",
+      alt: "Weisser Iveco-Daily-Lieferwagen",
+      photos: ["fahrzeug-04-1", "fahrzeug-04-2"] },
+    5: { type: "kran", title: "Scania mit HIAB X-HiPro 302", model: "Scania", equipment: "HIAB X-HiPro 302 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
+      description: "Weisse Scania mit HIAB X-HiPro 302 – für Holz-, Rohr- und Krantransporte.",
+      alt: "Weisse Rohner-Scania mit HIAB-X-HiPro-302-Ladekran",
+      photos: ["fahrzeug-05-1", "fahrzeug-05-2", "fahrzeug-05-3"] },
+    6: { type: "kipper", title: "Volvo FH Sattelkipper", model: "Volvo FH", equipment: "Kippsattelauflieger", operation: "Schüttguttransporte",
+      description: "Volvo FH mit Kippsattelauflieger für Aushub, Kies und Recyclingmaterial.",
+      alt: "Grüner Rohner-Volvo-FH mit Kippsattelauflieger",
+      photos: ["fahrzeug-06-1", "fahrzeug-06-2"] },
+    7: { type: "silo", title: "Silo-Kipper", model: "Wird ergänzt", equipment: "Kippsilo", operation: "Silotransporte",
+      description: "Fahrzeug mit Kippsilo für lose Schüttgüter.",
+      alt: "Grünes Rohner-Silofahrzeug mit Kippsilo",
+      photos: ["fahrzeug-07-1", "fahrzeug-07-2"] },
+    8: { type: "spezial", title: "Scania S Sattelzug", model: "Scania S", equipment: "Sattelzugmaschine, Winterdienst-Schneepflug", operation: "Kipper-, Tieflader- und Winterdienst-Einsätze",
+      description: "Vielseitige Scania S Sattelzugmaschine – mit Kipper oder Tieflader und im Winter mit Schneepflug.",
+      alt: "Grüne Rohner-Scania-S-Sattelzugmaschine",
+      photos: ["fahrzeug-08-1", "fahrzeug-08-2", "fahrzeug-08-3", "fahrzeug-08-4", "fahrzeug-08-5", "fahrzeug-08-6", "fahrzeug-08-7"] },
+    9: { type: "kipper", title: "Scania R 4-Achs-Kipper", model: "Scania R", equipment: "4-Achs-Kipper", operation: "Schüttgut- und Baustellentransporte",
+      description: "Scania R 4-Achs-Kipper – kommt auch auf schmalen Wald- und Baustellenwegen ans Ziel.",
+      alt: "Grüner Rohner-Scania-R-4-Achs-Kipper",
+      photos: ["fahrzeug-09-1", "fahrzeug-09-2", "fahrzeug-09-3", "fahrzeug-09-4", "fahrzeug-09-5", "fahrzeug-09-6", "fahrzeug-09-7", "fahrzeug-09-8"] },
+    10: { type: "beton", title: "Volvo Fahrmischer", model: "Volvo", equipment: "Betonmischer-Aufbau", operation: "Betontransporte",
+      description: "Volvo-Fahrmischer für die zuverlässige Belieferung mit Frischbeton.",
+      alt: "Grüner Rohner-Volvo-Fahrmischer",
+      photos: ["fahrzeug-10-1", "fahrzeug-10-2"] },
+    11: { type: "kran", title: "Volvo FH 540", model: "Volvo FH 540", equipment: "Fassi F545RA Ladekran", operation: "Krantransporte",
+      description: "Unser Volvo FH 540 mit Fassi-F545RA-Kran – für präzise Hebearbeiten an Fassaden, Neubauten und Baustellen.",
+      alt: "Grüner Rohner-Volvo-FH-540 mit Fassi-Ladekran",
+      photos: ["fahrzeug-11-1", "fahrzeug-11-2", "fahrzeug-11-3", "fahrzeug-11-4", "fahrzeug-11-5", "fahrzeug-11-6", "fahrzeug-11-7", "fahrzeug-11-8", "fahrzeug-11-9", "fahrzeug-11-10", "fahrzeug-11-11"] },
+    12: { type: "kipper", title: "Scania R 4-Achs-Kipper", model: "Scania R", equipment: "4-Achs-Kipper", operation: "Schüttgut- und Baustellentransporte",
+      description: "Scania R 4-Achs-Kipper für Aushub, Kies und Baustellenlogistik.",
+      alt: "Grüner Rohner-Scania-R-4-Achs-Kipper",
+      photos: ["fahrzeug-12-1", "fahrzeug-12-2"] },
+    14: { type: "kipper", title: "Volvo FH Sattelkipper", model: "Volvo FH", equipment: "Alu-Kippsattelauflieger", operation: "Schüttguttransporte",
+      description: "Volvo FH mit grossvolumigem Alu-Kippsattelauflieger.",
+      alt: "Grüner Rohner-Volvo-FH mit Alu-Kippsattelauflieger",
+      photos: ["fahrzeug-14-1", "fahrzeug-14-2"] },
+    15: { type: "spezial", title: "Scania 4-Achser", model: "Scania", equipment: "Wird ergänzt", operation: "Wird ergänzt",
+      description: "Vierachsiges Scania-Fahrgestell. Aufbau und Einsatzbereich werden noch ergänzt.",
+      alt: "Grünes Rohner-Scania-4-Achs-Fahrgestell",
+      photos: ["fahrzeug-15-1"] },
+    16: { type: "beton", title: "Volvo FH", model: "Volvo FH", equipment: "Wird ergänzt", operation: "Betontransporte",
+      description: "Volvo FH im Einsatz rund um Beton. Genaue Angaben folgen.",
+      alt: "Grüner Rohner-Volvo-FH auf einem Betonwerkgelände",
+      photos: ["fahrzeug-16-1"] },
+    17: { type: "kipper", title: "Volvo FH 4-Achs-Kipper", model: "Volvo FH", equipment: "4-Achs-Kipper", operation: "Schüttgut- und Baustellentransporte",
+      description: "Dunkelblauer Volvo FH mit rotem Kipperaufbau – beim Beladen direkt ab Bagger.",
+      alt: "Dunkelblauer Volvo-FH-Kipper mit rotem Aufbau",
+      photos: ["fahrzeug-17-1"] },
+    24: { type: "kran", title: "Scania mit HIAB X-HiDuo 228", model: "Scania", equipment: "HIAB X-HiDuo 228 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
+      description: "Weisse Scania mit HIAB X-HiDuo 228 – unterwegs bis ins Bündnerland.",
+      alt: "Weisse Rohner-Scania mit HIAB-Ladekran",
+      photos: ["fahrzeug-24-1"] },
+    25: { type: "kran", title: "Scania S mit HIAB X-HiDuo 228", model: "Scania S", equipment: "HIAB X-HiDuo 228 Ladekran", operation: "Krantransporte, Holz- und Rohrtransporte",
+      description: "Weisse Scania S mit HIAB X-HiDuo 228 – für Holz, Rohre und Kranarbeiten.",
+      alt: "Weisse Rohner-Scania-S mit HIAB-Ladekran",
+      photos: ["fahrzeug-25-1", "fahrzeug-25-2", "fahrzeug-25-3", "fahrzeug-25-4", "fahrzeug-25-5"] }
   };
+  const fleetImage = (name, size) => "images/fuhrpark/" + name + "-" + size + ".webp";
+
   const fleetVehicles = Array.from({ length: 25 }, (_, i) => {
     const number = i + 1;
-    const type = demoCategory(number);
-    const knownVolvo = number === 1;
-    return {
-      number,
-      type,
-      title: knownVolvo ? "Volvo FH 540" : "Fahrzeug " + String(number).padStart(2, "0"),
-      model: knownVolvo ? "Volvo FH 540" : "Noch nicht hinterlegt",
-      equipment: knownVolvo ? "Fassi F545" : "Noch nicht hinterlegt",
-      operation: knownVolvo ? "Krantransporte" : "Wird später zugeordnet",
-      description: knownVolvo
-        ? "Unser Volvo mit Fassi-Kran. Ein ausführliches Fahrzeugporträt und technische Daten ergänzen wir mit Originalfotos."
-        : "Dieser Platz dient aktuell als Beispiel für die künftige Fahrzeugübersicht. Modell, Ausstattung und Einsatzfotos werden später eingetragen.",
-      image: fleetPhoto[type],
-      verified: knownVolvo
-    };
+    const data = fleetData[number];
+    const label = "Fahrzeug " + String(number).padStart(2, "0");
+    if (!data) {
+      return {
+        number,
+        type: "spezial",
+        title: label,
+        model: "Wird ergänzt",
+        equipment: "Wird ergänzt",
+        operation: "Wird ergänzt",
+        description: "Für dieses Fahrzeug folgen Fotos und Angaben.",
+        alt: "",
+        photos: []
+      };
+    }
+    return { number, ...data };
   });
 
   const fleetGrid = $("#vehicle-grid");
@@ -477,7 +579,8 @@
         '<span class="vehicle-card-subtitle"></span>';
       const image = $(".vehicle-diamond-photo", button);
       image.onerror = () => { image.hidden = true; };
-      image.src = vehicle.image;
+      if (vehicle.photos.length) image.src = fleetImage(vehicle.photos[0], 800);
+      else image.hidden = true;
       $(".vehicle-diamond-number", button).textContent =
         String(vehicle.number).padStart(2, "0");
       $(".vehicle-card-title", button).textContent = vehicle.title;
@@ -505,8 +608,7 @@
     $("#vehicle-dialog-operation").textContent = vehicle.operation;
 
     const photoArea = $(".vehicle-dialog-image-area", vehicleDetail);
-    vehicleDetailImage.alt = "Beispielbild für " + category.label +
-      " – kein Originalfoto der Rohner AG";
+    const thumbs = $("#vehicle-dialog-thumbs");
     vehicleDetailImage.onload = () => {
       vehicleDetailImage.style.opacity = "1";
       photoArea?.classList.remove("image-unavailable");
@@ -515,9 +617,43 @@
       vehicleDetailImage.style.opacity = "0";
       photoArea?.classList.add("image-unavailable");
     };
+
+    const showPhoto = (index) => {
+      const name = vehicle.photos[index];
+      vehicleDetailImage.alt = vehicle.alt +
+        (vehicle.photos.length > 1 ? " – Foto " + (index + 1) + " von " + vehicle.photos.length : "");
+      vehicleDetailImage.src = fleetImage(name, 1400);
+      $$(".vehicle-dialog-thumb", thumbs).forEach((thumb, i) =>
+        thumb.setAttribute("aria-current", String(i === index)));
+    };
+
+    thumbs?.replaceChildren();
+    if (!vehicle.photos.length) {
+      vehicleDetailImage.removeAttribute("src");
+      vehicleDetailImage.alt = "";
+      vehicleDetailImage.style.opacity = "0";
+      photoArea?.classList.add("image-unavailable");
+      return;
+    }
+    if (thumbs && vehicle.photos.length > 1) {
+      vehicle.photos.forEach((name, i) => {
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "vehicle-dialog-thumb";
+        thumb.setAttribute("aria-label", "Foto " + (i + 1) + " von " + vehicle.photos.length + " anzeigen");
+        const img = document.createElement("img");
+        img.src = fleetImage(name, 800);
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        thumb.appendChild(img);
+        thumb.addEventListener("click", () => showPhoto(i));
+        thumbs.appendChild(thumb);
+      });
+    }
     vehicleDetailImage.style.opacity = "1";
     photoArea?.classList.remove("image-unavailable");
-    vehicleDetailImage.src = vehicle.image;
+    showPhoto(0);
   };
 
   // Scroll to the local fleet subview, never to the top of the homepage.
