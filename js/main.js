@@ -563,7 +563,7 @@
             '</span>' +
           '</span>' +
         '</span>' +
-        '<span class="vehicle-hover-preview" aria-hidden="true"><img alt="" decoding="async"></span>' +
+        '<span class="vehicle-hover-preview" aria-hidden="true"><span class="vehicle-hover-photo"><img alt="" decoding="async"></span><span class="vehicle-hover-footer"><span class="vehicle-diamond-logo">rohner</span><span class="vehicle-diamond-number"></span></span></span>' +
         '<span class="vehicle-card-title"></span>' +
         '<span class="vehicle-card-subtitle"></span>';
       const image = $(".vehicle-diamond-photo", button);
@@ -581,8 +581,9 @@
         image.hidden = true;
         $(".vehicle-hover-preview", button).remove();
       }
-      $(".vehicle-diamond-number", button).textContent =
-        String(vehicle.number).padStart(2, "0");
+      $$(".vehicle-diamond-number", button).forEach((el) => {
+        el.textContent = String(vehicle.number).padStart(2, "0");
+      });
       $(".vehicle-card-title", button).textContent = vehicle.title;
       $(".vehicle-card-subtitle", button).textContent = category.label.toUpperCase();
       fragment.appendChild(button);
@@ -595,19 +596,21 @@
   };
 
   // Hover preview: the photo grows out of the sign (FLIP animation).
-  // It starts exactly on the cropped photo of the sign and expands to the
-  // full, uncropped photo centred on the sign; leaving reverses it.
+  // It starts exactly on the cropped photo and the yellow "rohner" bar of
+  // the sign and expands to the full, uncropped photo with the bar below;
+  // leaving the card reverses it.
   const canHover = matchMedia("(hover: hover) and (pointer: fine)");
   const previewState = new WeakMap();
 
   const openPreview = (card) => {
     const preview = $(".vehicle-hover-preview", card);
     const img = preview && $("img", preview);
+    const photoBox = preview && $(".vehicle-hover-photo", preview);
+    const footer = preview && $(".vehicle-hover-footer", preview);
     const photo = $(".vehicle-diamond-photo", card);
     const frame = card.closest(".fleet-catalog");
     if (!img || !img.naturalWidth || !photo || !frame) return;
     const state = previewState.get(preview) || {};
-    clearTimeout(state.hideTimer);
 
     const c = card.getBoundingClientRect();
     const p = photo.getBoundingClientRect();
@@ -616,56 +619,64 @@
     const max = Math.min(380, f.width - 24, innerHeight * 0.55);
     const w = ratio >= 1 ? max : max * ratio;
     const h = ratio >= 1 ? max / ratio : max;
+    const scale = p.width / w;
+    // The bar keeps the sign's proportions: at the start it is as high as
+    // the sign's bar, at the end it is scaled up together with the photo.
+    const footerH = Math.max(26, Math.round(30 / scale));
+    const totalH = h + footerH;
     const cx = p.left + p.width / 2 - c.left;
-    const cy = p.top + p.height / 2 - c.top;
+    const cy = p.top + (p.height + footerH * scale) / 2 - c.top;
     const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
     const left = clamp(cx - w / 2, f.left + 12 - c.left, f.right - 12 - w - c.left);
-    const top = clamp(cy - h / 2, f.top + 12 - c.top, f.bottom - 12 - h - c.top);
-    Object.assign(preview.style, {
-      left: left + "px", top: top + "px", width: w + "px", height: h + "px"
-    });
+    const top = clamp(cy - totalH / 2, f.top + 12 - c.top, f.bottom - 12 - totalH - c.top);
+    Object.assign(preview.style, { left: left + "px", top: top + "px", width: w + "px" });
+    Object.assign(img.style, { width: w + "px", height: h + "px" });
+    footer.style.height = footerH + "px";
+    preview.style.setProperty("--footer-font", Math.round(footerH * 0.55) + "px");
 
-    // Start frame: same size and crop as the photo inside the sign.
-    const scale = p.width / w;
+    // Start frame: same position, size and crop as the photo in the sign.
     const visibleH = Math.min(h, p.height / scale);
     const focusY = parseFloat((photo.style.objectPosition || "50% 50%").split(" ")[1]) / 100 || 0.5;
     const cutTop = (h - visibleH) * focusY;
-    const cutBottom = (h - visibleH) * (1 - focusY);
-    const dx = cx - (left + w / 2);
-    const dy = cy - (top + h / 2);
-    const from = {
-      transform: "translate(" + dx + "px," + dy + "px) scale(" + scale + ")",
-      clipPath: "inset(" + cutTop + "px 0px " + cutBottom + "px 0px)",
-      boxShadow: "0 0 0 0 rgba(255,213,60,0), 0 0 0 rgba(0,0,0,0)"
-    };
-    const to = {
-      transform: "translate(0,0) scale(1)",
-      // Negative inset so the gold edge and the shadow stay visible.
-      clipPath: "inset(-60px -90px -120px -90px)",
-      boxShadow: "0 0 0 3px #ffd53c, 0 28px 70px rgba(0,0,0,.55)"
-    };
-    state.animation?.cancel();
-    preview.classList.add("is-open");
-    state.animation = preview.animate([from, to], {
-      duration: reducedMotion.matches ? 1 : 420,
+    const startX = p.left - c.left - left;
+    const startY = p.top - c.top - top;
+    const timing = {
+      duration: reducedMotion.matches ? 1 : 440,
       easing: "cubic-bezier(.2,.8,.2,1)",
       fill: "both"
-    });
+    };
+    state.animations?.forEach((animation) => animation.cancel());
+    preview.classList.add("is-open");
+    state.animations = [
+      preview.animate([
+        { transform: "translate(" + startX + "px," + startY + "px) scale(" + scale + ")",
+          boxShadow: "0 0 0 0 rgba(255,213,60,0), 0 0 0 rgba(0,0,0,0)" },
+        { transform: "translate(0,0) scale(1)",
+          boxShadow: "0 0 0 3px #ffd53c, 0 28px 70px rgba(0,0,0,.55)" }
+      ], timing),
+      photoBox.animate([{ height: visibleH + "px" }, { height: h + "px" }], timing),
+      img.animate([
+        { transform: "translateY(" + -cutTop + "px)" },
+        { transform: "translateY(0)" }
+      ], timing)
+    ];
     previewState.set(preview, state);
   };
 
   const closePreview = (card) => {
     const preview = $(".vehicle-hover-preview", card);
     const state = preview && previewState.get(preview);
-    if (!state?.animation) return;
-    const animation = state.animation;
-    animation.playbackRate = 1.35;
-    animation.reverse();
-    animation.finished.then(() => {
-      if (state.animation === animation && animation.playbackRate < 0) {
+    if (!state?.animations) return;
+    const animations = state.animations;
+    animations.forEach((animation) => {
+      animation.playbackRate = 1.35;
+      animation.reverse();
+    });
+    animations[0].finished.then(() => {
+      if (state.animations === animations && animations[0].playbackRate < 0) {
         preview.classList.remove("is-open");
-        animation.cancel();
-        state.animation = null;
+        animations.forEach((animation) => animation.cancel());
+        state.animations = null;
       }
     }).catch(() => {});
   };
