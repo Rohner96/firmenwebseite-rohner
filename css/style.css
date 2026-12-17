@@ -1895,3 +1895,13 @@ main section[id]:focus{outline:none}
 .history-timeline .history-marker{font-size:13px;letter-spacing:.08em}
 .history-timeline .history-item h3{font-size:clamp(20px,1.9vw,28px)}
 @media (max-width:760px){.history-timeline .history-item{grid-template-columns:1fr;gap:6px}.history-timeline .history-item p{grid-column:1}}
+
+/* V1.10 – Inhaber auf geschichte.html */
+.owners{margin-top:80px}
+.owners-head h3{font-size:clamp(24px,2.4vw,36px);letter-spacing:-.04em;margin:10px 0 30px}
+.owners-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.owner-card{border:1px solid var(--line);padding:26px 24px;background:#f7f5ee}
+.owner-year{display:block;font-family:Manrope,Arial,sans-serif;font-weight:800;font-size:15px;letter-spacing:.12em;color:#9b893e}
+.owner-card h3{font-size:28px;letter-spacing:-.04em;margin:18px 0 4px}
+.owner-card p{margin:0;font-size:14px;color:#667469}
+@media (max-width:760px){.owners{margin-top:56px}.owners-grid{grid-template-columns:repeat(2,1fr);gap:12px}.owner-card{padding:18px}.owner-card h3{font-size:22px;margin-top:12px}}
