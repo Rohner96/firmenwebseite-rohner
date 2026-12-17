@@ -6,7 +6,7 @@
   font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:var(--ivory);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:78px}
+html{scroll-behavior:auto;scroll-padding-top:78px}
 body{margin:0;min-width:320px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.menu-open,body.lightbox-open{overflow:hidden}
 button,input{font:inherit}button{cursor:pointer}
@@ -1764,3 +1764,144 @@ body.vehicle-detail-open{overflow:hidden}
 @media(max-width:380px){
   .hero h1.hero-main-title{font-size:clamp(32px,8.9vw,37px)}
 }
+
+/* ---------------------------------------------------------------
+   V1.9 – Originalfotos: Fuhrpark-Thumbnails, Geschichte-Archiv,
+   grössere Galerie mit "Weitere Bilder anzeigen".
+   --------------------------------------------------------------- */
+.vehicle-dialog-media{display:flex;flex-direction:column;min-width:0;background:#09251c}
+.vehicle-dialog-media .vehicle-dialog-image-area{flex:1 1 auto}
+.vehicle-dialog-media .vehicle-dialog-image-area.image-unavailable .vehicle-dialog-photo-note{display:none}
+.vehicle-dialog-thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;scrollbar-width:thin}
+.vehicle-dialog-thumbs:empty{display:none}
+.vehicle-dialog-thumb{flex:0 0 auto;width:78px;height:56px;padding:0;border:2px solid transparent;background:#173b2e;opacity:.62;transition:opacity .2s,border-color .2s;cursor:pointer}
+.vehicle-dialog-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vehicle-dialog-thumb:hover,.vehicle-dialog-thumb:focus-visible{opacity:1}
+.vehicle-dialog-thumb[aria-current="true"]{opacity:1;border-color:var(--gold)}
+.vehicle-dialog-image-area>img{transition:opacity .25s}
+
+.history-archive{margin-top:70px}
+.history-archive-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#7f8a7f}
+.history-archive-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:14px}
+.history-photo{position:relative;padding:0;border:0;overflow:hidden;background:#315341;cursor:zoom-in;text-align:left;min-width:0}
+.history-photo:first-child{grid-column:span 2;grid-row:span 2}
+.history-photo:last-child{grid-column:1/-1;height:min(32vw,440px)}
+.history-photo:last-child img{object-position:center 60%}
+.history-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s;filter:saturate(.92)}
+.history-photo:hover img{transform:scale(1.05);filter:saturate(1.08)}
+.history-photo:after{position:absolute;inset:0;content:"";background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 50%);pointer-events:none}
+.history-photo-caption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff;font-size:12px;font-weight:800;letter-spacing:.03em;line-height:1.35}
+
+.gallery-grid{grid-auto-flow:dense}
+.gallery-card:nth-child(4){grid-column:auto}
+.gallery-card.is-collapsed{display:none}
+.gallery-more-row{display:flex;justify-content:center;margin-top:34px}
+.gallery-more[hidden]{display:none}
+.button-outline-dark{border:1px solid var(--green);color:var(--green);background:transparent}
+.button-outline-dark:hover{background:var(--green);color:#fff}
+.lightbox-inner img{background:#0b211c}
+
+@media(max-width:900px){
+  .history-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px;gap:9px}
+  .vehicle-dialog-thumb{width:64px;height:46px}
+}
+
+/* V1.9.2 – Fuhrpark: Schild wie gehabt (gefülltes Foto, Ausschnitt pro
+   Fahrzeug über "focus" in fleetData). Beim Darüberfahren erscheint das
+   ganze Foto gross über dem Schild. Detailansicht zeigt das ganze Foto. */
+.vehicle-dialog-image-area>img{object-fit:contain;background:#09251c}
+/* Hover: das Foto wächst per JS-Animation (FLIP) aus dem Schild heraus,
+   Position und Grösse werden in js/main.js berechnet. */
+.vehicle-hover-preview{
+  position:absolute;
+  left:0;top:0;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  visibility:hidden;
+  overflow:hidden;
+  border-radius:4px;
+  background:#ffd53c;
+  transform-origin:0 0;
+  pointer-events:none;
+  will-change:transform;
+}
+.vehicle-hover-preview.is-open{visibility:visible}
+.vehicle-hover-photo{position:relative;display:block;overflow:hidden;background:#0b2f22;flex:none}
+.vehicle-hover-photo img{display:block;max-width:none;object-fit:cover}
+.vehicle-hover-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  flex:none;
+  padding:0 16%;
+  background:#ffd53c;
+}
+.vehicle-hover-footer .vehicle-diamond-logo{font-size:var(--footer-font,22px)}
+.vehicle-hover-footer .vehicle-diamond-number{font-size:calc(var(--footer-font,22px) * .85)}
+@media(hover:none),(pointer:coarse){.vehicle-hover-preview{display:none}}
+
+/* Leistungen: bei Originalfotos den Platzhalter-Stempel ausblenden. */
+.service-photo.is-original .photo-stamp{display:none}
+
+/* V1.10 – Menü springt direkt zum Abschnitt: kurzes Aus- und Einblenden statt Scrollfahrt */
+main{transition:opacity .22s ease}
+body.is-jumping main{opacity:0;transition-duration:.16s}
+@media (prefers-reduced-motion:reduce){body.is-jumping main{opacity:1}}
+main section[id]:focus{outline:none}
+
+/* V1.10 – Eigene Seiten für Geschichte und Galerie */
+.subpage main > section:first-child{padding-top:150px}
+.page-teaser{padding:70px 0}
+.page-teaser-row{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.page-teaser-row p{margin:0;font-size:1.25rem;max-width:520px}
+.page-teaser-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.about-links{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.desktop-nav a[aria-current="page"]{color:#956f05}
+.desktop-nav a[aria-current="page"]:after{right:0}
+@media (max-width:760px){.subpage main > section:first-child{padding-top:115px}.page-teaser{padding:50px 0}}
+
+/* V1.10 – Kompakter Galerie-Teaser auf der Startseite */
+.gallery-teaser{padding:90px 0}
+.gallery-teaser-row{display:grid;grid-template-columns:minmax(260px,.8fr) 1.6fr;gap:56px;align-items:center}
+.gallery-teaser-text h2{margin:0 0 16px;font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.02;letter-spacing:-.035em;color:var(--ink)}
+.gallery-teaser-text p{margin:0 0 26px;color:#4d5a55;max-width:360px}
+.gallery-teaser-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:260px}
+.gallery-teaser-strip img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,filter .5s ease}
+.gallery-teaser-strip:hover img{filter:saturate(1.08)}
+.gallery-teaser-strip img:hover{transform:translateY(-6px)}
+@media (max-width:860px){
+  .gallery-teaser{padding:60px 0}
+  .gallery-teaser-row{grid-template-columns:1fr;gap:28px}
+  .gallery-teaser-strip{gap:6px;height:120px}
+}
+
+/* V1.10 – Team unter „Das sind wir“ (Platzhalter bis echte Fotos vorliegen) */
+.team-section{padding:20px 0 110px;background:var(--green)}
+.team-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-top:56px;margin-bottom:40px}
+.team-head h2{margin:0;font-weight:800;font-size:clamp(2rem,3.4vw,3.2rem);letter-spacing:-.035em;line-height:1;color:#f4f1e8}
+.team-head p{margin:0;color:#b9c9bf;max-width:380px}
+.team-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 18px}
+.team-card{min-width:0;overflow-wrap:break-word;hyphens:auto}
+.team-card h3{margin:14px 0 4px;font-size:16px;font-weight:700;color:#f4f1e8;letter-spacing:-.01em}
+.team-card p{margin:0;font-size:13px;line-height:1.45;color:#c7a945}
+.team-photo{aspect-ratio:1/1;overflow:hidden;background:#123a2e;position:relative}
+.team-photo img{width:100%;height:100%;object-fit:cover}
+.team-photo.is-placeholder{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125'%3E%3Ccircle cx='50' cy='46' r='19' fill='%23295847'/%3E%3Cpath d='M12 125c0-26 17-42 38-42s38 16 38 42z' fill='%23295847'/%3E%3C/svg%3E") center bottom/78% no-repeat,linear-gradient(160deg,#164536,#0f3428)}
+.team-photo.is-placeholder span{position:absolute;top:10px;left:12px;font-size:11px;letter-spacing:.14em;color:#6f9583;font-weight:600}
+@media (max-width:760px){.team-section{padding:10px 0 70px}.team-head{padding-top:40px;margin-bottom:28px}.team-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}.team-card h3{font-size:13px;margin-top:9px}.team-card p{font-size:11px}}
+
+/* V1.10 – Chronik auf geschichte.html */
+.history-timeline .history-item{grid-template-columns:150px 1.2fr 1fr;min-height:0;padding-block:26px}
+.history-timeline .history-marker{font-size:13px;letter-spacing:.08em}
+.history-timeline .history-item h3{font-size:clamp(20px,1.9vw,28px)}
+@media (max-width:760px){.history-timeline .history-item{grid-template-columns:1fr;gap:6px}.history-timeline .history-item p{grid-column:1}}
+
+/* V1.10 – Inhaber auf geschichte.html */
+.owners{margin-top:80px}
+.owners-head h3{font-size:clamp(24px,2.4vw,36px);letter-spacing:-.04em;margin:10px 0 30px}
+.owners-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.owner-card{border:1px solid var(--line);padding:26px 24px;background:#f7f5ee}
+.owner-year{display:block;font-family:Manrope,Arial,sans-serif;font-weight:800;font-size:15px;letter-spacing:.12em;color:#9b893e}
+.owner-card h3{font-size:28px;letter-spacing:-.04em;margin:18px 0 4px}
+.owner-card p{margin:0;font-size:14px;color:#667469}
+@media (max-width:760px){.owners{margin-top:56px}.owners-grid{grid-template-columns:repeat(2,1fr);gap:12px}.owner-card{padding:18px}.owner-card h3{font-size:22px;margin-top:12px}}

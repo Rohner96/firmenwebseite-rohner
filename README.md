@@ -9,6 +9,18 @@
 3. `index.html` über **Live Server** öffnen.
 4. Im Browser die Seite mit `Ctrl + Shift + R` aktualisieren.
 
+## V1.9 – Originalfotos in Fuhrpark, Geschichte und Galerie
+
+Die Fotos aus dem Ordner „Rohner – The Journey“ sind eingebaut und fürs Web optimiert (WebP, je 800 px und 1400 px lange Kante, **ohne EXIF/GPS-Daten**).
+
+- **Fuhrpark** (`images/fuhrpark/fahrzeug-NN-X-*.webp`): Ordner „WG N“ = Fahrzeug N. Es werden nur die 18 aktuellen Fahrzeuge gezeigt (Wagennummern 13 und 18–23 gibt es derzeit nicht). Das Schild zeigt einen Ausschnitt (`cover` wählt das Foto, `focus` den Ausschnitt); beim Darüberfahren mit der Maus wächst das ganze Foto samt gelber „rohner“-Leiste und Wagennummer animiert aus dem Schild heraus. Die Detailansicht zeigt das ganze Foto. Die Detailansicht zeigt alle Bilder als Vorschaubilder. Die Fahrzeugdaten stehen in `fleetData` in `js/main.js`; Modell und Kran wurden aus Fotos und Kran-Datenblättern abgeleitet und müssen noch geprüft werden. Der Volvo FH 540 mit Fassi F545RA ist jetzt **Fahrzeug 11** (Ordner WG 11).
+- **Geschichte** (`images/geschichte/`): Archivbereich mit 6 historischen Bildern, per Klick in der Lightbox.
+- **Filmsequenz** (`images/filmsequenz/`): vier Fotos aus „Gallerie“ (Flotte, unterwegs, Kraneinsatz, Spiegelung), 1200 und 2200 px.
+- **Galerie** (`images/galerie/`): 56 Bilder, Filter Kranarbeiten / Holz & Rohre / Baustelle / Wegbau / Flotte & Unterwegs. Es werden zuerst 12 Bilder gezeigt, der Rest über „Weitere Bilder anzeigen“.
+- **Leistungen** (`images/leistungen/`): Titelbilder Kranarbeiten (WG 11), Kippertransporte (WG 9), Silotransporte (WG 7), Betontransporte (WG 10) und Spezialtransporte (WG 8).
+
+Neue Fotos: als WebP in den passenden Ordner legen und in `index.html` (Galerie/Geschichte) bzw. `fleetData` (Fuhrpark) eintragen.
+
 ## Hero V1.8 – Firmenclaim als Titel
 
 Der Startbildschirm trägt neu den offiziellen Claim **„Ihr Partner rund um den Transport“** als grosse, **dreizeilige** Hauptüberschrift. „Ihr Partner“ ist gelb, „rund um den Transport“ weiss. Die Gestaltung ist bewusst kleiner und auf die **linke Bildhälfte** begrenzt, sodass die echte, bei Nacht beleuchtete Rohner-Flotte auf dem Titelmotiv sichtbar bleibt. Der bisherige Titel „WIR BEWEGEN MEHR.“ und die kleine doppelte Claim-Zeile wurden entfernt.
@@ -251,3 +263,10 @@ Platzhalterbilder stammen von Unsplash und sind als solche erkennbar. Die URLs s
 
 Der Stand unmittelbar vor dem Kontaktformular liegt im Branch `backup/vor-kontaktformular-2026-10-22`.
 Die frühere 3D-Version ist ebenfalls in einem separaten Backup-Branch gespeichert.
+
+## V1.10 – Einfachere Startseite, eigene Seiten für Geschichte und Galerie
+
+- **Startseite (`index.html`)** zeigt nur noch das Transportorientierte: Start, Leistungen (01), Fuhrpark (02), Über uns (03) mit Team (20 Platzhalter mit Name und Funktion, Fotos später in `images/team/`), ein kleiner Galerie-Teaser („Bilder sagen mehr als Worte“) und Kontakt (04). Laufband, Scrollhinweis, Kapitelzähler, „Mehr als Transport“ und die Filmsequenz sind entfernt; der Satz aus „Mehr als Transport“ steht jetzt bei „Über uns“, dort mit dem Flottenfoto am Waldrand statt des Platzhalters.
+- **Chronik:** `geschichte.html` zeigt die Firmengeschichte von 1962 bis 2012 (Gründung durch Thomas Rohner, AG 1978, Neubau Oberdorfstrasse 2002, Winterdienst ab 2007) und die vier Inhaber Peter, René, Urs und Heinz mit Eintrittsjahr. Auf der Startseite sind sie die ersten vier Team-Karten.
+- **`geschichte.html`** und **`galerie.html`** sind eigene Seiten mit gleichem Kopf, Menü und Fusszeile. Sie nutzen dieselben `css/style.css` und `js/main.js`.
+- **Menü:** Ein Klick auf einen Abschnitt der Startseite blendet kurz aus und springt direkt dorthin, statt über die ganze Seite zu scrollen.
