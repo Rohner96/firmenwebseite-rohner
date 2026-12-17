@@ -267,5 +267,6 @@ Die frühere 3D-Version ist ebenfalls in einem separaten Backup-Branch gespeiche
 ## V1.10 – Einfachere Startseite, eigene Seiten für Geschichte und Galerie
 
 - **Startseite (`index.html`)** zeigt nur noch das Transportorientierte: Start, Leistungen (01), Fuhrpark (02), Über uns (03) mit Team (20 Platzhalter mit Name und Funktion, Fotos später in `images/team/`), ein kleiner Galerie-Teaser („Bilder sagen mehr als Worte“) und Kontakt (04). Laufband, Scrollhinweis, Kapitelzähler, „Mehr als Transport“ und die Filmsequenz sind entfernt; der Satz aus „Mehr als Transport“ steht jetzt bei „Über uns“, dort mit dem Flottenfoto am Waldrand statt des Platzhalters.
+- **Chronik:** `geschichte.html` zeigt die Firmengeschichte von 1962 bis 2012 (Gründung durch Thomas Rohner, AG 1978, Neubau Oberdorfstrasse 2002, Winterdienst ab 2007).
 - **`geschichte.html`** und **`galerie.html`** sind eigene Seiten mit gleichem Kopf, Menü und Fusszeile. Sie nutzen dieselben `css/style.css` und `js/main.js`.
 - **Menü:** Ein Klick auf einen Abschnitt der Startseite blendet kurz aus und springt direkt dorthin, statt über die ganze Seite zu scrollen.
